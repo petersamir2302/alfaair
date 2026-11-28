@@ -223,3 +223,65 @@ Trend: flat. Jumia, Aqua Tech, Zahran (Optimax Pro, XCOOL), Carrefour (Eco Maste
 | 2B | Carrier XCOOL inverter 1.5 HP cool/heat QHEFT12DN | 34,470 (was 47,499; in stock) | 28,838 | https://2b.com.eg/en/carrier-air-conditioner-1-5-hp-xcool-split-inverter-cooling-heating-white-qheft12dn.html |
 
 Trend: flat. Aqua Tech, Zahran XCOOL, Carrefour (Eco Master cool, XCOOL inv), Kanawat Eco Master and 2B all identical to 2026-11-26. Carrefour Eco Master 1.5 cool/heat now out of stock (no price). B.TECH, Jumia and Kanawat XCOOL pages unreachable this run. No news found of a new Miraco/Carrier/Midea price list. Cheapest confirmed 1.5 HP competitor this run 24,450 (Aqua Tech Optimax Pro cool) vs our 23,198; Mission Pro 1.5 cool unverified today (last seen 20,780 B.TECH seller / 23,000 Jumia) vs our 20,240.
+## 2026-11-28 (full catalogue, requested by owner)
+
+| Model | Ours (site) | Cheapest competitor | Store | Diff |
+|---|---|---|---|---|
+| ميديا ميشن برو 1.5 بارد M1SCT-12CRN-Q8 | 20,027 | 20,989 | B.TECH (بائع) | -4.6% |
+| ميديا ميشن برو 1.5 بارد ساخن M1SCT-12HRNF-Q8 | 21,780 | not found online | — | — |
+| ميديا ميشن برو 2.25 بارد M1SCT-18CRN-Q8 | 29,784 | 32,790 (نفد) | حالا | -9.2% |
+| ميديا ميشن برو 2.25 بارد ساخن M1SCT-18HRNF-Q8 | 32,811 | not found online | — | — |
+| ميديا ميشن برو 3 بارد M1SCT-24CRN-Q8 | 36,514 | 44,499 | myxprs | -17.9% |
+| ميديا ميشن برو 3 بارد ساخن M1SCT-24HRNF-Q8 | 39,254 | not found online | — | — |
+| ميديا انفرتر AI 1.5 بارد M1SEFT-12CRDN8F-Q8 | 23,458 | 24,720 | B.TECH (بائع) | -5.1% |
+| ميديا انفرتر AI 1.5 بارد ساخن M1SEFT-12HRDN8F-Q8 | 25,639 | 28,799 | كارفور | -11.0% |
+| ميديا انفرتر AI 2.25 بارد M1SEFT-18CRDN8F-Q8 | 34,883 | 36,450 | كارفور | -4.3% |
+| ميديا انفرتر AI 2.25 بارد ساخن M1SEFT-18HRDN8F-Q8 | 37,765 | 45,999 | myxprs | -17.9% |
+| ميديا انفرتر AI 3 بارد M1SEFT-24CRDN8F-Q8 | 39,654 | 40,080 (قطعة واحدة) | وازن | -1.1% |
+| ميديا انفرتر AI 3 بارد ساخن M1SEFT-24HRDN8F-Q8 | 42,906 | 45,500 | حالا | -5.7% |
+| كاريير اوبتيماكس برو 1.5 بارد 53KHCT12N-708 | 22,957 | 22,725 | B.TECH (بائع) | +1.0% |
+| كاريير اوبتيماكس برو 1.5 بارد ساخن 53QHCT12N-708F | 24,909 | 24,790 | كارفور (بائع) | +0.5% |
+| كاريير اوبتيماكس برو 2.25 بارد 53KHCT18N-708 | 32,618 | 34,040 | B.TECH | -4.2% |
+| كاريير اوبتيماكس برو 2.25 بارد ساخن 53QHCT18N-708F | 35,620 | 38,000 | B.TECH (بائع) | -6.3% |
+| كاريير اوبتيماكس برو 3 بارد 53KHCT24N-708 | 39,083 | 42,699 | كازا | -8.5% |
+| كاريير اوبتيماكس برو 3 بارد ساخن 53QHCT24N-708F | 42,166 | 44,499 | زهران | -5.2% |
+| كاريير اكس كول 1.5 بارد (عادي) 53KHEFT12N8-708F | 22,957 | 23,400 | كارفور | -1.9% |
+| كاريير اكس كول انفرتر 1.5 بارد ساخن 53QHEFT12DN8-708F | 28,538 | 29,500 | كارفور | -3.3% |
+| كاريير اكس كول انفرتر 2.25 بارد 53KHEFT18DN8-708F | 39,069 | 41,000 | كارفور | -4.7% |
+| كاريير اكس كول انفرتر 2.25 بارد ساخن 53QHEFT18DN8-708F | 42,247 | 51,299 (نفد) | زهران | -17.6% |
+| كاريير اكس كول انفرتر 3 بارد 53KHEFT24DN8-708F | 44,360 | 48,450 | حالا | -8.4% |
+| كاريير اكس كول انفرتر 3 بارد ساخن 53QHEFT24DN8-708F | 47,970 | 54,000 | كارفور | -11.2% |
+| كاريير اوبتيماكس برو 4 بارد ساخن 53QHABT30N-708F | 67,260 | 70,800 | B.TECH | -5.0% |
+| كاريير اوبتيماكس برو 5 بارد ساخن 53QHABT36N-708F | 77,264 | not found online | — | — |
+| ميديا ميشن برو 4 بارد ساخن M1SABT-30HRNF-Q8 | 60,907 | not found online | — | — |
+| ميديا ميشن برو 5 بارد ساخن M1SABT-36HRNF-Q8 | 70,011 | not found online | — | — |
+| كاريير كونسيلد كلاسيكول برو 1.5 بارد ساخن 53QDMA6T12N-728 | 34,580 | 39,500 | carrier-egy | -12.5% |
+| كاريير كونسيلد كلاسيكول برو 2.25 بارد ساخن 53QDMA6T18N-728 | 45,253 | 44,849 | smartshop-it | +0.9% |
+| كاريير كونسيلد كلاسيكول برو 3 بارد ساخن 53QDMA6T24N-728 | 54,369 | 59,999 | tv-it | -9.4% |
+| كاريير كونسيلد كلاسيكول انفرتر 2.25 بارد ساخن 53QDMA6T18DN-728 | 54,278 | 60,300 | carrier-egy | -10.0% |
+| كاريير كونسيلد كلاسيكول انفرتر 3 بارد ساخن 53QDMA6T24DN-728 | 62,529 | 70,000 | carrier-egy | -10.7% |
+| كاريير إكس كول إنفرتر 1.5 حصان بارد فقط 53KHEFT12DN8-708F | 26,173 | 27,600 | B.TECH | -5.2% |
+| كاريير أوبتيماكس إنفرتر 4 حصان بارد ساخن 53QHABT30DN-708F | 75,573 | 84,199 | B.TECH | -10.2% |
+| كاريير أوبتيماكس إنفرتر 5 حصان بارد ساخن 53QHABT36DN-708F | 86,830 | 88,499 | زهران | -1.9% |
+| كاريير إكس كول 2.25 حصان بارد فقط (عادي) 53KHEFT18N8-708F | 33,203 | 37,939 | كارفور | -12.5% |
+| كاريير إكس كول 3 حصان بارد فقط (عادي) 53KHEFT24N8-708F | 39,857 | 42,100 | B.TECH | -5.3% |
+| كاريير إكس كول 1.5 حصان بارد ساخن (عادي) 53QHEFT12N8-708F | 24,909 | 25,800 | كارفور | -3.5% |
+| كاريير إكس كول 2.25 حصان بارد ساخن (عادي) 53QHEFT18N8-708F | 36,200 | 39,500 | كارفور | -8.4% |
+| كاريير إكس كول 3 حصان بارد ساخن (عادي) 53QHEFT24N8-708F | 42,940 | not found online | — | — |
+| كاريير كلاسيكول إنفرتر كونسيلد (مخفي في السقف) 5 حصان بارد ساخن 53QDMA6T36DN-728 | 92,236 | 100,000 | carrier-egy | -7.8% |
+| كاريير كلاسيكول إنفرتر كونسيلد (مخفي في السقف) 6 حصان بارد ساخن 53QDHTGT48DN-528 | 120,745 | 129,000 | carrier-egy | -6.4% |
+| كاريير كلاسيكول إنفرتر كونسيلد (مخفي في السقف) 7.5 حصان بارد ساخن 53QDHTGT60DN-528 | 133,252 | 145,000 | carrier-egy | -8.1% |
+| كاريير كلاسيكول برو كونسيلد (مخفي في السقف) 4 حصان بارد ساخن 53QDMA6T30N-728 | 69,806 | 74,500 | carrier-egy | -6.3% |
+| كاريير كلاسيكول برو كونسيلد (مخفي في السقف) 5 حصان بارد ساخن 53QDMA6T36N-728 | 80,270 | 87,500 | carrier-egy | -8.3% |
+| كاريير كلاسيكول برو كونسيلد (مخفي في السقف) 6 حصان بارد ساخن 53QDMA6T48N-528 | 104,994 | 111,000 | carrier-egy | -5.4% |
+| كاريير كلاسيكول برو كونسيلد (مخفي في السقف) 7.5 حصان بارد ساخن 53QDMA6T60N-528 | 115,905 | 123,000 | carrier-egy | -5.8% |
+| ميديا ميشن إنفرتر 4 حصان بارد ساخن M1SABT-30HRDNF-Q8 | 68,305 | 75,555 | B.TECH | -9.6% |
+| ميديا ميشن إنفرتر 5 حصان بارد ساخن M1SABT-36HRDNF-Q8 | 78,499 | not found online | — | — |
+| ميديا إكستريم برو 1.5 حصان بارد فقط M1SEFT-12CRN8F-Q8 | 20,027 | 23,439 | كارفور | -14.6% |
+| ميديا إكستريم برو 2.25 حصان بارد فقط M1SEFT-18CRN8F-Q8 | 30,357 | 30,746 | كنز | -1.3% |
+| ميديا إكستريم برو 3 حصان بارد فقط M1SEFT-24CRN8F-Q8 | 37,280 | 39,499 | B.TECH (بائع) | -5.6% |
+| ميديا إكستريم برو 1.5 حصان بارد ساخن M1SEFT-12HRN8F-Q8 | 21,780 | 22,385 | B.TECH | -2.7% |
+| ميديا إكستريم برو 2.25 حصان بارد ساخن M1SEFT-18HRN8F-Q8 | 33,389 | 37,899 (نفد) | حالا | -11.9% |
+| ميديا إكستريم برو 3 حصان بارد ساخن M1SEFT-24HRN8F-Q8 | 40,025 | 42,799 | كارفور | -6.5% |
+
+Summary: 48 of 56 models found online. Ours cheaper on 45, above market on 3 (Optimax Pro 1.5 cool +1.0% vs B.TECH seller 22,725; Optimax Pro 1.5 cool/heat +0.5% vs Carrefour seller 24,790; ClassiCool Pro concealed 2.25 +0.9% vs smartshop-it 44,849). Not found: Mission Pro 1.5/2.25/3 cool/heat, Mission Pro 4/5 HP, Mission Inverter 5 HP, Optimax Pro 5 HP, XCOOL fixed 3 cool/heat. Concealed prices mostly from carrier-egy.com (dealer). Trend vs 2026-11-26 reference models: flat (Carrefour XCOOL inv 1.5 cool/heat now 29,500 on another listing).
