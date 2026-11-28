@@ -81,7 +81,7 @@ export function BlogPostDetail({ post }: { post: BlogPost }) {
         let listItem = trimmed.substring(2);
         // Format bold text in list items
         listItem = listItem.replace(/\*\*(.*?)\*\*/g, '<strong class="font-bold">$1</strong>');
-        html += `<li class="ml-6 text-gray-700 dark:text-gray-300">${listItem}</li>`;
+        html += `<li class="ml-6 text-gray-700 dark:text-slate-600">${listItem}</li>`;
       } else if (trimmed === '') {
         // Empty lines
         if (inList) {
@@ -98,7 +98,7 @@ export function BlogPostDetail({ post }: { post: BlogPost }) {
         let formatted = trimmed;
         // Format bold text
         formatted = formatted.replace(/\*\*(.*?)\*\*/g, '<strong class="font-bold">$1</strong>');
-        html += `<p class="mb-4 text-gray-700 dark:text-gray-300 leading-relaxed">${formatted}</p>`;
+        html += `<p class="mb-4 text-gray-700 dark:text-slate-600 leading-relaxed">${formatted}</p>`;
       }
     }
 
@@ -121,7 +121,7 @@ export function BlogPostDetail({ post }: { post: BlogPost }) {
       </Link>
 
       {/* Article */}
-      <article className="bg-white dark:bg-slate-800 rounded-lg shadow-lg overflow-hidden">
+      <article className="bg-white dark:bg-white border border-slate-200 shadow-sm rounded-lg shadow-lg overflow-hidden">
         {/* Header Image */}
         {post.image && (
           <div className="relative h-64 md:h-96 w-full">
@@ -149,7 +149,7 @@ export function BlogPostDetail({ post }: { post: BlogPost }) {
           </h1>
 
           {/* Meta */}
-          <div className="flex flex-wrap items-center gap-4 text-sm text-gray-500 dark:text-gray-400 mb-6 pb-6 border-b border-gray-200 dark:border-gray-700">
+          <div className="flex flex-wrap items-center gap-4 text-sm text-slate-400 dark:text-slate-500 mb-6 pb-6 border-b border-gray-200 dark:border-slate-200">
             <div className="flex items-center gap-2">
               <Calendar className="w-4 h-4" />
               <span>{t('publishedOn')}: {date}</span>
@@ -162,7 +162,7 @@ export function BlogPostDetail({ post }: { post: BlogPost }) {
 
           {/* Content */}
           <div 
-            className="prose prose-lg dark:prose-invert max-w-none"
+            className="prose prose-lg dark: max-w-none"
             dangerouslySetInnerHTML={{ __html: formatContent(content) }}
           />
         </div>
@@ -183,7 +183,7 @@ export function BlogPostDetail({ post }: { post: BlogPost }) {
                 <Link
                   key={relatedPost.slug}
                   href={`/blog/${relatedPost.slug}`}
-                  className="bg-white dark:bg-slate-800 rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow"
+                  className="bg-white dark:bg-white border border-slate-200 shadow-sm rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow"
                 >
                   {relatedPost.image && (
                     <div className="relative h-32 w-full">
@@ -199,7 +199,7 @@ export function BlogPostDetail({ post }: { post: BlogPost }) {
                     <h3 className="font-bold text-gray-900 dark:text-white mb-2 line-clamp-2">
                       {relatedTitle}
                     </h3>
-                    <p className="text-sm text-gray-600 dark:text-gray-300 line-clamp-2">
+                    <p className="text-sm text-gray-600 dark:text-slate-600 line-clamp-2">
                       {relatedExcerpt}
                     </p>
                   </div>

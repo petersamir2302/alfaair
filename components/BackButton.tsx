@@ -11,7 +11,7 @@ export function BackButton() {
   return (
     <button
       onClick={() => router.back()}
-      className="inline-flex items-center gap-2 text-gray-300 hover:text-white mb-4 transition-colors"
+      className="inline-flex items-center gap-2 text-slate-600 hover:text-slate-900 mb-4 transition-colors"
     >
       <ArrowLeft className="w-4 h-4" />
       <span>{language === 'ar' ? 'العودة' : 'Back'}</span>

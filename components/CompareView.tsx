@@ -1,5 +1,7 @@
 'use client';
 
+import { productPath } from '@/lib/catalog';
+
 import Image from 'next/image';
 import Link from 'next/link';
 import { Product } from '@/lib/supabase/types';
@@ -26,12 +28,12 @@ export function CompareView() {
       <div>
         <Breadcrumbs />
         <BackButton />
-        <div className="bg-slate-800 rounded-xl p-12 md:p-16 text-center">
+        <div className="bg-white border border-slate-200 shadow-sm rounded-xl p-12 md:p-16 text-center">
           <div className="max-w-md mx-auto">
-            <div className="w-20 h-20 mx-auto mb-6 bg-slate-700 rounded-full flex items-center justify-center">
-              <X className="w-10 h-10 text-gray-400" />
+            <div className="w-20 h-20 mx-auto mb-6 bg-slate-100 rounded-full flex items-center justify-center">
+              <X className="w-10 h-10 text-slate-500" />
             </div>
-            <p className="text-gray-300 text-lg md:text-xl mb-6">
+            <p className="text-slate-600 text-lg md:text-xl mb-6">
               {language === 'ar' ? 'لا توجد منتجات للمقارنة' : 'No products to compare'}
             </p>
             <Link
@@ -124,10 +126,10 @@ export function CompareView() {
       
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-6">
         <div>
-          <h1 className="text-2xl md:text-3xl font-bold text-white mb-2">
+          <h1 className="text-2xl md:text-3xl font-bold text-slate-900 mb-2">
             {language === 'ar' ? 'مقارنة المنتجات' : 'Compare Products'}
           </h1>
-          <p className="text-gray-400 text-sm">
+          <p className="text-slate-500 text-sm">
             {language === 'ar' 
               ? `مقارنة ${compareItems.length} منتج${compareItems.length > 1 ? 'ات' : ''}`
               : `Comparing ${compareItems.length} product${compareItems.length > 1 ? 's' : ''}`
@@ -143,7 +145,7 @@ export function CompareView() {
         </button>
       </div>
 
-      <div className="bg-slate-800 rounded-xl overflow-hidden shadow-lg relative">
+      <div className="bg-white border border-slate-200 shadow-sm rounded-xl overflow-hidden shadow-lg relative">
         {/* Left gradient overlay - shows when scrolled right */}
         <div 
           ref={leftGradientRef}
@@ -164,12 +166,12 @@ export function CompareView() {
         >
           <table className="w-full min-w-[800px]">
             <thead>
-              <tr className="border-b-2 border-gray-700 bg-slate-900">
-                <th className="px-2 md:px-6 py-5 text-right text-gray-300 font-semibold sticky right-0 bg-slate-900 z-20 min-w-[120px] md:min-w-[200px] text-sm md:text-base">
+              <tr className="border-b-2 border-slate-200 bg-slate-900">
+                <th className="px-2 md:px-6 py-5 text-right text-slate-600 font-semibold sticky right-0 bg-slate-900 z-20 min-w-[120px] md:min-w-[200px] text-sm md:text-base">
                   {language === 'ar' ? 'المميزات' : 'Features'}
                 </th>
                 {compareItems.map((product) => (
-                  <th key={product.id} className="px-4 md:px-6 py-5 text-center min-w-[220px] md:min-w-[280px] relative bg-slate-800/50">
+                  <th key={product.id} className="px-4 md:px-6 py-5 text-center min-w-[220px] md:min-w-[280px] relative bg-slate-50">
                     <button
                       onClick={() => removeFromCompare(product.id)}
                       className="absolute top-3 left-3 p-1.5 bg-red-600 hover:bg-red-700 text-white rounded-full transition-colors shadow-lg z-10"
@@ -177,7 +179,7 @@ export function CompareView() {
                     >
                       <X className="w-4 h-4" />
                     </button>
-                    <Link href={`/products/${product.id}`} className="block hover:opacity-90 transition-opacity group">
+                    <Link href={productPath(product)} className="block hover:opacity-90 transition-opacity group">
                       <div className="relative w-full h-24 md:h-32 mb-3 bg-slate-900 rounded-lg overflow-hidden">
                         {(product.images && product.images.length > 0 ? product.images[0] : product.image_url) && (
                           <Image
@@ -188,7 +190,7 @@ export function CompareView() {
                           />
                         )}
                       </div>
-                      <h3 className="text-white font-bold text-base md:text-lg mb-2 line-clamp-2 min-h-[3rem]">
+                      <h3 className="text-slate-900 font-bold text-base md:text-lg mb-2 line-clamp-2 min-h-[3rem]">
                         {language === 'ar' ? product.name_ar : product.name_en}
                       </h3>
                       {product.price && product.price_before ? (
@@ -212,8 +214,8 @@ export function CompareView() {
             </thead>
             <tbody>
               {/* Price */}
-              <tr className="border-b border-gray-700/50 hover:bg-slate-700/30 transition-colors">
-                <td className="px-2 md:px-6 py-4 text-gray-300 font-semibold sticky right-0 bg-slate-800 z-10 text-sm md:text-base">
+              <tr className="border-b border-slate-200/50 hover:bg-slate-100/30 transition-colors">
+                <td className="px-2 md:px-6 py-4 text-slate-600 font-semibold sticky right-0 bg-white border border-slate-200 shadow-sm z-10 text-sm md:text-base">
                   {t('price')}
                 </td>
                 {compareItems.map((product) => (
@@ -228,19 +230,19 @@ export function CompareView() {
                         </span>
                       </div>
                     ) : product.price ? (
-                      <span className="text-white font-bold text-lg md:text-xl">
+                      <span className="text-slate-900 font-bold text-lg md:text-xl">
                         {product.price.toLocaleString()} {language === 'ar' ? 'ج.م' : 'EGP'}
                       </span>
                     ) : (
-                      <span className="text-gray-500">-</span>
+                      <span className="text-slate-400">-</span>
                     )}
                   </td>
                 ))}
               </tr>
 
               {/* Power */}
-              <tr className="border-b border-gray-700/50 hover:bg-slate-700/30 transition-colors">
-                <td className="px-2 md:px-6 py-4 text-gray-300 font-semibold sticky right-0 bg-slate-800 z-10 text-sm md:text-base">
+              <tr className="border-b border-slate-200/50 hover:bg-slate-100/30 transition-colors">
+                <td className="px-2 md:px-6 py-4 text-slate-600 font-semibold sticky right-0 bg-white border border-slate-200 shadow-sm z-10 text-sm md:text-base">
                   {t('power')}
                 </td>
                 {compareItems.map((product) => (
@@ -250,15 +252,15 @@ export function CompareView() {
                         {product.power_hp} HP
                       </span>
                     ) : (
-                      <span className="text-gray-500">-</span>
+                      <span className="text-slate-400">-</span>
                     )}
                   </td>
                 ))}
               </tr>
 
               {/* Color */}
-              <tr className="border-b border-gray-700/50 hover:bg-slate-700/30 transition-colors">
-                <td className="px-2 md:px-6 py-4 text-gray-300 font-semibold sticky right-0 bg-slate-800 z-10 text-sm md:text-base">
+              <tr className="border-b border-slate-200/50 hover:bg-slate-100/30 transition-colors">
+                <td className="px-2 md:px-6 py-4 text-slate-600 font-semibold sticky right-0 bg-white border border-slate-200 shadow-sm z-10 text-sm md:text-base">
                   {t('color')}
                 </td>
                 {compareItems.map((product) => (
@@ -268,18 +270,18 @@ export function CompareView() {
                         <span className={`w-4 h-4 rounded-full border-2 border-gray-600 ${
                           product.color.toLowerCase() === 'white' ? 'bg-white' : 'bg-gray-900'
                         }`}></span>
-                        <span className="text-white capitalize">{product.color}</span>
+                        <span className="text-slate-900 capitalize">{product.color}</span>
                       </span>
                     ) : (
-                      <span className="text-gray-500">-</span>
+                      <span className="text-slate-400">-</span>
                     )}
                   </td>
                 ))}
               </tr>
 
               {/* Warranty */}
-              <tr className="border-b border-gray-700/50 hover:bg-slate-700/30 transition-colors">
-                <td className="px-2 md:px-6 py-4 text-gray-300 font-semibold sticky right-0 bg-slate-800 z-10 text-sm md:text-base">
+              <tr className="border-b border-slate-200/50 hover:bg-slate-100/30 transition-colors">
+                <td className="px-2 md:px-6 py-4 text-slate-600 font-semibold sticky right-0 bg-white border border-slate-200 shadow-sm z-10 text-sm md:text-base">
                   {t('warranty')}
                 </td>
                 {compareItems.map((product) => (
@@ -289,34 +291,34 @@ export function CompareView() {
                         {product.warranty_years} {language === 'ar' ? 'سنة' : 'years'}
                       </span>
                     ) : (
-                      <span className="text-gray-500">-</span>
+                      <span className="text-slate-400">-</span>
                     )}
                   </td>
                 ))}
               </tr>
 
               {/* Coverage Area */}
-              <tr className="border-b border-gray-700/50 hover:bg-slate-700/30 transition-colors">
-                <td className="px-2 md:px-6 py-4 text-gray-300 font-semibold sticky right-0 bg-slate-800 z-10 text-sm md:text-base">
+              <tr className="border-b border-slate-200/50 hover:bg-slate-100/30 transition-colors">
+                <td className="px-2 md:px-6 py-4 text-slate-600 font-semibold sticky right-0 bg-white border border-slate-200 shadow-sm z-10 text-sm md:text-base">
                   {t('coverageArea')}
                 </td>
                 {compareItems.map((product) => (
                   <td key={product.id} className="px-4 md:px-6 py-4 text-center">
                     {product.coverage_area_sqm ? (
-                      <span className="text-white font-medium">
+                      <span className="text-slate-900 font-medium">
                         {product.coverage_area_sqm} {language === 'ar' ? 'م²' : 'm²'}
                       </span>
                     ) : (
-                      <span className="text-gray-500">-</span>
+                      <span className="text-slate-400">-</span>
                     )}
                   </td>
                 ))}
               </tr>
 
               {/* Features Section Header */}
-              <tr className="border-b-2 border-gray-700 bg-slate-900/50">
+              <tr className="border-b-2 border-slate-200 bg-slate-900/50">
                 <td colSpan={compareItems.length + 1} className="px-4 md:px-6 py-3">
-                  <h3 className="text-gray-300 font-bold text-sm uppercase tracking-wider">
+                  <h3 className="text-slate-600 font-bold text-sm uppercase tracking-wider">
                     {language === 'ar' ? 'المميزات' : 'Features'}
                   </h3>
                 </td>
@@ -324,8 +326,8 @@ export function CompareView() {
 
               {/* Features */}
               {features.map(({ key, label }) => (
-                <tr key={key} className="border-b border-gray-700/50 hover:bg-slate-700/30 transition-colors">
-                  <td className="px-2 md:px-6 py-3 text-gray-300 font-medium sticky right-0 bg-slate-800 z-10 text-sm md:text-base">
+                <tr key={key} className="border-b border-slate-200/50 hover:bg-slate-100/30 transition-colors">
+                  <td className="px-2 md:px-6 py-3 text-slate-600 font-medium sticky right-0 bg-white border border-slate-200 shadow-sm z-10 text-sm md:text-base">
                     {label}
                   </td>
                   {compareItems.map((product) => (
@@ -349,14 +351,14 @@ export function CompareView() {
               ))}
 
               {/* Description */}
-              <tr className="border-b border-gray-700/50">
-                <td className="px-2 md:px-6 py-4 text-gray-300 font-semibold sticky right-0 bg-slate-800 z-10 align-top pt-4 text-sm md:text-base">
+              <tr className="border-b border-slate-200/50">
+                <td className="px-2 md:px-6 py-4 text-slate-600 font-semibold sticky right-0 bg-white border border-slate-200 shadow-sm z-10 align-top pt-4 text-sm md:text-base">
                   {t('description')}
                 </td>
                 {compareItems.map((product) => (
-                  <td key={product.id} className="px-4 md:px-6 py-4 text-center text-white text-sm leading-relaxed">
+                  <td key={product.id} className="px-4 md:px-6 py-4 text-center text-slate-900 text-sm leading-relaxed">
                     {language === 'ar' ? product.description_ar : product.description_en || (
-                      <span className="text-gray-500">-</span>
+                      <span className="text-slate-400">-</span>
                     )}
                   </td>
                 ))}
@@ -373,7 +375,7 @@ export function CompareView() {
                     <td key={product.id} className="px-4 md:px-6 py-6 text-center">
                       <div className="flex flex-col gap-2">
                         <Link
-                          href={`/products/${product.id}`}
+                          href={productPath(product)}
                           className="inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-primary hover:bg-primary-dark text-white rounded-lg transition-colors font-medium text-sm"
                         >
                           <span>{language === 'ar' ? 'عرض التفاصيل' : 'View Details'}</span>
@@ -386,7 +388,7 @@ export function CompareView() {
                             className={`inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg transition-colors font-medium text-sm ${
                               inCart
                                 ? 'bg-green-600 text-white cursor-not-allowed'
-                                : 'bg-slate-700 hover:bg-slate-600 text-white'
+                                : 'bg-slate-100 hover:bg-slate-200 text-slate-900'
                             }`}
                           >
                             <ShoppingCart className="w-4 h-4" />

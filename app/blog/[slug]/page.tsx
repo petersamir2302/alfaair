@@ -4,7 +4,7 @@ import { BlogPostDetail } from '@/components/BlogPostDetail';
 import { getBlogPost, getAllBlogPosts } from '@/lib/blog';
 import type { Metadata } from 'next';
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://alfaair.shop';
+import { SITE_URL as siteUrl } from '@/lib/site';
 
 export async function generateStaticParams() {
   const posts = getAllBlogPosts();

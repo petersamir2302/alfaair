@@ -1,63 +1,42 @@
 import { MetadataRoute } from 'next';
 import { createClient } from '@/lib/supabase/server';
 import { getAllBlogPosts } from '@/lib/blog';
+import { CATEGORY_PAGES, productPath } from '@/lib/catalog';
+import { SITE_URL } from '@/lib/site';
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://alfaair.shop';
+export const revalidate = 3600;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const supabase = await createClient();
-  
-  // Fetch all products
-  const { data: products } = await supabase
-    .from('products')
-    .select('id, updated_at')
-    .order('updated_at', { ascending: false });
+  const { data: products } = await supabase.from('products').select('id, name_en, updated_at');
+  const now = new Date();
 
-  // Static pages
   const staticPages: MetadataRoute.Sitemap = [
-    {
-      url: siteUrl,
-      lastModified: new Date(),
-      changeFrequency: 'daily',
-      priority: 1,
-    },
-    {
-      url: `${siteUrl}/blog`,
-      lastModified: new Date(),
-      changeFrequency: 'weekly',
-      priority: 0.8,
-    },
-    {
-      url: `${siteUrl}/cart`,
-      lastModified: new Date(),
-      changeFrequency: 'weekly',
-      priority: 0.5,
-    },
-    {
-      url: `${siteUrl}/compare`,
-      lastModified: new Date(),
-      changeFrequency: 'weekly',
-      priority: 0.5,
-    },
+    { url: SITE_URL, lastModified: now, changeFrequency: 'daily', priority: 1 },
+    { url: `${SITE_URL}/products`, lastModified: now, changeFrequency: 'daily', priority: 0.9 },
+    { url: `${SITE_URL}/blog`, lastModified: now, changeFrequency: 'weekly', priority: 0.6 },
   ];
 
-  // Dynamic product pages
-  const productPages: MetadataRoute.Sitemap = (products || []).map((product) => ({
-    url: `${siteUrl}/products/${product.id}`,
-    lastModified: new Date(product.updated_at),
+  const categoryPages: MetadataRoute.Sitemap = CATEGORY_PAGES.map((c) => ({
+    url: `${SITE_URL}/ac/${c.slug}`,
+    lastModified: now,
+    changeFrequency: 'daily' as const,
+    priority: 0.9,
+  }));
+
+  const productPages: MetadataRoute.Sitemap = (products || []).map((p) => ({
+    url: `${SITE_URL}${productPath(p)}`,
+    lastModified: p.updated_at ? new Date(p.updated_at) : now,
     changeFrequency: 'weekly' as const,
     priority: 0.8,
   }));
 
-  // Blog posts
-  const blogPosts = getAllBlogPosts();
-  const blogPages: MetadataRoute.Sitemap = blogPosts.map((post) => ({
-    url: `${siteUrl}/blog/${post.slug}`,
+  const blogPages: MetadataRoute.Sitemap = getAllBlogPosts().map((post) => ({
+    url: `${SITE_URL}/blog/${post.slug}`,
     lastModified: new Date(post.publishedAt),
     changeFrequency: 'monthly' as const,
-    priority: 0.7,
+    priority: 0.6,
   }));
 
-  return [...staticPages, ...productPages, ...blogPages];
+  return [...staticPages, ...categoryPages, ...productPages, ...blogPages];
 }
-

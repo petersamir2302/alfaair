@@ -39,6 +39,14 @@ export function Breadcrumbs() {
         label = t('brands');
       } else if (segment === 'categories') {
         label = t('categories');
+      } else if (segment === 'cart') {
+        label = language === 'ar' ? 'السلة' : 'Cart';
+      } else if (segment === 'compare') {
+        label = language === 'ar' ? 'المقارنة' : 'Compare';
+      } else if (segment === 'favorites') {
+        label = language === 'ar' ? 'المفضلة' : 'Favorites';
+      } else if (segment === 'blog') {
+        label = language === 'ar' ? 'المدونة' : 'Blog';
       } else if (segment === 'new') {
         label = language === 'ar' ? 'جديد' : 'New';
       } else if (segment.match(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i)) {
@@ -64,20 +72,20 @@ export function Breadcrumbs() {
           {index === 0 ? (
             <Link
               href={item.href}
-              className="flex items-center gap-1 text-gray-300 hover:text-white transition-colors"
+              className="flex items-center gap-1 text-slate-600 hover:text-slate-900 transition-colors"
             >
               <Home className="w-4 h-4" />
               <span className="hidden sm:inline">{item.label}</span>
             </Link>
           ) : (
             <>
-              <span className="text-gray-500">/</span>
+              <span className="text-slate-400">/</span>
               {index === breadcrumbs.length - 1 ? (
-                <span className="text-white font-medium">{item.label}</span>
+                <span className="text-slate-900 font-medium">{item.label}</span>
               ) : (
                 <Link
                   href={item.href}
-                  className="text-gray-300 hover:text-white transition-colors"
+                  className="text-slate-600 hover:text-slate-900 transition-colors"
                 >
                   {item.label}
                 </Link>

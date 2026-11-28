@@ -2,7 +2,7 @@ import { Header } from '@/components/Header';
 import { BlogList } from '@/components/BlogList';
 import type { Metadata } from 'next';
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://alfaair.shop';
+import { SITE_URL as siteUrl } from '@/lib/site';
 
 export const metadata: Metadata = {
   title: "Blog - AC Tips & Guides",

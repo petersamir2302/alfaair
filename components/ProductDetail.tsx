@@ -1,482 +1,278 @@
 'use client';
 
 import Image from 'next/image';
+import Link from 'next/link';
+import { useState } from 'react';
 import { Product } from '@/lib/supabase/types';
 import { useLanguage } from './LanguageProvider';
-import { getTranslation } from '@/lib/i18n';
 import { useCompare } from './CompareProvider';
 import { useCart } from './CartProvider';
 import { useFavorites } from './FavoriteProvider';
 import { useRouter } from 'next/navigation';
-import { Check, X, Scale, ShoppingCart, Plus, Minus, Star, Heart } from 'lucide-react';
-import { useState } from 'react';
-import { BackButton } from './BackButton';
-import { Breadcrumbs } from './Breadcrumbs';
-import Link from 'next/link';
+import { Check, Scale, ShoppingCart, Plus, Minus, Heart, ShieldCheck, Truck, BadgeCheck, Phone, ImageOff } from 'lucide-react';
 import { SimilarProducts } from './SimilarProducts';
+import { WhatsAppIcon } from './WhatsAppIcon';
+import { discountPercent, formatPrice, modelCode, productPath } from '@/lib/catalog';
+import { BUSINESS, SITE_URL, whatsappLink } from '@/lib/site';
 
 interface ProductDetailProps {
   product: Product;
+  brandName?: string | null;
+  crumbs?: { name: string; path: string }[];
 }
 
-export function ProductDetail({ product }: ProductDetailProps) {
+export function ProductDetail({ product, brandName, crumbs = [] }: ProductDetailProps) {
   const { language } = useLanguage();
-  const t = (key: keyof typeof import('@/lib/i18n').translations.ar) => getTranslation(language, key);
+  const ar = language === 'ar';
   const { addToCompare, removeFromCompare, isInCompare, canAddMore, compareItems } = useCompare();
   const { addToCart, isInCart } = useCart();
   const { addToFavorites, removeFromFavorites, isInFavorites } = useFavorites();
   const router = useRouter();
-  const [selectedImageIndex, setSelectedImageIndex] = useState(0);
+  const [selected, setSelected] = useState(0);
   const [quantity, setQuantity] = useState(1);
-  
+  const [imgFailed, setImgFailed] = useState(false);
+
   const inCompare = isInCompare(product.id);
   const inCart = isInCart(product.id);
   const inFavorites = isInFavorites(product.id);
-  const isSoldOut = (product.inventory ?? 0) === 0;
-  const maxQuantity = product.inventory ?? Infinity;
+  const isSoldOut = product.inventory !== null && product.inventory !== undefined && product.inventory <= 0;
+  const maxQuantity = product.inventory && product.inventory > 0 ? product.inventory : 99;
+  const model = modelCode(product);
+  const discount = discountPercent(product);
+  const saving = product.price && product.price_before && product.price_before > product.price ? product.price_before - product.price : 0;
 
-  const handleCompareClick = () => {
-    if (inCompare) {
-      removeFromCompare(product.id);
-    } else {
-      if (canAddMore()) {
-        // Check if this is the first product
-        if (compareItems.length === 0) {
-          addToCompare(product);
-          alert(language === 'ar' 
-            ? `تمت إضافة المنتج للمقارنة. يرجى إضافة منتج آخر للمقارنة.`
-            : `Product added to compare. Please add another product to compare.`
-          );
-        } else {
-          // This will be the second product, redirect to compare page
-          const shouldRedirect = addToCompare(product);
-          if (shouldRedirect) {
-            router.push('/compare');
-          }
-        }
-      } else {
-        alert(language === 'ar' 
-          ? `يمكنك إضافة ما يصل إلى 4 منتجات للمقارنة. يرجى إزالة منتج أولاً.`
-          : `You can add up to 4 products to compare. Please remove a product first.`
-        );
-      }
-    }
+  const name = ar ? product.name_ar : product.name_en || product.name_ar;
+  const description = ar ? product.description_ar : product.description_en || product.description_ar;
+  const additionalSpecs = ar ? product.additional_specs_ar : product.additional_specs_en || product.additional_specs_ar;
+  const images = product.images && product.images.length > 0 ? product.images : product.image_url ? [product.image_url] : [];
+  const image = images[selected] || images[0];
+
+  const waMessage = `السلام عليكم، عايز أطلب ${product.name_ar}${model ? ` (${model})` : ''}${
+    product.price ? ` بسعر ${formatPrice(product.price)}` : ''
+  }${quantity > 1 ? ` - عدد ${quantity}` : ''}\n${SITE_URL}${productPath(product)}`;
+
+  const handleCompare = () => {
+    if (inCompare) return removeFromCompare(product.id);
+    if (!canAddMore()) return alert(ar ? 'تقدر تقارن لحد 4 منتجات. شيل منتج الأول.' : 'You can compare up to 4 products.');
+    if (compareItems.length === 0) {
+      addToCompare(product);
+      alert(ar ? 'اتضاف للمقارنة. اختار منتج تاني علشان تقارن.' : 'Added. Pick another product to compare.');
+    } else if (addToCompare(product)) router.push('/compare');
   };
 
   const handleAddToCart = () => {
-    if (!isSoldOut) {
-      addToCart(product, quantity);
-      setQuantity(1);
-    }
+    if (isSoldOut) return;
+    addToCart(product, quantity);
+    setQuantity(1);
   };
 
-  const handleFavoriteClick = () => {
-    if (inFavorites) {
-      removeFromFavorites(product.id);
-    } else {
-      addToFavorites(product);
-    }
-  };
+  const specs: [string, string][] = [
+    brandName ? [ar ? 'الماركة' : 'Brand', brandName] : null,
+    model ? [ar ? 'الموديل' : 'Model', model] : null,
+    product.power_hp ? [ar ? 'القدرة' : 'Capacity', `${product.power_hp} ${ar ? 'حصان' : 'HP'}`] : null,
+    [ar ? 'التشغيل' : 'Mode', product.hot ? (ar ? 'بارد ساخن' : 'Cool / Heat') : ar ? 'بارد فقط' : 'Cool only'],
+    [ar ? 'النوع' : 'Type', product.inverter ? (ar ? 'إنفرتر' : 'Inverter') : ar ? 'عادي (ثابت السرعة)' : 'Fixed speed'],
+    product.warranty_years ? [ar ? 'الضمان' : 'Warranty', `${product.warranty_years} ${ar ? 'سنوات' : 'years'}`] : null,
+    product.color ? [ar ? 'اللون' : 'Color', product.color] : null,
+    product.coverage_area_sqm ? [ar ? 'المساحة' : 'Area', `${product.coverage_area_sqm} م²`] : null,
+  ].filter(Boolean) as [string, string][];
 
-  const name = language === 'ar' ? product.name_ar : product.name_en;
-  const description = language === 'ar' ? product.description_ar : product.description_en;
-  const additionalSpecs = language === 'ar' ? product.additional_specs_ar : product.additional_specs_en;
-
-  // Get all images - prefer images array, fallback to image_url
-  const allImages = product.images && product.images.length > 0 
-    ? product.images 
-    : (product.image_url ? [product.image_url] : []);
-  
-  const selectedImage = allImages[selectedImageIndex] || allImages[0];
-
-  const features = [
-    { key: 'cold', value: product.cold, label: t('cold') },
-    { key: 'hot', value: product.hot, label: t('hot') },
-    { key: 'inverter', value: product.inverter, label: t('inverter') },
-    { key: 'smart', value: product.smart, label: t('smart') },
-    { key: 'digitalScreen', value: product.digital_screen, label: t('digitalScreen') },
-    { key: 'plasma', value: product.plasma, label: t('plasma') },
-    { key: 'ai', value: product.ai, label: t('ai') },
-  ];
+  const extras = [
+    product.smart && (ar ? 'واي فاي / سمارت' : 'Smart / Wi-Fi'),
+    product.digital_screen && (ar ? 'شاشة ديجيتال' : 'Digital display'),
+    product.plasma && (ar ? 'بلازما لتنقية الهوا' : 'Plasma air purifier'),
+    product.ai && (ar ? 'ذكاء اصطناعي AI' : 'AI'),
+  ].filter(Boolean) as string[];
 
   return (
     <div>
-      <Breadcrumbs />
-      <BackButton />
+      {crumbs.length > 0 && (
+        <nav className="mb-3 flex flex-wrap items-center gap-1 text-sm text-slate-500" aria-label="Breadcrumb">
+          {crumbs.map((c, i) => (
+            <span key={c.path} className="flex items-center gap-1">
+              {i > 0 && <span>/</span>}
+              {i < crumbs.length - 1 ? (
+                <Link href={c.path} className="hover:text-slate-900">{c.name}</Link>
+              ) : (
+                <span className="line-clamp-1 font-semibold text-slate-800">{c.name}</span>
+              )}
+            </span>
+          ))}
+        </nav>
+      )}
 
-      <div className="bg-slate-800 rounded-lg overflow-hidden mb-4">
-        <div className="grid md:grid-cols-2 gap-8 p-4 md:p-8">
-          {selectedImage && (
-            <div className="space-y-4">
-              {/* Main image with hover zoom */}
-              <div className="relative w-full h-96 rounded-lg overflow-hidden group cursor-zoom-in">
-                <Image
-                  src={selectedImage}
-                  alt={name}
-                  fill
-                  className="object-contain transition-transform duration-300 group-hover:scale-110"
-                />
-              </div>
-              
-              {/* Thumbnail gallery */}
-              {allImages.length > 1 && (
-                <div className="grid grid-cols-4 gap-2">
-                  {allImages.map((image, index) => (
-                    <button
-                      key={index}
-                      onClick={() => setSelectedImageIndex(index)}
-                      className={`relative w-full h-20 rounded-lg overflow-hidden border-2 transition-all ${
-                        selectedImageIndex === index
-                          ? 'border-primary scale-105'
-                          : 'border-transparent hover:border-gray-500'
-                      }`}
-                    >
-                      <Image
-                        src={image}
-                        alt={`${name} - Image ${index + 1}`}
-                        fill
-                        className="object-contain"
-                      />
-                    </button>
-                  ))}
-                </div>
-              )}
-            </div>
-          )}
-
-          <div className="flex flex-col md:block">
-            <div className="flex items-center gap-4 mb-4 flex-wrap relative">
-              <h1 className="text-3xl font-bold text-white">{name}</h1>
-              {product.best_seller && (product.inventory ?? 0) > 0 && (
-                <span className="bg-primary text-white px-4 py-1 rounded-full text-sm font-bold shadow-lg">
-                  {t('bestSeller')}
-                </span>
-              )}
-              {(product.inventory ?? 0) === 0 && (
-                <span className="bg-red-500 text-white px-4 py-1 rounded-full text-sm font-bold">
-                  {t('soldOut')}
-                </span>
-              )}
-            </div>
-
-            <div className="space-y-4 mb-6 order-1 md:order-none">
-              {product.price && product.price_before ? (
-                <div className="mb-2">
-                  <div className="text-red-400 line-through text-lg mb-1">
-                    {product.price_before.toLocaleString()} {language === 'ar' ? 'ج.م' : 'EGP'}
-                  </div>
-                  <div className="text-2xl font-bold text-green-400">
-                    {product.price.toLocaleString()} {language === 'ar' ? 'ج.م' : 'EGP'}
-                  </div>
-                </div>
-              ) : product.price ? (
-                <div className="text-2xl font-bold text-white mb-2">
-                  {product.price.toLocaleString()} {language === 'ar' ? 'ج.م' : 'EGP'}
-                </div>
-              ) : null}
-              {product.power_hp && (
-                <div>
-                  <span className="font-medium text-white">{t('power')}:</span>{' '}
-                  <span className="text-gray-300">{product.power_hp} HP</span>
-                </div>
-              )}
-              {product.color && (
-                <div>
-                  <span className="font-medium text-white">{t('color')}:</span>{' '}
-                  <span className="text-gray-300">{product.color}</span>
-                </div>
-              )}
-              {product.warranty_years && (
-                <div>
-                  <span className="font-medium text-white">{t('warranty')}:</span>{' '}
-                  <span className="text-gray-300">{product.warranty_years} {language === 'ar' ? 'سنة' : 'years'}</span>
-                </div>
-              )}
-            </div>
-
-            <div className="mb-6 order-2 md:order-none">
-              <h3 className="font-bold text-white mb-3">{language === 'ar' ? 'المميزات' : 'Features'}</h3>
-              <div className="grid grid-cols-2 gap-3">
-                {features.map(({ key, value, label }) => (
-                  <div key={key} className="flex items-center gap-2">
-                    {value ? (
-                      <Check className="w-5 h-5 text-green-500" />
-                    ) : (
-                      <X className="w-5 h-5 text-red-500" />
-                    )}
-                    <span className="text-gray-300">{label}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {additionalSpecs && (
-              <div className="order-3 md:order-none">
-                <h3 className="font-bold text-white mb-3">{t('additionalSpecs')}</h3>
-                <p className="text-gray-300 leading-relaxed">{additionalSpecs}</p>
+      <div className="grid gap-5 rounded-3xl border border-slate-200 bg-white p-4 shadow-sm md:grid-cols-2 md:gap-10 md:p-8">
+        <div>
+          <div className="relative aspect-square w-full overflow-hidden rounded-2xl bg-gradient-to-b from-slate-50 to-white">
+            {image && !imgFailed ? (
+              <Image src={image} alt={name} fill priority sizes="(max-width: 768px) 100vw, 50vw" className="object-contain p-4" onError={() => setImgFailed(true)} />
+            ) : (
+              <div className="absolute inset-0 flex items-center justify-center text-slate-300">
+                <ImageOff className="h-16 w-16" />
               </div>
             )}
-
-            {description && (
-              <div className="order-4 md:order-none">
-                <div 
-                  className="text-gray-300 mb-6 leading-relaxed prose prose-invert max-w-none"
-                  dangerouslySetInnerHTML={{ __html: description }}
-                />
-              </div>
+            {discount && discount >= 3 && !isSoldOut && (
+              <span className="absolute right-3 top-3 rounded-full bg-red-600 px-3 py-1 text-sm font-bold text-white">
+                {ar ? `خصم ${discount}%` : `-${discount}%`}
+              </span>
             )}
           </div>
+          {images.length > 1 && (
+            <div className="mt-3 grid grid-cols-5 gap-2">
+              {images.map((img, i) => (
+                <button
+                  key={img + i}
+                  onClick={() => {
+                    setSelected(i);
+                    setImgFailed(false);
+                  }}
+                  className={`relative aspect-square overflow-hidden rounded-xl border-2 bg-slate-50 ${selected === i ? 'border-primary' : 'border-transparent hover:border-slate-300'}`}
+                  aria-label={`${name} ${i + 1}`}
+                >
+                  <Image src={img} alt={`${name} ${i + 1}`} fill sizes="80px" className="object-contain p-1" />
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+
+        <div className="flex flex-col">
+          {brandName && <p className="mb-1 text-sm font-bold text-primary-dark">{brandName}</p>}
+          <h1 className="mb-1 text-2xl font-extrabold leading-tight text-slate-900 md:text-3xl">{name}</h1>
+          {model && (
+            <p className="mb-3 text-sm text-slate-500">
+              <span className="font-mono" dir="ltr">{model}</span>
+            </p>
+          )}
+
+          <div className="mb-4 rounded-2xl bg-slate-50 p-4">
+            {product.price ? (
+              <>
+                <div className="flex flex-wrap items-baseline gap-x-3">
+                  <span className="text-3xl font-extrabold text-slate-900">{formatPrice(product.price, language)}</span>
+                  {saving > 0 && <span className="text-base text-slate-400 line-through">{formatPrice(product.price_before!, language)}</span>}
+                </div>
+                {saving > 0 && (
+                  <p className="mt-1 text-sm font-bold text-emerald-700">
+                    {ar ? `هتوفّر ${formatPrice(saving)}` : `You save ${formatPrice(saving, 'en')}`}
+                  </p>
+                )}
+              </>
+            ) : (
+              <span className="text-lg font-bold text-slate-700">{ar ? 'اسأل عن السعر' : 'Ask for price'}</span>
+            )}
+            <p className="mt-2 text-xs text-slate-500">
+              {ar ? 'السعر للجهاز. التوصيل والتركيب حسب منطقتك، واسألنا على التكلفة قبل الطلب.' : 'Price is for the unit. Delivery and installation depend on your area.'}
+            </p>
+            {isSoldOut && <p className="mt-2 font-bold text-red-600">{ar ? 'غير متوفر حالياً — كلمنا نبلغك أول ما يوصل' : 'Currently out of stock'}</p>}
+          </div>
+
+          <div className="mb-4 hidden flex-col gap-2 md:flex">
+            <a
+              href={whatsappLink(waMessage)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center justify-center gap-2 rounded-xl bg-[#25D366] px-5 py-3.5 text-lg font-bold text-white transition hover:bg-[#1ebe5a]"
+            >
+              <WhatsAppIcon className="h-6 w-6" /> {ar ? 'اطلب على واتساب' : 'Order on WhatsApp'}
+            </a>
+            {!isSoldOut && (
+              <div className="flex gap-2">
+                <div className="flex items-center rounded-xl border border-slate-200">
+                  <button onClick={() => setQuantity(Math.max(1, quantity - 1))} className="p-3 text-slate-600 disabled:opacity-40" disabled={quantity <= 1} aria-label="-">
+                    <Minus className="h-4 w-4" />
+                  </button>
+                  <span className="w-8 text-center font-bold text-slate-900">{quantity}</span>
+                  <button onClick={() => setQuantity(Math.min(maxQuantity, quantity + 1))} className="p-3 text-slate-600" aria-label="+">
+                    <Plus className="h-4 w-4" />
+                  </button>
+                </div>
+                <button
+                  onClick={handleAddToCart}
+                  className={`flex flex-1 items-center justify-center gap-2 rounded-xl px-5 py-3 font-bold text-white transition ${inCart ? 'bg-emerald-600' : 'bg-slate-900 hover:bg-primary-dark'}`}
+                >
+                  {inCart ? <Check className="h-5 w-5" /> : <ShoppingCart className="h-5 w-5" />}
+                  {inCart ? (ar ? 'في السلة — أضف تاني' : 'In cart — add more') : ar ? 'أضف للسلة' : 'Add to cart'}
+                </button>
+              </div>
+            )}
+            <a href={`tel:${BUSINESS.phone}`} className="flex items-center justify-center gap-2 rounded-xl border border-slate-200 px-5 py-3 font-bold text-slate-800 hover:bg-slate-50">
+              <Phone className="h-5 w-5" /> {ar ? 'اتصل بينا' : 'Call us'} <span dir="ltr">{BUSINESS.phoneDisplay}</span>
+            </a>
+          </div>
+
+          <div className="mb-4 flex gap-2">
+            <button onClick={() => (inFavorites ? removeFromFavorites(product.id) : addToFavorites(product))} className={`flex items-center gap-1.5 rounded-lg border px-3 py-2 text-sm font-semibold ${inFavorites ? 'border-red-200 bg-red-50 text-red-600' : 'border-slate-200 text-slate-600 hover:bg-slate-50'}`}>
+              <Heart className={`h-4 w-4 ${inFavorites ? 'fill-current' : ''}`} /> {ar ? 'المفضلة' : 'Favorite'}
+            </button>
+            <button onClick={handleCompare} className={`flex items-center gap-1.5 rounded-lg border px-3 py-2 text-sm font-semibold ${inCompare ? 'border-primary/30 bg-primary-lighter text-primary-dark' : 'border-slate-200 text-slate-600 hover:bg-slate-50'}`}>
+              <Scale className="h-4 w-4" /> {ar ? 'قارن' : 'Compare'}
+            </button>
+          </div>
+
+          <ul className="mb-5 grid gap-2 text-sm text-slate-700">
+            <li className="flex items-center gap-2"><BadgeCheck className="h-5 w-5 text-emerald-600" /> {ar ? 'جهاز أصلي جديد من الموزع المعتمد' : 'New, original unit from the authorized distributor'}</li>
+            <li className="flex items-center gap-2"><ShieldCheck className="h-5 w-5 text-emerald-600" /> {ar ? 'ضمان الوكيل الرسمي' : 'Official agent warranty'}</li>
+            <li className="flex items-center gap-2"><Truck className="h-5 w-5 text-emerald-600" /> {ar ? 'توصيل وتركيب في القاهرة الكبرى' : 'Delivery & installation in Greater Cairo'}</li>
+          </ul>
+
+          <h2 className="mb-2 font-extrabold text-slate-900">{ar ? 'المواصفات' : 'Specifications'}</h2>
+          <dl className="mb-4 divide-y divide-slate-100 overflow-hidden rounded-xl border border-slate-200 text-sm">
+            {specs.map(([k, v]) => (
+              <div key={k} className="grid grid-cols-3 gap-2 px-3 py-2">
+                <dt className="text-slate-500">{k}</dt>
+                <dd className="col-span-2 font-semibold text-slate-900">{v}</dd>
+              </div>
+            ))}
+          </dl>
+          {extras.length > 0 && (
+            <div className="mb-4 flex flex-wrap gap-1.5">
+              {extras.map((e) => (
+                <span key={e} className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-700">
+                  <Check className="h-3.5 w-3.5 text-emerald-600" /> {e}
+                </span>
+              ))}
+            </div>
+          )}
         </div>
       </div>
 
-      {/* Sticky Bottom Bar - Mobile */}
-      {!isSoldOut && (
-        <div className="fixed bottom-0 left-0 right-0 z-50 bg-slate-800 border-t border-gray-700 shadow-lg md:hidden">
-          <div className="container mx-auto px-3 py-3">
-            <div className="flex items-center gap-2">
-              {/* Favorite Button */}
-              <button
-                onClick={handleFavoriteClick}
-                className={`flex items-center justify-center h-10 w-10 rounded-lg transition-colors flex-shrink-0 ${
-                  inFavorites
-                    ? 'bg-red-600 text-white'
-                    : 'bg-slate-700 text-gray-300 hover:bg-red-600 hover:text-white'
-                }`}
-                title={inFavorites ? (language === 'ar' ? 'إزالة من المفضلة' : 'Remove from favorites') : (language === 'ar' ? 'إضافة للمفضلة' : 'Add to favorites')}
-              >
-                <Heart className={`w-5 h-5 ${inFavorites ? 'fill-current' : ''}`} />
-              </button>
-              {/* Compare Button */}
-              <button
-                onClick={handleCompareClick}
-                className={`flex items-center justify-center h-10 w-10 rounded-lg transition-colors flex-shrink-0 ${
-                  inCompare
-                    ? 'bg-primary text-white'
-                    : 'bg-slate-700 text-gray-300 hover:bg-primary hover:text-white'
-                }`}
-                title={inCompare ? (language === 'ar' ? 'إزالة من المقارنة' : 'Remove from compare') : (language === 'ar' ? 'إضافة للمقارنة' : 'Add to compare')}
-              >
-                <Scale className="w-5 h-5" />
-              </button>
-
-              {/* Price */}
-              {product.price && product.price_before ? (
-                <div className="flex flex-col items-center gap-0.5 flex-shrink-0">
-                  <span className="text-red-400 line-through text-xs">
-                    {product.price_before.toLocaleString()} {language === 'ar' ? 'ج.م' : 'EGP'}
-                  </span>
-                  <span className="text-green-400 font-bold text-xs">
-                    {product.price.toLocaleString()} {language === 'ar' ? 'ج.م' : 'EGP'}
-                  </span>
-                </div>
-              ) : product.price ? (
-                <div className="text-white font-bold text-xs flex-shrink-0">
-                  {product.price.toLocaleString()} {language === 'ar' ? 'ج.م' : 'EGP'}
-                </div>
-              ) : null}
-              
-              {/* Quantity Controls */}
-              <div className="flex items-center gap-1 flex-shrink-0 h-10">
-                <button
-                  onClick={() => setQuantity(Math.max(1, quantity - 1))}
-                  disabled={quantity <= 1}
-                  className="h-10 w-8 flex items-center justify-center bg-slate-700 hover:bg-slate-600 text-white rounded-lg disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
-                >
-                  <Minus className="w-3.5 h-3.5" />
-                </button>
-                <input
-                  type="number"
-                  min="1"
-                  max={maxQuantity}
-                  value={quantity}
-                  onChange={(e) => {
-                    const val = parseInt(e.target.value) || 1;
-                    setQuantity(Math.min(val, maxQuantity));
-                  }}
-                  onWheel={(e) => e.currentTarget.blur()}
-                  className="h-10 w-10 px-1 bg-slate-700 text-white border border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary text-center text-xs [text-align:center]"
-                />
-                <button
-                  onClick={() => setQuantity(Math.min(maxQuantity, quantity + 1))}
-                  disabled={quantity >= maxQuantity}
-                  className="h-10 w-8 flex items-center justify-center bg-slate-700 hover:bg-slate-600 text-white rounded-lg disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
-                >
-                  <Plus className="w-3.5 h-3.5" />
-                </button>
-              </div>
-
-              {/* Add to Cart Button */}
-              <button
-                onClick={handleAddToCart}
-                className={`flex-1 flex items-center justify-center gap-1.5 h-10 px-2 rounded-lg transition-colors font-medium text-xs ${
-                  inCart
-                    ? 'bg-green-600 hover:bg-green-700 text-white'
-                    : 'bg-primary hover:bg-primary-dark text-white'
-                }`}
-              >
-                <ShoppingCart className="w-4 h-4 flex-shrink-0" />
-                <span className="whitespace-nowrap">
-                  {inCart 
-                    ? (language === 'ar' ? 'في السلة' : 'In Cart')
-                    : (language === 'ar' ? 'إضافة' : 'Add')
-                  }
-                </span>
-              </button>
-            </div>
-          </div>
-        </div>
+      {(description || additionalSpecs) && (
+        <section className="mt-5 rounded-3xl border border-slate-200 bg-white p-4 shadow-sm md:p-8">
+          <h2 className="mb-3 text-xl font-extrabold text-slate-900">{ar ? 'تفاصيل المنتج' : 'Product details'}</h2>
+          {description && <div className="prose max-w-none leading-relaxed prose-headings:text-slate-900" dangerouslySetInnerHTML={{ __html: description }} />}
+          {additionalSpecs && <p className="mt-4 whitespace-pre-line leading-relaxed text-slate-700">{additionalSpecs}</p>}
+        </section>
       )}
 
-      {/* Desktop Sticky Bottom Bar */}
-      {!isSoldOut && (
-        <div className="hidden md:block fixed bottom-0 left-0 right-0 z-50 bg-slate-800 border-t border-gray-700 shadow-lg">
-          <div className="container mx-auto px-4 py-3">
-            <div className="flex items-center justify-between gap-4">
-              {/* Product Info */}
-              <div className="flex items-center gap-4 flex-1">
-                {(product.images && product.images.length > 0 ? product.images[0] : product.image_url) && (
-                  <div className="relative w-16 h-16 rounded-lg overflow-hidden flex-shrink-0">
-                    <Image
-                      src={product.images && product.images.length > 0 ? product.images[0] : product.image_url!}
-                      alt={name}
-                      fill
-                      className="object-contain"
-                    />
-                  </div>
-                )}
-                <div className="flex-1 min-w-0">
-                  <h3 className="text-white font-bold text-lg truncate">{name}</h3>
-                  {product.price && product.price_before ? (
-                    <div className="flex flex-col">
-                      <span className="text-red-400 line-through text-sm">
-                        {product.price_before.toLocaleString()} {language === 'ar' ? 'ج.م' : 'EGP'}
-                      </span>
-                      <span className="text-green-400 font-bold text-xl">
-                        {product.price.toLocaleString()} {language === 'ar' ? 'ج.م' : 'EGP'}
-                      </span>
-                    </div>
-                  ) : product.price ? (
-                    <p className="text-primary font-bold text-xl">
-                      {product.price.toLocaleString()} {language === 'ar' ? 'ج.م' : 'EGP'}
-                    </p>
-                  ) : null}
-                </div>
-              </div>
+      <div className="pb-24 md:pb-8">
+        {product.brand_id && <SimilarProducts productId={product.id} brandId={product.brand_id} powerHp={product.power_hp} filterType="brand" limit={4} />}
+        {product.power_hp !== null && <SimilarProducts productId={product.id} brandId={product.brand_id} powerHp={product.power_hp} filterType="horsepower" limit={4} />}
+      </div>
 
-              {/* Favorite Button */}
-              <button
-                onClick={handleFavoriteClick}
-                className={`flex items-center gap-2 h-12 px-4 rounded-lg transition-colors ${
-                  inFavorites
-                    ? 'bg-red-600 text-white'
-                    : 'bg-slate-700 text-gray-300 hover:bg-red-600 hover:text-white'
-                }`}
-              >
-                <Heart className={`w-4 h-4 ${inFavorites ? 'fill-current' : ''}`} />
-                <span className="text-sm">
-                  {inFavorites 
-                    ? (language === 'ar' ? 'إزالة من المفضلة' : 'Remove from Favorites')
-                    : (language === 'ar' ? 'إضافة للمفضلة' : 'Add to Favorites')
-                  }
-                </span>
-              </button>
-              {/* Compare Button */}
-              <button
-                onClick={handleCompareClick}
-                className={`flex items-center gap-2 h-12 px-4 rounded-lg transition-colors ${
-                  inCompare
-                    ? 'bg-primary text-white'
-                    : 'bg-slate-700 text-gray-300 hover:bg-primary hover:text-white'
-                }`}
-              >
-                <Scale className="w-4 h-4" />
-                <span className="text-sm">
-                  {inCompare 
-                    ? (language === 'ar' ? 'إزالة من المقارنة' : 'Remove from Compare')
-                    : (language === 'ar' ? 'إضافة للمقارنة' : 'Add to Compare')
-                  }
-                </span>
-              </button>
-
-              {/* Quantity Controls */}
-              <div className="flex items-center gap-2 h-12">
-                <span className="text-gray-300 text-sm">{language === 'ar' ? 'الكمية' : 'Quantity'}:</span>
-                <button
-                  onClick={() => setQuantity(Math.max(1, quantity - 1))}
-                  disabled={quantity <= 1}
-                  className="h-12 w-12 flex items-center justify-center bg-slate-700 hover:bg-slate-600 text-white rounded-lg disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
-                >
-                  <Minus className="w-4 h-4" />
-                </button>
-                <input
-                  type="number"
-                  min="1"
-                  max={maxQuantity}
-                  value={quantity}
-                  onChange={(e) => {
-                    const val = parseInt(e.target.value) || 1;
-                    setQuantity(Math.min(val, maxQuantity));
-                  }}
-                  onWheel={(e) => e.currentTarget.blur()}
-                  className="h-12 w-20 px-3 bg-slate-700 text-white border border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary text-center [text-align:center]"
-                />
-                <button
-                  onClick={() => setQuantity(Math.min(maxQuantity, quantity + 1))}
-                  disabled={quantity >= maxQuantity}
-                  className="h-12 w-12 flex items-center justify-center bg-slate-700 hover:bg-slate-600 text-white rounded-lg disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
-                >
-                  <Plus className="w-4 h-4" />
-                </button>
-              </div>
-
-              {/* Add to Cart Button */}
-              <button
-                onClick={handleAddToCart}
-                className={`flex items-center gap-2 h-12 px-8 rounded-lg transition-colors font-medium ${
-                  inCart
-                    ? 'bg-green-600 hover:bg-green-700 text-white'
-                    : 'bg-primary hover:bg-primary-dark text-white'
-                }`}
-              >
-                <ShoppingCart className="w-5 h-5" />
-                <span>
-                  {inCart 
-                    ? (language === 'ar' ? 'في السلة' : 'In Cart')
-                    : (language === 'ar' ? 'إضافة للسلة' : 'Add to Cart')
-                  }
-                </span>
-              </button>
-            </div>
+      {/* Mobile sticky order bar */}
+      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-slate-200 bg-white/95 p-3 shadow-[0_-4px_16px_rgba(0,0,0,0.06)] backdrop-blur md:hidden">
+        <div className="flex items-center gap-2">
+          <div className="min-w-0 flex-1">
+            {product.price ? (
+              <>
+                <div className="text-lg font-extrabold leading-tight text-slate-900">{formatPrice(product.price, language)}</div>
+                {saving > 0 && <div className="text-xs text-slate-400 line-through">{formatPrice(product.price_before!, language)}</div>}
+              </>
+            ) : (
+              <div className="text-sm font-bold text-slate-700">{ar ? 'اسأل عن السعر' : 'Ask for price'}</div>
+            )}
           </div>
+          {!isSoldOut && (
+            <button onClick={handleAddToCart} aria-label={ar ? 'أضف للسلة' : 'Add to cart'} className={`rounded-xl p-3 text-white ${inCart ? 'bg-emerald-600' : 'bg-slate-900'}`}>
+              {inCart ? <Check className="h-5 w-5" /> : <ShoppingCart className="h-5 w-5" />}
+            </button>
+          )}
+          <a href={whatsappLink(waMessage)} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 rounded-xl bg-[#25D366] px-4 py-3 font-bold text-white">
+            <WhatsAppIcon className="h-5 w-5" /> {ar ? 'اطلب واتساب' : 'WhatsApp'}
+          </a>
         </div>
-      )}
-
-      {/* Spacer to prevent content from being hidden behind sticky bar */}
-      {!isSoldOut && <div className="h-24 md:h-28" />}
-
-      {/* Similar Products Sections */}
-      <div className="pb-28 md:pb-36">
-        {product.brand_id && (
-          <SimilarProducts
-            productId={product.id}
-            brandId={product.brand_id}
-            powerHp={product.power_hp}
-            filterType="brand"
-            limit={4}
-          />
-        )}
-        
-        {product.power_hp !== null && (
-          <SimilarProducts
-            productId={product.id}
-            brandId={product.brand_id}
-            powerHp={product.power_hp}
-            filterType="horsepower"
-            limit={4}
-          />
-        )}
       </div>
     </div>
   );
 }
-

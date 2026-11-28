@@ -76,9 +76,9 @@ export function SimilarProducts({ productId, brandId, powerHp, filterType, limit
     : (language === 'ar' ? 'منتجات مشابهة بنفس القوة' : 'Similar Products with the Same Horsepower');
 
   return (
-    <div className="mt-12 mb-24 md:mb-32">
-      <h2 className="text-2xl font-bold text-white mb-6">{sectionTitle}</h2>
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+    <div className="mt-10">
+      <h2 className="text-xl md:text-2xl font-extrabold text-slate-900 mb-4">{sectionTitle}</h2>
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-5">
         {products.map((product) => (
           <ProductCard key={product.id} product={product} />
         ))}

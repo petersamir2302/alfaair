@@ -79,7 +79,7 @@ export function ContactSection() {
   return (
     <section id="contact" className="mb-8 md:mb-16 py-6 md:py-12">
       <div className="text-center mb-6 md:mb-12">
-        <h2 className="text-2xl md:text-4xl font-bold text-white mb-4">{t('getInTouch')}</h2>
+        <h2 className="text-2xl md:text-4xl font-bold text-slate-900 mb-4">{t('getInTouch')}</h2>
       </div>
 
       <div className="flex justify-center">
@@ -89,12 +89,12 @@ export function ContactSection() {
           return (
             <div
               key={contact.type}
-              className="bg-slate-800 rounded-lg p-4 md:p-6 transition-all duration-300 text-center"
+              className="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 md:p-6 transition-all duration-300 text-center"
             >
               <div className={`inline-flex items-center justify-center w-12 h-12 rounded-full ${contact.color} mb-4`}>
                 <Icon className="w-6 h-6" />
               </div>
-              <h3 className="text-lg font-bold text-white mb-4">{contact.label}</h3>
+              <h3 className="text-lg font-bold text-slate-900 mb-4">{contact.label}</h3>
               
               <div className="mb-4 flex justify-center">
                 <div className="relative w-32 h-32 bg-white border-2 border-gray-600 rounded-lg p-2">
@@ -111,7 +111,7 @@ export function ContactSection() {
                 href={contact.link}
                 target={contact.type === 'email' ? undefined : '_blank'}
                 rel={contact.type === 'email' ? undefined : 'noopener noreferrer'}
-                className="text-white hover:text-gray-300 font-medium text-sm transition-colors break-all"
+                className="text-slate-900 hover:text-slate-600 font-medium text-sm transition-colors break-all"
               >
                 {contact.value}
               </Link>

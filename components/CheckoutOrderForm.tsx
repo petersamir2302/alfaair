@@ -132,24 +132,24 @@ export function CheckoutOrderForm({ isOpen, onClose }: CheckoutOrderFormProps) {
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50 p-4">
-      <div className="bg-slate-800 rounded-lg p-6 max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+      <div className="bg-white border border-slate-200 shadow-sm rounded-lg p-6 max-w-2xl w-full max-h-[90vh] overflow-y-auto">
         <div className="flex items-center justify-between mb-6">
           <div className="flex items-center gap-2">
-            <ShoppingCart className="w-6 h-6 text-white" />
-            <h2 className="text-2xl font-bold text-white">{t('orderNow')}</h2>
+            <ShoppingCart className="w-6 h-6 text-slate-900" />
+            <h2 className="text-2xl font-bold text-slate-900">{t('orderNow')}</h2>
           </div>
           <button
             onClick={onClose}
-            className="p-2 hover:bg-slate-700 rounded-lg transition-colors"
+            className="p-2 hover:bg-slate-100 rounded-lg transition-colors"
             aria-label="Close"
           >
-            <X className="w-5 h-5 text-white" />
+            <X className="w-5 h-5 text-slate-900" />
           </button>
         </div>
 
         {/* Order Summary */}
-        <div className="mb-6 bg-slate-700 rounded-lg p-4">
-          <h3 className="text-lg font-bold text-white mb-3">
+        <div className="mb-6 bg-slate-100 rounded-lg p-4">
+          <h3 className="text-lg font-bold text-slate-900 mb-3">
             {language === 'ar' ? 'ملخص الطلب' : 'Order Summary'}
           </h3>
           <div className="space-y-2">
@@ -159,7 +159,7 @@ export function CheckoutOrderForm({ isOpen, onClose }: CheckoutOrderFormProps) {
               const itemTotal = price * item.quantity;
               
               return (
-                <div key={item.product.id} className="flex justify-between text-gray-300">
+                <div key={item.product.id} className="flex justify-between text-slate-600">
                   <span>
                     {name} x {item.quantity}
                   </span>
@@ -186,8 +186,8 @@ export function CheckoutOrderForm({ isOpen, onClose }: CheckoutOrderFormProps) {
 
         {hasSoldOutItems ? (
           <div className="bg-gray-700 rounded-lg p-6 text-center">
-            <p className="text-lg font-semibold text-white">{t('soldOut')}</p>
-            <p className="text-sm text-gray-300 mt-2">
+            <p className="text-lg font-semibold text-slate-900">{t('soldOut')}</p>
+            <p className="text-sm text-slate-600 mt-2">
               {language === 'ar' 
                 ? 'عذراً، بعض المنتجات غير متوفرة حالياً. يرجى إزالتها من السلة.'
                 : 'Sorry, some products are currently out of stock. Please remove them from your cart.'}
@@ -195,12 +195,12 @@ export function CheckoutOrderForm({ isOpen, onClose }: CheckoutOrderFormProps) {
           </div>
         ) : (
           <form onSubmit={handleSubmit} className="space-y-4">
-            <div className="border-t border-gray-700 pt-4">
-              <h3 className="text-lg font-bold text-white mb-4">{t('contactInfo')}</h3>
+            <div className="border-t border-slate-200 pt-4">
+              <h3 className="text-lg font-bold text-slate-900 mb-4">{t('contactInfo')}</h3>
               
               <div className="space-y-4">
                 <div>
-                  <label className="block text-sm font-medium text-gray-300 mb-2">
+                  <label className="block text-sm font-medium text-slate-600 mb-2">
                     {t('yourName')} *
                   </label>
                   <input
@@ -208,12 +208,12 @@ export function CheckoutOrderForm({ isOpen, onClose }: CheckoutOrderFormProps) {
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                     required
-                    className="w-full px-4 py-2 bg-gray-700 text-white border border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary"
+                    className="w-full px-4 py-2 bg-gray-700 text-slate-900 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-gray-300 mb-2">
+                  <label className="block text-sm font-medium text-slate-600 mb-2">
                     {t('yourPhone')} *
                   </label>
                   <input
@@ -221,12 +221,12 @@ export function CheckoutOrderForm({ isOpen, onClose }: CheckoutOrderFormProps) {
                     value={formData.phone}
                     onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                     required
-                    className="w-full px-4 py-2 bg-gray-700 text-white border border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary"
+                    className="w-full px-4 py-2 bg-gray-700 text-slate-900 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-gray-300 mb-2">
+                  <label className="block text-sm font-medium text-slate-600 mb-2">
                     {t('yourEmail')} *
                   </label>
                   <input
@@ -234,19 +234,19 @@ export function CheckoutOrderForm({ isOpen, onClose }: CheckoutOrderFormProps) {
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                     required
-                    className="w-full px-4 py-2 bg-gray-700 text-white border border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary"
+                    className="w-full px-4 py-2 bg-gray-700 text-slate-900 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-gray-300 mb-2">
+                  <label className="block text-sm font-medium text-slate-600 mb-2">
                     {t('orderNotes')}
                   </label>
                   <textarea
                     value={formData.notes}
                     onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
                     rows={4}
-                    className="w-full px-4 py-2 bg-gray-700 text-white border border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary"
+                    className="w-full px-4 py-2 bg-gray-700 text-slate-900 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary"
                   />
                 </div>
               </div>

@@ -23,9 +23,8 @@ export function ContactFAB() {
   const isProductPage = pathname?.startsWith('/products/');
 
   // Adjust bottom position when sticky bar is visible
-  const bottomClass = isProductPage 
-    ? 'bottom-24 md:bottom-28' // Higher when sticky bar is present
-    : 'bottom-6 md:bottom-8'; // Normal position
+  // Product pages have their own sticky WhatsApp/order bar on mobile, so the FAB is desktop-only there.
+  const bottomClass = isProductPage ? 'hidden md:block md:bottom-8' : 'bottom-6 md:bottom-8';
 
   // Contact information
   const phoneNumber = '+201288215167';

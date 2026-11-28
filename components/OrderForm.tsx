@@ -76,10 +76,10 @@ export function OrderForm({ product }: OrderFormProps) {
   };
 
   return (
-    <div className="bg-slate-800 rounded-lg p-6 mt-8">
+    <div className="bg-white border border-slate-200 shadow-sm rounded-lg p-6 mt-8">
       <div className="flex items-center gap-2 mb-6">
-        <ShoppingCart className="w-6 h-6 text-white" />
-        <h2 className="text-2xl font-bold text-white">{t('orderNow')}</h2>
+        <ShoppingCart className="w-6 h-6 text-slate-900" />
+        <h2 className="text-2xl font-bold text-slate-900">{t('orderNow')}</h2>
       </div>
 
       {success && (
@@ -96,8 +96,8 @@ export function OrderForm({ product }: OrderFormProps) {
 
       {isSoldOut ? (
         <div className="bg-gray-700 rounded-lg p-6 text-center">
-          <p className="text-lg font-semibold text-white">{t('soldOut')}</p>
-          <p className="text-sm text-gray-300 mt-2">
+          <p className="text-lg font-semibold text-slate-900">{t('soldOut')}</p>
+          <p className="text-sm text-slate-600 mt-2">
             {language === 'ar' 
               ? 'عذراً، هذا المنتج غير متوفر حالياً'
               : 'Sorry, this product is currently out of stock'}
@@ -106,19 +106,19 @@ export function OrderForm({ product }: OrderFormProps) {
       ) : (
         <form onSubmit={handleSubmit} className="space-y-4">
         <div>
-          <label className="block text-sm font-medium text-gray-300 mb-2">
+          <label className="block text-sm font-medium text-slate-600 mb-2">
             {t('productName')}
           </label>
           <input
             type="text"
             value={productName}
             disabled
-            className="w-full px-4 py-2 bg-gray-700 border border-gray-600 rounded-lg text-gray-300 cursor-not-allowed"
+            className="w-full px-4 py-2 bg-gray-700 border border-slate-300 rounded-lg text-slate-600 cursor-not-allowed"
           />
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-gray-300 mb-2">
+          <label className="block text-sm font-medium text-slate-600 mb-2">
             {t('quantity')}
           </label>
           <input
@@ -127,16 +127,16 @@ export function OrderForm({ product }: OrderFormProps) {
             value={formData.quantity}
             onChange={(e) => setFormData({ ...formData, quantity: parseInt(e.target.value) || 1 })}
             required
-            className="w-full px-4 py-2 bg-gray-700 text-white border border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary"
+            className="w-full px-4 py-2 bg-gray-700 text-slate-900 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary"
           />
         </div>
 
-        <div className="border-t border-gray-700 pt-4">
-          <h3 className="text-lg font-bold text-white mb-4">{t('contactInfo')}</h3>
+        <div className="border-t border-slate-200 pt-4">
+          <h3 className="text-lg font-bold text-slate-900 mb-4">{t('contactInfo')}</h3>
           
           <div className="space-y-4">
             <div>
-              <label className="block text-sm font-medium text-gray-300 mb-2">
+              <label className="block text-sm font-medium text-slate-600 mb-2">
                 {t('yourName')} *
               </label>
               <input
@@ -144,12 +144,12 @@ export function OrderForm({ product }: OrderFormProps) {
                 value={formData.name}
                 onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                 required
-                className="w-full px-4 py-2 bg-gray-700 text-white border border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary"
+                className="w-full px-4 py-2 bg-gray-700 text-slate-900 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary"
               />
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-gray-300 mb-2">
+              <label className="block text-sm font-medium text-slate-600 mb-2">
                 {t('yourPhone')} *
               </label>
               <input
@@ -157,12 +157,12 @@ export function OrderForm({ product }: OrderFormProps) {
                 value={formData.phone}
                 onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                 required
-                className="w-full px-4 py-2 bg-gray-700 text-white border border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary"
+                className="w-full px-4 py-2 bg-gray-700 text-slate-900 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary"
               />
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-gray-300 mb-2">
+              <label className="block text-sm font-medium text-slate-600 mb-2">
                 {t('yourEmail')} *
               </label>
               <input
@@ -170,19 +170,19 @@ export function OrderForm({ product }: OrderFormProps) {
                 value={formData.email}
                 onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                 required
-                className="w-full px-4 py-2 bg-gray-700 text-white border border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary"
+                className="w-full px-4 py-2 bg-gray-700 text-slate-900 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary"
               />
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-gray-300 mb-2">
+              <label className="block text-sm font-medium text-slate-600 mb-2">
                 {t('orderNotes')}
               </label>
               <textarea
                 value={formData.notes}
                 onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
                 rows={4}
-                className="w-full px-4 py-2 bg-gray-700 text-white border border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary"
+                className="w-full px-4 py-2 bg-gray-700 text-slate-900 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary"
               />
             </div>
           </div>

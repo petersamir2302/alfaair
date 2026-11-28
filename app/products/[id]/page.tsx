@@ -1,184 +1,80 @@
-import { notFound } from 'next/navigation';
+import { notFound, permanentRedirect } from 'next/navigation';
+import type { Metadata } from 'next';
 import { createClient } from '@/lib/supabase/server';
 import { Header } from '@/components/Header';
 import { ProductDetail } from '@/components/ProductDetail';
 import { ProductViewTracker } from '@/components/ProductViewTracker';
-import type { Metadata } from 'next';
+import type { Product } from '@/lib/supabase/types';
+import { getBrands } from '@/lib/data';
+import { brandKey, brandName, formatPrice, modelCode, plainText, productIdFromParam, productPath } from '@/lib/catalog';
+import { SITE_URL } from '@/lib/site';
+import { JsonLd, breadcrumbJsonLd, productJsonLd } from '@/lib/seo';
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://alfaair.shop';
+export const revalidate = 300;
+
+async function loadProduct(param: string): Promise<Product | null> {
+  const id = productIdFromParam(param);
+  if (!id) return null;
+  const supabase = await createClient();
+  const { data, error } = await supabase.from('products').select('*').eq('id', id).single();
+  if (error) return null;
+  return data as Product;
+}
 
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
   const { id } = await params;
-  const supabase = await createClient();
-  const { data: product } = await supabase
-    .from('products')
-    .select('*')
-    .eq('id', id)
-    .single();
+  const product = await loadProduct(id);
+  if (!product) return { title: 'المنتج غير موجود', robots: { index: false } };
 
-  if (!product) {
-    return {
-      title: "Product Not Found",
-    };
-  }
-
-  const productName = product.name_ar || product.name_en;
-  const productDescriptionAr = product.description_ar || `شراء ${productName} - مكيف هواء من AlfaAir. أفضل الأسعار مع ضمان شامل.`;
-  const productDescriptionEn = product.description_en || `Buy ${productName} - Premium air conditioning unit from AlfaAir. Best prices and warranty included.`;
-  const productDescription = `${productDescriptionAr} ${productDescriptionEn}`;
-  const productImage = product.images?.[0] || product.image_url || '/logo-v2.png';
-  const productUrl = `${siteUrl}/products/${id}`;
-  const price = product.price ? `${product.price} EGP` : undefined;
+  const brands = await getBrands();
+  const name = product.name_ar || product.name_en;
+  const model = modelCode(product);
+  const price = product.price ? ` بسعر ${formatPrice(product.price)}` : '';
+  const brand = brandName(product, brands) || '';
+  const desc =
+    `${name}${model ? ` موديل ${model}` : ''}${price} من ألفا إير، الموزع المعتمد ل${brand || 'كاريير وميديا'}. ضمان الوكيل وتوصيل وتركيب في القاهرة الكبرى. ` +
+    plainText(product.description_ar).slice(0, 80);
+  const url = `${SITE_URL}${productPath(product)}`;
+  const image = product.images?.[0] || product.image_url || '/logo-v2.png';
 
   return {
-    title: `${productName} | شراء من موقع بيع تكييفات AlfaAir`,
-    description: productDescription,
-    keywords: [
-      productName,
-      "شراء تكييف",
-      "بيع تكييفات",
-      "موقع بيع تكييفات",
-      "مكيف للبيع",
-      "تكييف للبيع",
-      "air conditioning",
-      "AC unit",
-      "مكيف",
-      "تكييف",
-      product.brand_id || "",
-      "Egypt",
-      "AlfaAir",
-      "buy AC online"
-    ].filter(Boolean),
-    openGraph: {
-      title: `${productName} | شراء من موقع بيع تكييفات AlfaAir`,
-      description: productDescription,
-      url: productUrl,
-      type: "website",
-      siteName: "AlfaAir",
-      images: [
-        {
-          url: productImage,
-          width: 1200,
-          height: 630,
-          alt: productName,
-        },
-      ],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: productName,
-      description: productDescription,
-      images: [productImage],
-    },
-    alternates: {
-      canonical: productUrl,
-    },
+    title: `سعر ${name}${model ? ` ${model}` : ''}`,
+    description: desc.slice(0, 300),
+    alternates: { canonical: url },
+    openGraph: { title: `${name}${price}`, description: desc.slice(0, 200), url, type: 'website', images: [{ url: image, alt: name }] },
+    twitter: { card: 'summary_large_image', title: name, description: desc.slice(0, 200), images: [image] },
   };
 }
 
 export default async function ProductPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  const supabase = await createClient();
-  const { data: product, error } = await supabase
-    .from('products')
-    .select('*')
-    .eq('id', id)
-    .single();
+  const product = await loadProduct(id);
+  if (!product) notFound();
 
-  if (error) {
-    console.error('Error fetching product:', error);
-  }
+  // Old /products/<uuid> links (and any wrong slug) go to the readable URL.
+  const canonicalPath = productPath(product);
+  if (decodeURIComponent(`/products/${id}`) !== canonicalPath) permanentRedirect(canonicalPath);
 
-  if (!product || error) {
-    notFound();
-  }
+  const brands = await getBrands();
+  const bKey = brandKey(product, brands);
+  const bName = brandName(product, brands);
 
-  // Generate structured data for product
-  const productName = product.name_ar || product.name_en;
-  const productDescription = product.description_ar || product.description_en;
-  const productImage = product.images?.[0] || product.image_url;
-  
-  const structuredData = {
-    "@context": "https://schema.org",
-    "@type": "Product",
-    "name": productName,
-    "alternateName": product.name_en && product.name_en !== productName ? product.name_en : undefined,
-    "description": productDescription,
-    "image": productImage ? [productImage] : [],
-    "brand": product.brand_id ? {
-      "@type": "Brand",
-      "name": product.brand_id
-    } : undefined,
-    "offers": product.price ? {
-      "@type": "Offer",
-      "url": `${siteUrl}/products/${id}`,
-      "priceCurrency": "EGP",
-      "price": product.price,
-      "priceValidUntil": new Date(Date.now() + 365 * 24 * 60 * 60 * 1000).toISOString().split('T')[0],
-      "availability": product.inventory && product.inventory > 0 
-        ? "https://schema.org/InStock" 
-        : "https://schema.org/OutOfStock",
-      "seller": {
-        "@type": "Organization",
-        "name": "AlfaAir"
-      }
-    } : undefined,
-    "aggregateRating": product.best_seller ? {
-      "@type": "AggregateRating",
-      "ratingValue": "4.5",
-      "reviewCount": "50"
-    } : undefined,
-    "additionalProperty": [
-      product.power_hp && {
-        "@type": "PropertyValue",
-        "name": "Power",
-        "value": `${product.power_hp} HP`
-      },
-      product.color && {
-        "@type": "PropertyValue",
-        "name": "Color",
-        "value": product.color
-      },
-      product.warranty_years && {
-        "@type": "PropertyValue",
-        "name": "Warranty",
-        "value": `${product.warranty_years} years`
-      },
-      product.cold && {
-        "@type": "PropertyValue",
-        "name": "Cooling",
-        "value": "Yes"
-      },
-      product.hot && {
-        "@type": "PropertyValue",
-        "name": "Heating",
-        "value": "Yes"
-      },
-      product.inverter && {
-        "@type": "PropertyValue",
-        "name": "Inverter Technology",
-        "value": "Yes"
-      },
-      product.smart && {
-        "@type": "PropertyValue",
-        "name": "Smart Features",
-        "value": "Yes"
-      }
-    ].filter(Boolean)
-  };
+  const crumbs = [
+    { name: 'الرئيسية', path: '/' },
+    { name: 'كل التكييفات', path: '/products' },
+    ...(bKey !== 'other' ? [{ name: `تكييفات ${bName}`, path: `/ac/${bKey}` }] : []),
+    { name: product.name_ar, path: canonicalPath },
+  ];
 
   return (
     <main className="min-h-screen">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
-      />
+      <JsonLd data={productJsonLd(product, brands)} />
+      <JsonLd data={breadcrumbJsonLd(crumbs)} />
       <ProductViewTracker product={product} />
       <Header />
-      <div className="container mx-auto px-4 py-8 pt-20 md:pt-24">
-        <ProductDetail product={product} />
+      <div className="container mx-auto px-4 pb-4 pt-20 md:pt-28">
+        <ProductDetail product={product} brandName={bName} crumbs={crumbs} />
       </div>
     </main>
   );
 }
-

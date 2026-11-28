@@ -1,5 +1,7 @@
 'use client';
 
+import { productPath } from '@/lib/catalog';
+
 import Image from 'next/image';
 import Link from 'next/link';
 import { useCart } from './CartProvider';
@@ -32,9 +34,9 @@ export function CartView() {
       <div>
         <Breadcrumbs />
         <BackButton />
-        <div className="bg-slate-800 rounded-lg p-12 text-center">
+        <div className="bg-white border border-slate-200 shadow-sm rounded-lg p-12 text-center">
           <ShoppingCart className="w-16 h-16 text-gray-600 mx-auto mb-4" />
-          <p className="text-gray-300 text-lg mb-4">
+          <p className="text-slate-600 text-lg mb-4">
             {language === 'ar' ? 'سلة التسوق فارغة' : 'Your cart is empty'}
           </p>
           <Link
@@ -70,7 +72,7 @@ export function CartView() {
       <BackButton />
       
       <div className="flex items-center justify-between mb-6">
-        <h1 className="text-3xl font-bold text-white">
+        <h1 className="text-3xl font-bold text-slate-900">
           {language === 'ar' ? 'سلة التسوق' : 'Shopping Cart'}
         </h1>
         <button
@@ -98,12 +100,12 @@ export function CartView() {
             return (
               <div
                 key={item.product.id}
-                className="bg-slate-800 rounded-lg p-6 flex flex-col md:flex-row gap-4"
+                className="bg-white border border-slate-200 shadow-sm rounded-lg p-6 flex flex-col md:flex-row gap-4"
               >
                 {imageUrl && (
                   <Link
-                    href={`/products/${item.product.id}`}
-                    className="relative w-full md:w-32 h-32 flex-shrink-0 bg-slate-700 rounded-lg overflow-hidden"
+                    href={productPath(item.product)}
+                    className="relative w-full md:w-32 h-32 flex-shrink-0 bg-slate-100 rounded-lg overflow-hidden"
                   >
                     <Image
                       src={imageUrl}
@@ -115,10 +117,10 @@ export function CartView() {
                 )}
                 <div className="flex-1">
                   <Link
-                    href={`/products/${item.product.id}`}
+                    href={productPath(item.product)}
                     className="block mb-2"
                   >
-                    <h3 className="text-white font-bold text-lg hover:text-primary transition-colors">
+                    <h3 className="text-slate-900 font-bold text-lg hover:text-primary transition-colors">
                       {name}
                     </h3>
                   </Link>
@@ -128,24 +130,24 @@ export function CartView() {
                   
                   {/* Quantity Controls */}
                   <div className="flex items-center gap-4 mb-4">
-                    <label className="text-gray-300 text-sm">
+                    <label className="text-slate-600 text-sm">
                       {language === 'ar' ? 'الكمية' : 'Quantity'}:
                     </label>
                     <div className="flex items-center gap-2">
                       <button
                         onClick={() => updateQuantity(item.product.id, item.quantity - 1)}
                         disabled={item.quantity <= 1}
-                        className="p-2 bg-slate-700 hover:bg-slate-600 text-white rounded disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+                        className="p-2 bg-slate-100 hover:bg-slate-200 text-slate-900 rounded disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
                       >
                         <Minus className="w-4 h-4" />
                       </button>
-                      <span className="text-white font-medium w-12 text-center">
+                      <span className="text-slate-900 font-medium w-12 text-center">
                         {item.quantity}
                       </span>
                       <button
                         onClick={() => updateQuantity(item.product.id, item.quantity + 1)}
                         disabled={item.quantity >= maxQuantity || isSoldOut}
-                        className="p-2 bg-slate-700 hover:bg-slate-600 text-white rounded disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+                        className="p-2 bg-slate-100 hover:bg-slate-200 text-slate-900 rounded disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
                       >
                         <Plus className="w-4 h-4" />
                       </button>
@@ -158,10 +160,10 @@ export function CartView() {
                   </div>
 
                   <div className="flex items-center justify-between">
-                    <span className="text-gray-300">
+                    <span className="text-slate-600">
                       {language === 'ar' ? 'الإجمالي' : 'Subtotal'}:
                     </span>
-                    <span className="text-white font-bold text-lg">
+                    <span className="text-slate-900 font-bold text-lg">
                       {itemTotal.toLocaleString()} {language === 'ar' ? 'ج.م' : 'EGP'}
                     </span>
                   </div>
@@ -180,22 +182,22 @@ export function CartView() {
 
         {/* Order Summary */}
         <div className="md:col-span-1">
-          <div className="bg-slate-800 rounded-lg p-6 sticky top-24">
-            <h2 className="text-xl font-bold text-white mb-4">
+          <div className="bg-white border border-slate-200 shadow-sm rounded-lg p-6 sticky top-24">
+            <h2 className="text-xl font-bold text-slate-900 mb-4">
               {language === 'ar' ? 'ملخص الطلب' : 'Order Summary'}
             </h2>
             
             <div className="space-y-3 mb-6">
-              <div className="flex items-center justify-between text-gray-300">
+              <div className="flex items-center justify-between text-slate-600">
                 <span>{language === 'ar' ? 'عدد المنتجات' : 'Items'}</span>
                 <span>{getTotalItems()}</span>
               </div>
-              <div className="flex items-center justify-between text-gray-300">
+              <div className="flex items-center justify-between text-slate-600">
                 <span>{language === 'ar' ? 'الإجمالي الفرعي' : 'Subtotal'}</span>
                 <span>{getTotalPrice().toLocaleString()} {language === 'ar' ? 'ج.م' : 'EGP'}</span>
               </div>
-              <div className="border-t border-gray-700 pt-3">
-                <div className="flex items-center justify-between text-white font-bold text-xl">
+              <div className="border-t border-slate-200 pt-3">
+                <div className="flex items-center justify-between text-slate-900 font-bold text-xl">
                   <span>{language === 'ar' ? 'الإجمالي' : 'Total'}</span>
                   <span>{getTotalPrice().toLocaleString()} {language === 'ar' ? 'ج.م' : 'EGP'}</span>
                 </div>
@@ -206,7 +208,7 @@ export function CartView() {
             <div className="mb-6 p-4 bg-primary/20 border border-primary/30 rounded-lg">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-sm text-gray-300 mb-1">{t('paymentMethod')}</p>
+                  <p className="text-sm text-slate-600 mb-1">{t('paymentMethod')}</p>
                   <p className="text-primary font-bold text-lg">{t('cod')}</p>
                 </div>
                 <div className="w-12 h-12 bg-primary/20 rounded-full flex items-center justify-center">
@@ -226,7 +228,7 @@ export function CartView() {
 
             <Link
               href="/#products"
-              className="block mt-4 text-center text-gray-300 hover:text-white transition-colors text-sm"
+              className="block mt-4 text-center text-slate-600 hover:text-slate-900 transition-colors text-sm"
             >
               {language === 'ar' ? '← متابعة التسوق' : '← Continue Shopping'}
             </Link>

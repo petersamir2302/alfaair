@@ -1,5 +1,7 @@
 'use client';
 
+import { productPath } from '@/lib/catalog';
+
 import { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -40,10 +42,10 @@ export function CartDrawer() {
       />
       
       {/* Drawer */}
-      <div className={`fixed top-0 ${language === 'ar' ? 'left-0' : 'right-0'} h-full w-full max-w-md bg-slate-800 shadow-xl z-[9999] transform transition-transform duration-300 ease-in-out overflow-hidden flex flex-col`}>
+      <div className={`fixed top-0 ${language === 'ar' ? 'left-0' : 'right-0'} h-full w-full max-w-md bg-white shadow-2xl z-[9999] transform transition-transform duration-300 ease-in-out overflow-hidden flex flex-col`}>
         {/* Header */}
-        <div className="flex items-center justify-between p-4 border-b border-gray-700">
-          <h2 className="text-xl font-bold text-white flex items-center gap-2">
+        <div className="flex items-center justify-between p-4 border-b border-slate-200">
+          <h2 className="text-xl font-bold text-slate-900 flex items-center gap-2">
             <ShoppingCart className="w-5 h-5" />
             <span>{language === 'ar' ? 'سلة التسوق' : 'Shopping Cart'}</span>
             {getTotalItems() > 0 && (
@@ -54,7 +56,7 @@ export function CartDrawer() {
           </h2>
           <button
             onClick={closeCart}
-            className="p-2 text-gray-300 hover:text-white hover:bg-gray-700 rounded-lg transition-colors"
+            className="p-2 text-slate-600 hover:text-slate-900 hover:bg-gray-700 rounded-lg transition-colors"
           >
             <X className="w-5 h-5" />
           </button>
@@ -65,7 +67,7 @@ export function CartDrawer() {
           {cartItems.length === 0 ? (
             <div className="flex flex-col items-center justify-center h-full text-center">
               <ShoppingCart className="w-16 h-16 text-gray-600 mb-4" />
-              <p className="text-gray-300 text-lg mb-4">
+              <p className="text-slate-600 text-lg mb-4">
                 {language === 'ar' ? 'سلة التسوق فارغة' : 'Your cart is empty'}
               </p>
               <Link
@@ -90,13 +92,13 @@ export function CartDrawer() {
                 return (
                   <div
                     key={item.product.id}
-                    className="bg-slate-700 rounded-lg p-4 flex gap-4"
+                    className="bg-slate-100 rounded-lg p-4 flex gap-4"
                   >
                     {imageUrl && (
                       <Link
-                        href={`/products/${item.product.id}`}
+                        href={productPath(item.product)}
                         onClick={closeCart}
-                        className="relative w-20 h-20 flex-shrink-0 bg-slate-600 rounded-lg overflow-hidden"
+                        className="relative w-20 h-20 flex-shrink-0 bg-slate-200 rounded-lg overflow-hidden"
                       >
                         <Image
                           src={imageUrl}
@@ -108,11 +110,11 @@ export function CartDrawer() {
                     )}
                     <div className="flex-1 min-w-0">
                       <Link
-                        href={`/products/${item.product.id}`}
+                        href={productPath(item.product)}
                         onClick={closeCart}
                         className="block"
                       >
-                        <h3 className="text-white font-medium mb-1 truncate">{name}</h3>
+                        <h3 className="text-slate-900 font-medium mb-1 truncate">{name}</h3>
                       </Link>
                       <p className="text-primary font-bold mb-2">
                         {price.toLocaleString()} {language === 'ar' ? 'ج.م' : 'EGP'}
@@ -123,17 +125,17 @@ export function CartDrawer() {
                         <button
                           onClick={() => updateQuantity(item.product.id, item.quantity - 1)}
                           disabled={item.quantity <= 1}
-                          className="p-1 bg-slate-600 hover:bg-slate-500 text-white rounded disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+                          className="p-1 bg-slate-200 hover:bg-slate-500 text-slate-900 rounded disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
                         >
                           <Minus className="w-4 h-4" />
                         </button>
-                        <span className="text-white font-medium w-8 text-center">
+                        <span className="text-slate-900 font-medium w-8 text-center">
                           {item.quantity}
                         </span>
                         <button
                           onClick={() => updateQuantity(item.product.id, item.quantity + 1)}
                           disabled={item.quantity >= maxQuantity || isSoldOut}
-                          className="p-1 bg-slate-600 hover:bg-slate-500 text-white rounded disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+                          className="p-1 bg-slate-200 hover:bg-slate-500 text-slate-900 rounded disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
                         >
                           <Plus className="w-4 h-4" />
                         </button>
@@ -160,19 +162,19 @@ export function CartDrawer() {
 
         {/* Footer */}
         {cartItems.length > 0 && (
-          <div className="border-t border-gray-700 p-4 space-y-4">
+          <div className="border-t border-slate-200 p-4 space-y-4">
             <div className="flex items-center justify-between">
-              <span className="text-gray-300">
+              <span className="text-slate-600">
                 {language === 'ar' ? 'الإجمالي' : 'Total'}
               </span>
-              <span className="text-white font-bold text-xl">
+              <span className="text-slate-900 font-bold text-xl">
                 {getTotalPrice().toLocaleString()} {language === 'ar' ? 'ج.م' : 'EGP'}
               </span>
             </div>
             <div className="flex gap-2">
               <button
                 onClick={clearCart}
-                className="flex-1 px-4 py-2 bg-gray-700 hover:bg-gray-600 text-white rounded-lg transition-colors text-sm"
+                className="flex-1 px-4 py-2 bg-gray-700 hover:bg-gray-600 text-slate-900 rounded-lg transition-colors text-sm"
               >
                 {language === 'ar' ? 'مسح الكل' : 'Clear All'}
               </button>

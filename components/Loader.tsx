@@ -124,7 +124,7 @@ export function Loader() {
   if (!loading) return null;
 
   return (
-    <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/50 backdrop-blur-sm">
+    <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-white/40 backdrop-blur-[2px]">
       <div className="flex flex-col items-center gap-4">
         <div className="relative w-16 h-16 animate-spin">
           <Image
@@ -135,7 +135,7 @@ export function Loader() {
             priority
           />
         </div>
-        <p className="text-white text-sm font-medium">Loading...</p>
+        
       </div>
     </div>
   );

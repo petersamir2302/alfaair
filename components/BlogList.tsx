@@ -36,10 +36,10 @@ export function BlogList() {
     <div className="max-w-6xl mx-auto">
       {/* Header */}
       <div className="text-center mb-12 mt-8">
-        <h1 className="text-4xl md:text-5xl font-bold text-white mb-4">
+        <h1 className="text-4xl md:text-5xl font-bold text-slate-900 mb-4">
           {t('blog')}
         </h1>
-        <p className="text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
+        <p className="text-lg text-gray-600 dark:text-slate-600 max-w-2xl mx-auto">
           {language === 'ar' 
             ? 'نصائح وإرشادات خبراء حول التكييف في مصر'
             : 'Expert tips and guides about air conditioning in Egypt'
@@ -60,7 +60,7 @@ export function BlogList() {
           return (
             <article
               key={post.slug}
-              className="bg-white dark:bg-slate-800 rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300 flex flex-col"
+              className="bg-white dark:bg-white border border-slate-200 shadow-sm rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300 flex flex-col"
             >
               {/* Image */}
               {post.image && (
@@ -89,12 +89,12 @@ export function BlogList() {
                 </h2>
 
                 {/* Excerpt */}
-                <p className="text-gray-600 dark:text-gray-300 mb-4 flex-1 line-clamp-3">
+                <p className="text-gray-600 dark:text-slate-600 mb-4 flex-1 line-clamp-3">
                   {excerpt}
                 </p>
 
                 {/* Meta */}
-                <div className="flex items-center gap-4 text-sm text-gray-500 dark:text-gray-400 mb-4">
+                <div className="flex items-center gap-4 text-sm text-slate-400 dark:text-slate-500 mb-4">
                   <div className="flex items-center gap-1">
                     <Calendar className="w-4 h-4" />
                     <span>{date}</span>

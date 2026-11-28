@@ -11,8 +11,7 @@
 
 body {
   color: rgb(var(--foreground-rgb));
-  background: linear-gradient(to bottom, var(--gradient-start) 0%, var(--gradient-middle) 50%, var(--gradient-end) 100%);
-  background-attachment: fixed;
+  background: #f8fafc; /* slate-50 */
   min-height: 100vh;
   font-family: var(--font-cairo), system-ui, -apple-system, sans-serif;
 }

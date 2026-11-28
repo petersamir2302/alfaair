@@ -5,332 +5,112 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { LanguageSwitcher } from './LanguageSwitcher';
 import { useLanguage } from './LanguageProvider';
-import { getTranslation } from '@/lib/i18n';
 import { useCompare } from './CompareProvider';
 import { useFavorites } from './FavoriteProvider';
 import { useCart } from './CartProvider';
 import { CartDrawer } from './CartDrawer';
-import { Home, Package, Wrench, Info, Phone, Scale, ShoppingCart, BookOpen, Heart, Menu, X } from 'lucide-react';
+import { Scale, ShoppingCart, Heart, Menu, X, Phone } from 'lucide-react';
+import { BUSINESS } from '@/lib/site';
+
+function Badge({ n, color = 'bg-red-500' }: { n: number; color?: string }) {
+  if (!n) return null;
+  return (
+    <span className={`absolute -top-1 ltr:-right-1 rtl:-left-1 flex h-4 min-w-4 items-center justify-center rounded-full px-1 text-[10px] font-bold text-white ${color}`}>
+      {n}
+    </span>
+  );
+}
 
 export function Header() {
   const { language } = useLanguage();
-  const t = (key: keyof typeof import('@/lib/i18n').translations.ar) => getTranslation(language, key);
+  const ar = language === 'ar';
   const { compareItems } = useCompare();
   const { favoriteItems } = useFavorites();
   const { getTotalItems, openCart } = useCart();
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [open, setOpen] = useState(false);
 
-  const isRTL = language === 'ar';
-  const compareCount = compareItems.length;
-  const favoriteCount = favoriteItems.length;
-  const cartCount = getTotalItems();
-
-  const navItems = [
-    { href: '/', icon: Home, label: t('home') },
-    { href: '/#services', icon: Wrench, label: t('services') },
-    { href: '/#products', icon: Package, label: t('products') },
-    { href: '/#about', icon: Info, label: t('aboutUs') },
-    { href: '/blog', icon: BookOpen, label: t('blog') },
-    { href: '/#contact', icon: Phone, label: t('contactUs') },
+  const nav = [
+    { href: '/', label: ar ? 'الرئيسية' : 'Home' },
+    { href: '/products', label: ar ? 'كل التكييفات' : 'All ACs' },
+    { href: '/ac/carrier', label: ar ? 'كاريير' : 'Carrier' },
+    { href: '/ac/midea', label: ar ? 'ميديا' : 'Midea' },
+    { href: '/ac/inverter', label: ar ? 'إنفرتر' : 'Inverter' },
+    { href: '/#services', label: ar ? 'خدماتنا' : 'Services' },
+    { href: '/blog', label: ar ? 'المدونة' : 'Blog' },
+    { href: '/#contact', label: ar ? 'تواصل معنا' : 'Contact' },
   ];
+
+  const iconBtn = 'relative rounded-lg p-2 text-slate-700 transition hover:bg-slate-100';
 
   return (
     <>
       <CartDrawer />
-      <header className="fixed top-0 left-0 right-0 z-50 bg-transparent backdrop-blur-md shadow-lg border-b border-primary/20">
-        <div className="container mx-auto px-4 py-2 md:py-4">
-          <div className="flex items-center justify-between">
-            {isRTL ? (
-              <>
-                <Link href="/" className="flex items-center gap-2 hover:opacity-80 transition-opacity">
-                  <Image
-                    src="/logo-v2.png"
-                    alt="AlfaAir - AC Trading Company Logo"
-                    width={180}
-                    height={60}
-                    className="h-14 md:h-16 w-auto"
-                    priority
-                  />
-                </Link>
-                
-                {/* Desktop Navigation */}
-                <nav className="hidden lg:flex items-center gap-2">
-                  {navItems.map((item) => {
-                    const Icon = item.icon;
-                    return (
-                      <Link
-                        key={item.href}
-                        href={item.href}
-                        className="flex items-center gap-2 px-3 py-2 rounded-lg text-white hover:text-black hover:bg-white/90 transition-all duration-200 font-medium text-sm"
-                      >
-                        <Icon className="w-4 h-4" />
-                        <span>{item.label}</span>
-                      </Link>
-                    );
-                  })}
-                  <Link 
-                    href="/favorites" 
-                    className="relative flex items-center gap-2 px-3 py-2 rounded-lg text-white hover:text-black hover:bg-white/90 transition-all duration-200 font-medium text-sm"
-                  >
-                    <Heart className={`w-4 h-4 ${favoriteCount > 0 ? 'fill-current' : ''}`} />
-                    <span>{isRTL ? 'مفضلة' : 'Favorites'}</span>
-                    {favoriteCount > 0 && (
-                      <span className="absolute -top-1 -right-1 bg-red-500 text-white text-xs font-bold rounded-full w-5 h-5 flex items-center justify-center">
-                        {favoriteCount}
-                      </span>
-                    )}
-                  </Link>
-                  <Link 
-                    href="/compare" 
-                    className="relative flex items-center gap-2 px-3 py-2 rounded-lg text-white hover:text-black hover:bg-white/90 transition-all duration-200 font-medium text-sm"
-                  >
-                    <Scale className="w-4 h-4" />
-                    <span>{isRTL ? 'مقارنة' : 'Compare'}</span>
-                    {compareCount > 0 && (
-                      <span className="absolute -top-1 -right-1 bg-primary text-white text-xs font-bold rounded-full w-5 h-5 flex items-center justify-center">
-                        {compareCount}
-                      </span>
-                    )}
-                  </Link>
-                  <button
-                    onClick={openCart}
-                    className="relative flex items-center gap-2 px-3 py-2 rounded-lg bg-primary/20 hover:bg-primary/40 text-white border-2 border-primary/50 hover:border-primary transition-all duration-200 font-medium text-sm shadow-lg hover:shadow-xl"
-                  >
-                    <ShoppingCart className="w-5 h-5" />
-                    <span className="font-bold">{isRTL ? 'السلة' : 'Cart'}</span>
-                    {cartCount > 0 && (
-                      <span className="absolute -top-2 -right-2 bg-red-500 text-white text-xs font-bold rounded-full w-6 h-6 flex items-center justify-center shadow-lg animate-pulse">
-                        {cartCount}
-                      </span>
-                    )}
-                  </button>
-                  <div className="pl-2 border-r border-primary/20 h-6"></div>
-                  <LanguageSwitcher />
-                </nav>
+      <header className="fixed inset-x-0 top-0 z-50 border-b border-slate-200 bg-white/95 backdrop-blur">
+        <div className="hidden bg-slate-900 text-xs text-slate-200 md:block">
+          <div className="container mx-auto flex items-center justify-between px-4 py-1.5">
+            <span>{ar ? 'موزع معتمد لكاريير وميديا • ضمان الوكيل • توصيل وتركيب في القاهرة الكبرى' : 'Authorized Carrier & Midea distributor • Agent warranty • Delivery & installation in Greater Cairo'}</span>
+            <a href={`tel:${BUSINESS.phone}`} className="flex items-center gap-1.5 font-semibold text-white hover:text-sky-300" dir="ltr">
+              <Phone className="h-3.5 w-3.5" />
+              {BUSINESS.phoneDisplay}
+            </a>
+          </div>
+        </div>
+        <div className="container mx-auto flex items-center justify-between gap-3 px-4 py-2">
+          <Link href="/" className="shrink-0" aria-label="Alfa Air">
+            <Image src="/logo-v2.png" alt="Alfa Air ألفا إير" width={150} height={50} className="h-11 w-auto md:h-12" priority />
+          </Link>
 
-                {/* Mobile Actions */}
-                <div className="flex items-center gap-2 lg:hidden">
-                  <Link 
-                    href="/favorites" 
-                    className="relative p-2 rounded-lg text-white hover:bg-white/20 transition-all duration-200"
-                  >
-                    <Heart className={`w-5 h-5 ${favoriteCount > 0 ? 'fill-current' : ''}`} />
-                    {favoriteCount > 0 && (
-                      <span className="absolute -top-1 -right-1 bg-red-500 text-white text-xs font-bold rounded-full w-5 h-5 flex items-center justify-center">
-                        {favoriteCount}
-                      </span>
-                    )}
-                  </Link>
-                  <Link 
-                    href="/compare" 
-                    className="relative p-2 rounded-lg text-white hover:bg-white/20 transition-all duration-200"
-                  >
-                    <Scale className="w-5 h-5" />
-                    {compareCount > 0 && (
-                      <span className="absolute -top-1 -right-1 bg-primary text-white text-xs font-bold rounded-full w-5 h-5 flex items-center justify-center">
-                        {compareCount}
-                      </span>
-                    )}
-                  </Link>
-                  <button
-                    onClick={openCart}
-                    className="relative p-2 rounded-lg bg-primary/20 hover:bg-primary/40 text-white border-2 border-primary/50 hover:border-primary transition-all duration-200"
-                  >
-                    <ShoppingCart className="w-5 h-5" />
-                    {cartCount > 0 && (
-                      <span className="absolute -top-2 -right-2 bg-red-500 text-white text-xs font-bold rounded-full w-6 h-6 flex items-center justify-center shadow-lg animate-pulse">
-                        {cartCount}
-                      </span>
-                    )}
-                  </button>
-                  <LanguageSwitcher />
-                  <button
-                    onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                    className="p-2 rounded-lg text-white hover:bg-white/20 transition-all duration-200"
-                    aria-label="Toggle menu"
-                  >
-                    {mobileMenuOpen ? (
-                      <X className="w-6 h-6" />
-                    ) : (
-                      <Menu className="w-6 h-6" />
-                    )}
-                  </button>
-                </div>
-              </>
-            ) : (
-              <>
-                {/* Desktop Navigation */}
-                <nav className="hidden lg:flex items-center gap-2">
-                  {navItems.map((item) => {
-                    const Icon = item.icon;
-                    return (
-                      <Link
-                        key={item.href}
-                        href={item.href}
-                        className="flex items-center gap-2 px-3 py-2 rounded-lg text-white hover:text-black hover:bg-white/90 transition-all duration-200 font-medium text-sm"
-                      >
-                        <Icon className="w-4 h-4" />
-                        <span>{item.label}</span>
-                      </Link>
-                    );
-                  })}
-                  <Link 
-                    href="/favorites" 
-                    className="relative flex items-center gap-2 px-3 py-2 rounded-lg text-white hover:text-black hover:bg-white/90 transition-all duration-200 font-medium text-sm"
-                  >
-                    <Heart className={`w-4 h-4 ${favoriteCount > 0 ? 'fill-current' : ''}`} />
-                    <span>{isRTL ? 'مفضلة' : 'Favorites'}</span>
-                    {favoriteCount > 0 && (
-                      <span className="absolute -top-1 -right-1 bg-red-500 text-white text-xs font-bold rounded-full w-5 h-5 flex items-center justify-center">
-                        {favoriteCount}
-                      </span>
-                    )}
-                  </Link>
-                  <Link 
-                    href="/compare" 
-                    className="relative flex items-center gap-2 px-3 py-2 rounded-lg text-white hover:text-black hover:bg-white/90 transition-all duration-200 font-medium text-sm"
-                  >
-                    <Scale className="w-4 h-4" />
-                    <span>{isRTL ? 'مقارنة' : 'Compare'}</span>
-                    {compareCount > 0 && (
-                      <span className="absolute -top-1 -right-1 bg-primary text-white text-xs font-bold rounded-full w-5 h-5 flex items-center justify-center">
-                        {compareCount}
-                      </span>
-                    )}
-                  </Link>
-                  <button
-                    onClick={openCart}
-                    className="relative flex items-center gap-2 px-3 py-2 rounded-lg bg-primary/20 hover:bg-primary/40 text-white border-2 border-primary/50 hover:border-primary transition-all duration-200 font-medium text-sm shadow-lg hover:shadow-xl"
-                  >
-                    <ShoppingCart className="w-5 h-5" />
-                    <span className="font-bold">{isRTL ? 'السلة' : 'Cart'}</span>
-                    {cartCount > 0 && (
-                      <span className="absolute -top-2 -right-2 bg-red-500 text-white text-xs font-bold rounded-full w-6 h-6 flex items-center justify-center shadow-lg animate-pulse">
-                        {cartCount}
-                      </span>
-                    )}
-                  </button>
-                  <div className="pl-2 border-l border-primary/20 h-6"></div>
-                  <LanguageSwitcher />
-                </nav>
+          <nav className="hidden items-center gap-1 lg:flex">
+            {nav.map((item) => (
+              <Link key={item.href} href={item.href} className="rounded-lg px-3 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-100 hover:text-slate-900">
+                {item.label}
+              </Link>
+            ))}
+          </nav>
 
-                {/* Mobile Actions */}
-                <div className="flex items-center gap-2 lg:hidden">
-                  <LanguageSwitcher />
-                  <Link 
-                    href="/favorites" 
-                    className="relative p-2 rounded-lg text-white hover:bg-white/20 transition-all duration-200"
-                  >
-                    <Heart className={`w-5 h-5 ${favoriteCount > 0 ? 'fill-current' : ''}`} />
-                    {favoriteCount > 0 && (
-                      <span className="absolute -top-1 -right-1 bg-red-500 text-white text-xs font-bold rounded-full w-5 h-5 flex items-center justify-center">
-                        {favoriteCount}
-                      </span>
-                    )}
-                  </Link>
-                  <Link 
-                    href="/compare" 
-                    className="relative p-2 rounded-lg text-white hover:bg-white/20 transition-all duration-200"
-                  >
-                    <Scale className="w-5 h-5" />
-                    {compareCount > 0 && (
-                      <span className="absolute -top-1 -right-1 bg-primary text-white text-xs font-bold rounded-full w-5 h-5 flex items-center justify-center">
-                        {compareCount}
-                      </span>
-                    )}
-                  </Link>
-                  <button
-                    onClick={openCart}
-                    className="relative p-2 rounded-lg bg-primary/20 hover:bg-primary/40 text-white border-2 border-primary/50 hover:border-primary transition-all duration-200"
-                  >
-                    <ShoppingCart className="w-5 h-5" />
-                    {cartCount > 0 && (
-                      <span className="absolute -top-2 -right-2 bg-red-500 text-white text-xs font-bold rounded-full w-6 h-6 flex items-center justify-center shadow-lg animate-pulse">
-                        {cartCount}
-                      </span>
-                    )}
-                  </button>
-                  <button
-                    onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                    className="p-2 rounded-lg text-white hover:bg-white/20 transition-all duration-200"
-                    aria-label="Toggle menu"
-                  >
-                    {mobileMenuOpen ? (
-                      <X className="w-6 h-6" />
-                    ) : (
-                      <Menu className="w-6 h-6" />
-                    )}
-                  </button>
-                </div>
-                
-                <Link href="/" className="flex items-center gap-2 hover:opacity-80 transition-opacity">
-                  <Image
-                    src="/logo-v2.png"
-                    alt="AlfaAir - AC Trading Company Logo"
-                    width={180}
-                    height={60}
-                    className="h-14 md:h-16 w-auto"
-                    priority
-                  />
-                </Link>
-              </>
-            )}
+          <div className="flex items-center gap-0.5">
+            <Link href="/favorites" className={iconBtn} aria-label={ar ? 'المفضلة' : 'Favorites'}>
+              <Heart className="h-5 w-5" />
+              <Badge n={favoriteItems.length} />
+            </Link>
+            <Link href="/compare" className={`${iconBtn} hidden sm:block`} aria-label={ar ? 'المقارنة' : 'Compare'}>
+              <Scale className="h-5 w-5" />
+              <Badge n={compareItems.length} color="bg-primary" />
+            </Link>
+            <button onClick={openCart} className={iconBtn} aria-label={ar ? 'السلة' : 'Cart'}>
+              <ShoppingCart className="h-5 w-5" />
+              <Badge n={getTotalItems()} />
+            </button>
+            <div className="hidden sm:block">
+              <LanguageSwitcher />
+            </div>
+            <button onClick={() => setOpen(!open)} className={`${iconBtn} lg:hidden`} aria-label="Menu" aria-expanded={open}>
+              {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+            </button>
           </div>
         </div>
 
-        {/* Mobile Menu */}
-        <div
-          className={`lg:hidden fixed top-[73px] ${isRTL ? 'right-0' : 'left-0'} w-full bg-gradient-to-b from-[#2E5C8A] to-[#4A90E2] shadow-xl border-b border-primary/20 transition-all duration-300 ease-in-out ${
-            mobileMenuOpen ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-full pointer-events-none'
-          }`}
-          style={{ maxHeight: mobileMenuOpen ? 'calc(100vh - 73px)' : '0', overflow: 'hidden' }}
-        >
-          <nav className="container mx-auto px-4 py-4 flex flex-col gap-2">
-            {navItems.map((item) => {
-              const Icon = item.icon;
-              return (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="flex items-center gap-3 px-4 py-3 rounded-lg text-white hover:text-primary-lighter hover:bg-white/20 transition-all duration-200 font-medium"
-                >
-                  <Icon className="w-5 h-5 flex-shrink-0" />
-                  <span>{item.label}</span>
+        {open && (
+          <div className="border-t border-slate-200 bg-white lg:hidden">
+            <nav className="container mx-auto grid gap-1 px-4 py-3">
+              {nav.map((item) => (
+                <Link key={item.href} href={item.href} onClick={() => setOpen(false)} className="rounded-lg px-3 py-2.5 font-semibold text-slate-800 hover:bg-slate-100">
+                  {item.label}
                 </Link>
-              );
-            })}
-            <div className="border-t border-primary/20 my-2"></div>
-            <Link
-              href="/favorites"
-              onClick={() => setMobileMenuOpen(false)}
-              className="relative flex items-center gap-3 px-4 py-3 rounded-lg text-white hover:text-primary-lighter hover:bg-white/20 transition-all duration-200 font-medium"
-            >
-              <Heart className={`w-5 h-5 flex-shrink-0 ${favoriteCount > 0 ? 'fill-current' : ''}`} />
-              <span>{isRTL ? 'مفضلة' : 'Favorites'}</span>
-              {favoriteCount > 0 && (
-                <span className="ml-auto bg-red-500 text-white text-xs font-bold rounded-full px-2 py-1">
-                  {favoriteCount}
-                </span>
-              )}
-            </Link>
-            <Link
-              href="/compare"
-              onClick={() => setMobileMenuOpen(false)}
-              className="relative flex items-center gap-3 px-4 py-3 rounded-lg text-white hover:text-primary-lighter hover:bg-white/20 transition-all duration-200 font-medium"
-            >
-              <Scale className="w-5 h-5 flex-shrink-0" />
-              <span>{isRTL ? 'مقارنة' : 'Compare'}</span>
-              {compareCount > 0 && (
-                <span className="ml-auto bg-primary text-white text-xs font-bold rounded-full px-2 py-1">
-                  {compareCount}
-                </span>
-              )}
-            </Link>
-          </nav>
-        </div>
+              ))}
+              <Link href="/compare" onClick={() => setOpen(false)} className="rounded-lg px-3 py-2.5 font-semibold text-slate-800 hover:bg-slate-100">
+                {ar ? 'المقارنة' : 'Compare'} {compareItems.length ? `(${compareItems.length})` : ''}
+              </Link>
+              <div className="flex items-center justify-between gap-2 border-t border-slate-100 pt-3">
+                <a href={`tel:${BUSINESS.phone}`} className="flex items-center gap-2 rounded-lg bg-slate-900 px-4 py-2.5 text-sm font-bold text-white" dir="ltr">
+                  <Phone className="h-4 w-4" /> {BUSINESS.phoneDisplay}
+                </a>
+                <LanguageSwitcher />
+              </div>
+            </nav>
+          </div>
+        )}
       </header>
     </>
   );
 }
-

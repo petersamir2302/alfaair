@@ -21,12 +21,12 @@ export function FavoritesView() {
       <div>
         <Breadcrumbs />
         <BackButton />
-        <div className="bg-slate-800 rounded-xl p-12 md:p-16 text-center">
+        <div className="bg-white border border-slate-200 shadow-sm rounded-xl p-12 md:p-16 text-center">
           <div className="max-w-md mx-auto">
-            <div className="w-20 h-20 mx-auto mb-6 bg-slate-700 rounded-full flex items-center justify-center">
-              <Heart className="w-10 h-10 text-gray-400" />
+            <div className="w-20 h-20 mx-auto mb-6 bg-slate-100 rounded-full flex items-center justify-center">
+              <Heart className="w-10 h-10 text-slate-500" />
             </div>
-            <p className="text-gray-300 text-lg md:text-xl mb-6">
+            <p className="text-slate-600 text-lg md:text-xl mb-6">
               {language === 'ar' ? 'لا توجد منتجات مفضلة' : 'No favorite products'}
             </p>
             <Link
@@ -49,10 +49,10 @@ export function FavoritesView() {
       
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-6">
         <div>
-          <h1 className="text-2xl md:text-3xl font-bold text-white mb-2">
+          <h1 className="text-2xl md:text-3xl font-bold text-slate-900 mb-2">
             {language === 'ar' ? 'المنتجات المفضلة' : 'Favorite Products'}
           </h1>
-          <p className="text-gray-400 text-sm">
+          <p className="text-slate-500 text-sm">
             {language === 'ar' 
               ? `${favoriteItems.length} منتج${favoriteItems.length > 1 ? 'ات' : ''} مفضل${favoriteItems.length > 1 ? 'ة' : ''}`
               : `${favoriteItems.length} favorite product${favoriteItems.length > 1 ? 's' : ''}`

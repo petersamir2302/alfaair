@@ -1,0 +1,181 @@
+import type { Brand, Product } from '@/lib/supabase/types';
+
+const UUID_AT_END = /([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$/i;
+
+export function slugify(text: string): string {
+  return text
+    .toLowerCase()
+    .replace(/[–—_/\\.,()+]+/g, ' ')
+    .replace(/[^a-z0-9\s-]/g, '')
+    .trim()
+    .replace(/\s+/g, '-')
+    .replace(/-+/g, '-')
+    .slice(0, 80)
+    .replace(/-$/, '');
+}
+
+/** Readable product URL: /products/<english-name-slug>-<uuid>. The uuid keeps lookups exact. */
+export function productPath(product: Pick<Product, 'id' | 'name_en'>): string {
+  const slug = slugify(product.name_en || '');
+  return slug ? `/products/${slug}-${product.id}` : `/products/${product.id}`;
+}
+
+/** Accepts "slug-<uuid>" or a bare uuid; returns the uuid or null. */
+export function productIdFromParam(param: string): string | null {
+  const m = decodeURIComponent(param).match(UUID_AT_END);
+  return m ? m[1].toLowerCase() : null;
+}
+
+/** Strips HTML so descriptions can be used in meta tags / card snippets. */
+export function plainText(html: string | null | undefined): string {
+  if (!html) return '';
+  return html
+    .replace(/<[^>]*>/g, ' ')
+    .replace(/&nbsp;/g, ' ')
+    .replace(/&amp;/g, '&')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+const MODEL_RE = /\b((?:53|42|38)[A-Z]{2,}[A-Z0-9]*-?[0-9A-Z]*(?:-[0-9A-Z]+)?|M1S[A-Z0-9]+-[0-9A-Z]+(?:-[0-9A-Z]+)?|MS[A-Z0-9]+-[0-9A-Z]+(?:-[0-9A-Z]+)?)\b/;
+
+/** Best-effort model code from the product's text fields (e.g. 53KHCT12N-708). */
+export function modelCode(product: Product): string | null {
+  const text = [product.name_en, product.name_ar, product.additional_specs_ar, product.additional_specs_en, plainText(product.description_ar)]
+    .filter(Boolean)
+    .join(' ');
+  const m = text.match(MODEL_RE);
+  return m ? m[1] : null;
+}
+
+export type BrandKey = 'carrier' | 'midea' | 'other';
+
+export function brandKey(product: Product, brands: Brand[] = []): BrandKey {
+  const b = brands.find((x) => x.id === product.brand_id);
+  const text = `${b?.name_en || ''} ${b?.name_ar || ''} ${product.name_en || ''} ${product.name_ar || ''}`.toLowerCase();
+  if (text.includes('carrier') || text.includes('كاريير') || text.includes('كارير')) return 'carrier';
+  if (text.includes('midea') || text.includes('ميديا')) return 'midea';
+  return 'other';
+}
+
+export function brandName(product: Product, brands: Brand[] = [], lang: 'ar' | 'en' = 'ar'): string | null {
+  const b = brands.find((x) => x.id === product.brand_id);
+  if (b) return lang === 'ar' ? b.name_ar : b.name_en;
+  const k = brandKey(product, brands);
+  if (k === 'carrier') return lang === 'ar' ? 'كاريير' : 'Carrier';
+  if (k === 'midea') return lang === 'ar' ? 'ميديا' : 'Midea';
+  return null;
+}
+
+export function isConcealed(product: Product): boolean {
+  const t = `${product.name_ar} ${product.name_en}`.toLowerCase();
+  return t.includes('كونسيلد') || t.includes('مخفي') || t.includes('concealed') || t.includes('ducted');
+}
+
+export function formatHp(hp: number | null | undefined): string {
+  if (hp === null || hp === undefined) return '';
+  return Number(hp).toString();
+}
+
+export function formatPrice(n: number, lang: 'ar' | 'en' = 'ar'): string {
+  return `${Math.round(n).toLocaleString('en-US')} ${lang === 'ar' ? 'ج.م' : 'EGP'}`;
+}
+
+export function discountPercent(product: Product): number | null {
+  if (!product.price || !product.price_before || product.price_before <= product.price) return null;
+  return Math.round((1 - product.price / product.price_before) * 100);
+}
+
+export function sortProducts<T extends Product>(products: T[]): T[] {
+  return [...products].sort((a, b) => {
+    const oa = a.order ?? Infinity;
+    const ob = b.order ?? Infinity;
+    if (oa !== ob) return oa - ob;
+    return new Date(b.created_at).getTime() - new Date(a.created_at).getTime();
+  });
+}
+
+// ---- SEO landing pages: /ac/<slug> ----
+
+export interface CategoryPage {
+  slug: string;
+  titleAr: string; // H1 and <title>
+  shortAr: string; // chip / link label
+  introAr: string;
+  match: (p: Product, brands: Brand[]) => boolean;
+}
+
+const hpIs = (p: Product, hp: number) => Number(p.power_hp) === hp;
+
+export const CATEGORY_PAGES: CategoryPage[] = [
+  {
+    slug: 'carrier',
+    titleAr: 'أسعار تكييف كاريير في مصر',
+    shortAr: 'تكييفات كاريير',
+    introAr:
+      'كل موديلات تكييف كاريير اللي بنبيعها: أوبتيماكس برو، إكس كول، إكس كول إنفرتر، أوبتيماكس إنفرتر وكلاسيكول كونسيلد. ألفا إير موزع معتمد لكاريير، والأسعار هنا محدّثة بأسعار السوق.',
+    match: (p, b) => brandKey(p, b) === 'carrier',
+  },
+  {
+    slug: 'midea',
+    titleAr: 'أسعار تكييف ميديا في مصر',
+    shortAr: 'تكييفات ميديا',
+    introAr:
+      'كل موديلات تكييف ميديا: ميشن برو، إكستريم برو، AI إيكو ماستر إنفرتر وميشن إنفرتر. ألفا إير موزع معتمد لميديا مع ضمان الوكيل.',
+    match: (p, b) => brandKey(p, b) === 'midea',
+  },
+  {
+    slug: '1-5-hp',
+    titleAr: 'أسعار تكييف 1.5 حصان',
+    shortAr: '1.5 حصان',
+    introAr: 'تكييفات 1.5 حصان من كاريير وميديا، بارد فقط وبارد ساخن، عادي وإنفرتر. مناسبة لأوض حتى حوالي 16 متر مربع.',
+    match: (p) => hpIs(p, 1.5) && !isConcealed(p),
+  },
+  {
+    slug: '2-25-hp',
+    titleAr: 'أسعار تكييف 2.25 حصان',
+    shortAr: '2.25 حصان',
+    introAr: 'تكييفات 2.25 حصان من كاريير وميديا، مناسبة للريسبشن والأوض الكبيرة حتى حوالي 24 متر مربع.',
+    match: (p) => hpIs(p, 2.25) && !isConcealed(p),
+  },
+  {
+    slug: '3-hp',
+    titleAr: 'أسعار تكييف 3 حصان',
+    shortAr: '3 حصان',
+    introAr: 'تكييفات 3 حصان من كاريير وميديا للمساحات الواسعة حتى حوالي 32 متر مربع، بارد فقط وبارد ساخن وإنفرتر.',
+    match: (p) => hpIs(p, 3) && !isConcealed(p),
+  },
+  {
+    slug: '4-5-hp',
+    titleAr: 'أسعار تكييف 4 و 5 حصان',
+    shortAr: '4 و 5 حصان',
+    introAr: 'تكييفات سبليت 4 و 5 حصان للمحلات والمكاتب والصالات الكبيرة، من كاريير وميديا.',
+    match: (p) => Number(p.power_hp) >= 4 && !isConcealed(p),
+  },
+  {
+    slug: 'inverter',
+    titleAr: 'أسعار تكييف إنفرتر',
+    shortAr: 'إنفرتر',
+    introAr: 'تكييفات إنفرتر بتوفّر في استهلاك الكهربا لحد 60% مقارنة بالعادي. موديلات كاريير وميديا إنفرتر بكل القدرات.',
+    match: (p) => !!p.inverter,
+  },
+  {
+    slug: 'cool-heat',
+    titleAr: 'أسعار تكييف بارد ساخن',
+    shortAr: 'بارد ساخن',
+    introAr: 'تكييفات بارد ساخن تشتغل صيف وشتا، من كاريير وميديا، عادي وإنفرتر.',
+    match: (p) => !!p.hot,
+  },
+  {
+    slug: 'concealed',
+    titleAr: 'أسعار تكييف كونسيلد (مخفي في السقف)',
+    shortAr: 'كونسيلد',
+    introAr:
+      'تكييفات كاريير كلاسيكول كونسيلد (دكت مخفي في السقف) من 1.5 لحد 7.5 حصان، عادي وإنفرتر، للفلل والمكاتب والمحلات.',
+    match: (p) => isConcealed(p),
+  },
+];
+
+export function categoryBySlug(slug: string): CategoryPage | undefined {
+  return CATEGORY_PAGES.find((c) => c.slug === slug);
+}
