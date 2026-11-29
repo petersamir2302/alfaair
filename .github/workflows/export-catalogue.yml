@@ -1,0 +1,36 @@
+name: Export catalogue
+
+# Saves the full product catalogue (names, descriptions, prices, flags) from the
+# site's price API into prices/catalogue.json, so content can be reviewed and
+# fixed in the repo. Run it by changing prices/export-request.txt or manually.
+
+on:
+  push:
+    branches: [master]
+    paths: ['prices/export-request.txt']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch catalogue
+        env:
+          PRICE_API_TOKEN: ${{ secrets.PRICE_API_TOKEN }}
+        run: |
+          if [ -z "$PRICE_API_TOKEN" ]; then echo "::error::PRICE_API_TOKEN secret is not set"; exit 1; fi
+          curl -sSf https://www.alfaair.shop/api/admin/prices -H "Authorization: Bearer $PRICE_API_TOKEN" \
+            | jq '{exported_at: (now | todate), products: (.products | sort_by(.id))}' > prices/catalogue.json
+          jq '.products | length' prices/catalogue.json
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add prices/catalogue.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Export catalogue"
+          git push
