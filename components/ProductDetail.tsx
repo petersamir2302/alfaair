@@ -240,7 +240,13 @@ export function ProductDetail({ product, brandName, crumbs = [] }: ProductDetail
       {(description || additionalSpecs) && (
         <section className="mt-5 rounded-3xl border border-slate-200 bg-white p-4 shadow-sm md:p-8">
           <h2 className="mb-3 text-xl font-extrabold text-slate-900">{ar ? 'تفاصيل المنتج' : 'Product details'}</h2>
-          {description && <div className="prose max-w-none leading-relaxed prose-headings:text-slate-900" dangerouslySetInnerHTML={{ __html: description }} />}
+          {description &&
+            (/<[a-z][^>]*>/i.test(description) ? (
+              <div className="prose max-w-none leading-relaxed prose-headings:text-slate-900" dangerouslySetInnerHTML={{ __html: description }} />
+            ) : (
+              // Most descriptions are plain text with line breaks; keep the lines.
+              <div className="whitespace-pre-line leading-loose text-slate-700">{description.trim()}</div>
+            ))}
           {additionalSpecs && <p className="mt-4 whitespace-pre-line leading-relaxed text-slate-700">{additionalSpecs}</p>}
         </section>
       )}
