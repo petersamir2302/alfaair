@@ -35,7 +35,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
     `${name}${model ? ` موديل ${model}` : ''}${price} من ألفا إير، الموزع المعتمد ل${brand || 'كاريير وميديا'}. ضمان الوكيل وتوصيل وتركيب في القاهرة الكبرى. ` +
     plainText(product.description_ar).slice(0, 80);
   const url = `${SITE_URL}${productPath(product)}`;
-  const image = product.images?.[0] || product.image_url || '/logo-v2.png';
+  const image = product.images?.[0] || product.image_url || '/logo-alfa-air-full.png';
 
   return {
     title: `سعر ${name}${model ? ` ${model}` : ''}`,

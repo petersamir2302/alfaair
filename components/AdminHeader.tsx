@@ -47,7 +47,7 @@ export function AdminHeader() {
         <div className="flex items-center justify-between">
           <Link href="/admin" className="flex items-center gap-2 hover:opacity-80 transition-opacity">
             <Image
-              src="/logo-v2.png"
+              src="/logo-alfa-air.png"
               alt="AlfaAir"
               width={120}
               height={40}

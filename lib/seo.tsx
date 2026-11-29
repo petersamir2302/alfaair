@@ -13,7 +13,7 @@ export function businessJsonLd() {
     alternateName: ['ألفا إير', 'AlfaAir', 'Alfa Air Egypt'],
     description: 'ألفا إير موزع معتمد لتكييفات كاريير وميديا في مصر: بيع، توصيل، تركيب وصيانة في القاهرة الكبرى.',
     url: SITE_URL,
-    logo: `${SITE_URL}/logo-v2.png`,
+    logo: `${SITE_URL}/logo-alfa-air-full.png`,
     image: `${SITE_URL}/hero-v2.jpeg`,
     telephone: BUSINESS.phone,
     email: BUSINESS.email,

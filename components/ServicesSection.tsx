@@ -45,7 +45,7 @@ export function ServicesSection() {
           <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 md:p-6 transition-all duration-300">
             <div className="flex justify-center mb-4">
               <Image
-                src="/logo-v2.png"
+                src="/logo-alfa-air.png"
                 alt="AlfaAir"
                 width={200}
                 height={67}

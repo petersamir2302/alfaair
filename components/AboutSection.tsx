@@ -15,7 +15,7 @@ export function AboutSection() {
           <div className="text-center mb-4 md:mb-8">
             <div className="flex justify-center mb-4 md:mb-6">
               <Image
-                src="/logo-v2.png"
+                src="/logo-alfa-air.png"
                 alt="AlfaAir"
                 width={200}
                 height={67}

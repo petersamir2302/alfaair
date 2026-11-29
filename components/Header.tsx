@@ -57,7 +57,7 @@ export function Header() {
         </div>
         <div className="container mx-auto flex items-center justify-between gap-3 px-4 py-2">
           <Link href="/" className="shrink-0" aria-label="Alfa Air">
-            <Image src="/logo-v2.png" alt="Alfa Air ألفا إير" width={150} height={50} className="h-11 w-auto md:h-12" priority />
+            <Image src="/logo-alfa-air.png" alt="Alfa Air ألفا إير" width={900} height={252} className="h-12 w-auto md:h-14" priority />
           </Link>
 
           <nav className="hidden items-center gap-1 lg:flex">
