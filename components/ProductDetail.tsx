@@ -103,9 +103,9 @@ export function ProductDetail({ product, brandName, crumbs = [] }: ProductDetail
 
       <div className="grid gap-5 rounded-3xl border border-slate-200 bg-white p-4 shadow-sm md:grid-cols-2 md:gap-10 md:p-8">
         <div>
-          <div className="relative aspect-[4/3] md:aspect-square w-full overflow-hidden rounded-2xl bg-gradient-to-b from-slate-50 to-white">
+          <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-gradient-to-b from-slate-50 to-white">
             {image && !imgFailed ? (
-              <Image src={image} alt={name} fill priority sizes="(max-width: 768px) 100vw, 50vw" className="object-contain p-4" onError={() => setImgFailed(true)} />
+              <Image src={image} alt={name} fill priority sizes="(max-width: 768px) 100vw, 50vw" className="object-contain" onError={() => setImgFailed(true)} />
             ) : (
               <div className="absolute inset-0 flex items-center justify-center text-slate-300">
                 <ImageOff className="h-16 w-16" />
