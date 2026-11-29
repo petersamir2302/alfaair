@@ -1,0 +1,42 @@
+name: Download product images
+
+# Downloads every product image currently used on the site (URLs from
+# prices/catalogue.json) and pushes them to the images-raw branch, so they can be
+# cleaned up (trimmed / resized) in the repo. Does not touch the site.
+
+on:
+  push:
+    branches: [master]
+    paths: ['prices/images-request.txt']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  download:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download
+        run: |
+          mkdir -p /tmp/raw
+          jq -r '.products[] | .id as $id | (.images // [])[] | select(startswith("http")) | "\($id)\t\(.)"' prices/catalogue.json | sort -u > /tmp/list.tsv
+          wc -l /tmp/list.tsv
+          while IFS=$'\t' read -r id url; do
+            name="$(basename "$url")"
+            curl -sSfL --retry 2 -o "/tmp/raw/$name" "$url" || echo "FAILED $url"
+          done < /tmp/list.tsv
+          cp /tmp/list.tsv /tmp/raw/list.tsv
+          ls /tmp/raw | wc -l
+      - name: Push to images-raw branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan images-raw
+          git rm -rq --cached .
+          find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          cp -r /tmp/raw ./raw
+          git add raw
+          git commit -qm "Raw product images $(date -u +%F)"
+          git push -f origin images-raw
