@@ -40,13 +40,13 @@ export function Header() {
     { href: '/#contact', label: ar ? 'تواصل معنا' : 'Contact' },
   ];
 
-  const iconBtn = 'relative rounded-lg p-2 text-slate-700 transition hover:bg-slate-100';
+  const iconBtn = 'relative rounded-lg p-2 text-sky-100 transition hover:bg-white/10 hover:text-white';
 
   return (
     <>
       <CartDrawer />
-      <header className="fixed inset-x-0 top-0 z-50 border-b border-slate-200 bg-white/95 backdrop-blur">
-        <div className="hidden bg-slate-900 text-xs text-slate-200 md:block">
+      <header className="fixed inset-x-0 top-0 z-50 border-b border-sky-300/15 bg-[#0b1e36]/85 shadow-lg shadow-black/10 backdrop-blur-md">
+        <div className="hidden border-b border-white/5 bg-black/20 text-xs text-sky-100/80 md:block">
           <div className="container mx-auto flex items-center justify-between px-4 py-1.5">
             <span>{ar ? 'موزع معتمد لكاريير وميديا • ضمان الوكيل • توصيل وتركيب في القاهرة الكبرى' : 'Authorized Carrier & Midea distributor • Agent warranty • Delivery & installation in Greater Cairo'}</span>
             <a href={`tel:${BUSINESS.phone}`} className="flex items-center gap-1.5 font-semibold text-white hover:text-sky-300" dir="ltr">
@@ -57,12 +57,12 @@ export function Header() {
         </div>
         <div className="container mx-auto flex items-center justify-between gap-3 px-4 py-2">
           <Link href="/" className="shrink-0" aria-label="Alfa Air">
-            <Image src="/logo-alfa-air.png" alt="Alfa Air ألفا إير" width={900} height={252} className="h-12 w-auto md:h-14" priority />
+            <span className="block rounded-xl bg-white px-2.5 py-1 shadow-md shadow-sky-900/30"><Image src="/logo-alfa-air.png" alt="Alfa Air ألفا إير" width={900} height={252} className="h-9 w-auto md:h-11" priority /></span>
           </Link>
 
           <nav className="hidden items-center gap-1 lg:flex">
             {nav.map((item) => (
-              <Link key={item.href} href={item.href} className="rounded-lg px-3 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-100 hover:text-slate-900">
+              <Link key={item.href} href={item.href} className="rounded-lg px-3 py-2 text-sm font-semibold text-sky-100/90 transition hover:bg-white/10 hover:text-white">
                 {item.label}
               </Link>
             ))}
@@ -91,18 +91,18 @@ export function Header() {
         </div>
 
         {open && (
-          <div className="border-t border-slate-200 bg-white lg:hidden">
+          <div className="border-t border-white/10 bg-[#0b1e36] lg:hidden">
             <nav className="container mx-auto grid gap-1 px-4 py-3">
               {nav.map((item) => (
-                <Link key={item.href} href={item.href} onClick={() => setOpen(false)} className="rounded-lg px-3 py-2.5 font-semibold text-slate-800 hover:bg-slate-100">
+                <Link key={item.href} href={item.href} onClick={() => setOpen(false)} className="rounded-lg px-3 py-2.5 font-semibold text-sky-50 hover:bg-white/10">
                   {item.label}
                 </Link>
               ))}
-              <Link href="/compare" onClick={() => setOpen(false)} className="rounded-lg px-3 py-2.5 font-semibold text-slate-800 hover:bg-slate-100">
+              <Link href="/compare" onClick={() => setOpen(false)} className="rounded-lg px-3 py-2.5 font-semibold text-sky-50 hover:bg-white/10">
                 {ar ? 'المقارنة' : 'Compare'} {compareItems.length ? `(${compareItems.length})` : ''}
               </Link>
-              <div className="flex items-center justify-between gap-2 border-t border-slate-100 pt-3">
-                <a href={`tel:${BUSINESS.phone}`} className="flex items-center gap-2 rounded-lg bg-slate-900 px-4 py-2.5 text-sm font-bold text-white" dir="ltr">
+              <div className="flex items-center justify-between gap-2 border-t border-white/10 pt-3">
+                <a href={`tel:${BUSINESS.phone}`} className="flex items-center gap-2 rounded-lg bg-gradient-to-l from-[#1f5f99] to-[#3b9be8] px-4 py-2.5 text-sm font-bold text-white" dir="ltr">
                   <Phone className="h-4 w-4" /> {BUSINESS.phoneDisplay}
                 </a>
                 <LanguageSwitcher />

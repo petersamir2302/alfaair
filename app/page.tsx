@@ -7,6 +7,7 @@ import { WhyChooseUsSection } from '@/components/WhyChooseUsSection';
 import { AboutSection } from '@/components/AboutSection';
 import { ContactSection } from '@/components/ContactSection';
 import { HomeHero } from '@/components/HomeHero';
+import { SectionHeading } from '@/components/SectionHeading';
 import { CategoryLinks } from '@/components/CategoryLinks';
 import { FaqSection, faqJsonLd } from '@/components/FaqSection';
 import { getBrands, getProducts } from '@/lib/data';
@@ -36,26 +37,32 @@ export default async function HomePage() {
   const featured = products.filter((p) => (p.inventory ?? 1) > 0).slice(0, 8);
 
   return (
-    <main className="min-h-screen">
+    <main className="relative min-h-screen">
+      <div aria-hidden className="home-top-band" />
+      <div aria-hidden className="pre-footer-band" />
       <JsonLd data={businessJsonLd()} />
       <JsonLd data={faqJsonLd(HOME_FAQ)} />
       <JsonLd data={itemListJsonLd(products, 'تكييفات كاريير وميديا - ألفا إير')} />
       <Header />
-      <div className="container mx-auto px-4 pb-4 pt-20 md:pt-28">
+      <div className="container mx-auto px-4 pb-16 pt-20 md:pt-28">
         <HomeHero productCount={products.length} minPrice={minPrice} />
 
         <CategoryLinks title="تسوّق حسب النوع" />
 
         <section id="products" data-reveal className="mb-10 md:mb-14">
-          <div className="mb-4 flex items-end justify-between gap-3">
-            <h2 className="title-line text-xl font-extrabold text-slate-900 md:text-3xl">أحسن العروض دلوقتي</h2>
-            <Link href="/products" className="shrink-0 text-sm font-bold text-primary-dark hover:underline">
-              كل الـ{products.length} تكييف ←
-            </Link>
-          </div>
+          <SectionHeading
+            align="start"
+            eyebrow="عروض الموسم"
+            title="أحسن العروض دلوقتي"
+            action={
+              <Link href="/products" className="shrink-0 rounded-full bg-white/80 px-4 py-2 text-sm font-bold text-[#12355c] shadow ring-1 ring-sky-200 transition hover:bg-white">
+                كل الـ{products.length} تكييف ←
+              </Link>
+            }
+          />
           <ProductList initialProducts={featured} brands={brands} hideControls />
           <div className="mt-6 text-center">
-            <Link href="/products" className="inline-block rounded-xl bg-slate-900 px-6 py-3 font-bold text-white transition hover:bg-primary-dark">
+            <Link href="/products" className="inline-block rounded-2xl bg-gradient-to-l from-[#12355c] to-[#1f5f99] px-8 py-3.5 font-bold text-white shadow-lg shadow-sky-900/30 transition hover:-translate-y-0.5 hover:from-[#1f5f99] hover:to-[#3b9be8]">
               شوف كل التكييفات والأسعار
             </Link>
           </div>

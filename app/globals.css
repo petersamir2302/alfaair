@@ -342,3 +342,124 @@ html:not(.reveal-ready) .title-line::after { width: 56px; }
   outline-offset: 2px;
 }
 
+
+/* ============ Site-wide "frost" redesign ============ */
+:root {
+  --navy-950: #071526;
+  --navy-900: #0b1e36;
+  --navy-800: #12355c;
+  --ice: #9be0ff;
+  --ice-soft: #e8f4fd;
+}
+html { background: #e6f2fc; }
+body {
+  /* light icy page for every route; the homepage adds its own dark top band */
+  background:
+    radial-gradient(900px 500px at 100% 0%, rgba(155, 224, 255, 0.35), transparent 60%),
+    linear-gradient(180deg, #e6f2fc 0, #f3f9fe 600px, #f5faff 60%, #dcecf9 100%) !important;
+  background-repeat: no-repeat !important;
+}
+/* homepage: dark navy band behind the hero that melts into the light middle */
+.home-top-band {
+  position: absolute; inset-inline: 0; top: 0; height: 1150px; z-index: -2; pointer-events: none;
+  background:
+    radial-gradient(1100px 560px at 85% 0%, rgba(56, 145, 230, 0.55), transparent 60%),
+    radial-gradient(800px 480px at 0% 10%, rgba(155, 224, 255, 0.2), transparent 60%),
+    linear-gradient(180deg, var(--navy-950) 0, var(--navy-900) 30%, #1d4f86 62%, rgba(207, 230, 248, 0.6) 85%, transparent 100%);
+}
+@media (max-width: 767px) { .home-top-band { height: 1250px; } }
+/* dark band above the footer */
+.pre-footer-band {
+  position: absolute; inset-inline: 0; bottom: 0; height: 700px; z-index: -2; pointer-events: none;
+  background: linear-gradient(180deg, transparent 0, #c9e2f6 35%, #2a5f97 80%, var(--navy-900) 100%);
+}
+
+/* page-wide falling snow (fixed to the viewport, sits behind content) */
+.site-snow {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+}
+.site-snow span {
+  position: absolute;
+  top: -8%;
+  height: 100%;
+  color: #8fd6ff;
+  text-shadow: 0 0 6px rgba(56, 145, 230, 0.55), 0 0 1px rgba(11, 30, 54, 0.4);
+  font-size: var(--s, 12px);
+  line-height: 1;
+  animation: snow-fall var(--d, 12s) linear infinite;
+  animation-delay: var(--delay, 0s);
+  will-change: transform;
+}
+.site-glow {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(30px);
+  animation: cold-glow 14s ease-in-out infinite;
+}
+@media (max-width: 767px) {
+  .site-snow span:nth-child(3n) { display: none; }
+}
+
+/* section heading eyebrow + gradient text */
+.eyebrow {
+  display: inline-flex; align-items: center; gap: .4rem;
+  border-radius: 9999px; padding: .3rem .85rem;
+  font-size: .75rem; font-weight: 800;
+  color: #12558f; background: linear-gradient(90deg, #dff1ff, #f2f9ff);
+  border: 1px solid #b9defa;
+}
+.eyebrow-dark { color: var(--ice); background: rgba(155, 224, 255, .1); border-color: rgba(155, 224, 255, .3); }
+.text-ice-gradient {
+  background: linear-gradient(90deg, #9be0ff, #ffffff 60%, #9be0ff);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.text-navy-gradient {
+  background: linear-gradient(90deg, #0b1e36, #1f5f99);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+
+/* glass cards */
+.glass-light {
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(185, 222, 250, 0.9);
+  box-shadow: 0 10px 30px -12px rgba(18, 53, 92, 0.25);
+}
+.glass-dark {
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(155, 224, 255, 0.18);
+}
+.icon-tile {
+  display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 1rem;
+  background: linear-gradient(135deg, #1f5f99, #3b9be8 55%, #9be0ff);
+  color: #fff;
+  box-shadow: 0 10px 20px -8px rgba(31, 95, 153, 0.7), inset 0 1px 0 rgba(255,255,255,.35);
+}
+.lift { transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease; }
+.lift:hover { transform: translateY(-4px); box-shadow: 0 22px 40px -18px rgba(18, 53, 92, 0.45); }
+
+/* product image stage */
+.product-stage {
+  background:
+    radial-gradient(70% 60% at 50% 42%, #ffffff 0%, #eef7fe 55%, #d6eafa 100%);
+}
+.product-stage::before {
+  content: ""; position: absolute; left: 18%; right: 18%; bottom: 9%; height: 10%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(18, 53, 92, 0.22), transparent);
+  filter: blur(2px);
+}
+.product-img { filter: drop-shadow(0 14px 14px rgba(18, 53, 92, 0.18)) saturate(1.12) contrast(1.04); }
+
+@media (prefers-reduced-motion: reduce) {
+  .site-snow { display: none; }
+  .site-glow, .lift { animation: none !important; transition: none !important; }
+}

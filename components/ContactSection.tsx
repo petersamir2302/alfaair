@@ -1,4 +1,5 @@
 'use client';
+import { SectionHeading } from './SectionHeading';
 
 import { useLanguage } from './LanguageProvider';
 import { getTranslation } from '@/lib/i18n';
@@ -77,47 +78,33 @@ export function ContactSection() {
   ];
 
   return (
-    <section data-reveal id="contact" className="mb-8 md:mb-16 py-6 md:py-12">
-      <div className="text-center mb-6 md:mb-12">
-        <h2 className="text-2xl md:text-4xl font-bold text-slate-900 mb-4">{t('getInTouch')}</h2>
-      </div>
-
-      <div className="flex justify-center">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 md:gap-6 text-left">
-        {contacts.map((contact) => {
-          const Icon = contact.icon;
-          return (
-            <div
-              key={contact.type}
-              className="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 md:p-6 transition-all duration-300 text-center"
-            >
-              <div className={`inline-flex items-center justify-center w-12 h-12 rounded-full ${contact.color} mb-4`}>
-                <Icon className="w-6 h-6" />
-              </div>
-              <h3 className="text-lg font-bold text-slate-900 mb-4">{contact.label}</h3>
-              
-              <div className="mb-4 flex justify-center">
-                <div className="relative w-32 h-32 bg-white border-2 border-gray-600 rounded-lg p-2">
-                  <Image
-                    src={contact.qr}
-                    alt={`${contact.label} QR Code`}
-                    fill
-                    className="object-contain rounded"
-                  />
+    <section data-reveal id="contact" className="relative mb-6 overflow-hidden rounded-[2rem] bg-gradient-to-br from-[#071526] via-[#0f2d50] to-[#1f5f99] px-4 py-10 text-white shadow-2xl shadow-sky-950/30 md:mb-10 md:px-10 md:py-14">
+      <div aria-hidden className="hero-glow -top-1/3 left-[-10%]" />
+      <div className="relative">
+        <SectionHeading dark eyebrow={language === 'ar' ? 'إحنا معاك' : "We're here"} title={t('getInTouch')} sub={language === 'ar' ? 'كلمنا، ابعتلنا واتساب، أو صوّر الكود بموبايلك' : 'Call, WhatsApp, or scan a code with your phone'} />
+        <div data-reveal-grid className="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-5 xl:grid-cols-4">
+          {contacts.map((contact) => {
+            const Icon = contact.icon;
+            return (
+              <div key={contact.type} className="glass-dark lift flex flex-col items-center rounded-2xl p-3 text-center md:p-5">
+                <div className="mb-2 flex items-center gap-2">
+                  <span className="icon-tile h-8 w-8 rounded-lg"><Icon className="h-4 w-4" /></span>
+                  <h3 className="text-sm font-bold text-white md:text-base">{contact.label}</h3>
                 </div>
+                <div className="relative mb-3 h-24 w-24 rounded-xl bg-white p-1.5 shadow-lg shadow-black/20 md:h-32 md:w-32">
+                  <Image src={contact.qr} alt={`${contact.label} QR Code`} fill className="rounded-lg object-contain p-1.5" />
+                </div>
+                <Link
+                  href={contact.link}
+                  target={contact.type === 'email' ? undefined : '_blank'}
+                  rel={contact.type === 'email' ? undefined : 'noopener noreferrer'}
+                  className="break-all text-xs font-semibold text-sky-200 transition-colors hover:text-white md:text-sm"
+                >
+                  {contact.value}
+                </Link>
               </div>
-
-              <Link
-                href={contact.link}
-                target={contact.type === 'email' ? undefined : '_blank'}
-                rel={contact.type === 'email' ? undefined : 'noopener noreferrer'}
-                className="text-slate-900 hover:text-slate-600 font-medium text-sm transition-colors break-all"
-              >
-                {contact.value}
-              </Link>
-            </div>
-          );
-        })}
+            );
+          })}
         </div>
       </div>
     </section>

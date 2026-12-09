@@ -36,7 +36,7 @@ export function HomeHero({ productCount, minPrice }: { productCount: number; min
   ];
 
   return (
-    <section className="relative mb-8 overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-[#12355c] to-[#1f5f99] text-white md:mb-12">
+    <section className="relative mb-8 overflow-hidden rounded-[2rem] bg-gradient-to-br from-[#071526] via-[#12355c] to-[#1f5f99] text-white shadow-2xl shadow-black/30 ring-1 ring-sky-300/20 md:mb-12">
       <div aria-hidden className="hero-glow -top-1/4 left-[-10%]" />
       <div aria-hidden className="hero-glow bottom-[-30%] right-[-15%]" style={{ animationDelay: '-4s' }} />
       <div aria-hidden className="hero-snow">

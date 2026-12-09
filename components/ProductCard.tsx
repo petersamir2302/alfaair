@@ -73,21 +73,21 @@ export function ProductCard({ product }: ProductCardProps) {
   }\n${SITE_URL}${href}`;
 
   const tags = [
-    product.cold && { key: 'cold', icon: Snowflake, label: ar ? 'بارد' : 'Cool', cls: 'bg-sky-50 text-sky-700' },
-    product.hot && { key: 'hot', icon: Flame, label: ar ? 'ساخن' : 'Heat', cls: 'bg-orange-50 text-orange-700' },
-    product.inverter && { key: 'inv', icon: Zap, label: ar ? 'إنفرتر' : 'Inverter', cls: 'bg-emerald-50 text-emerald-700' },
+    product.cold && { key: 'cold', icon: Snowflake, label: ar ? 'بارد' : 'Cool', cls: 'bg-sky-100 text-sky-800' },
+    product.hot && { key: 'hot', icon: Flame, label: ar ? 'ساخن' : 'Heat', cls: 'bg-orange-100 text-orange-800' },
+    product.inverter && { key: 'inv', icon: Zap, label: ar ? 'إنفرتر' : 'Inverter', cls: 'bg-emerald-100 text-emerald-800' },
   ].filter(Boolean) as { key: string; icon: typeof Snowflake; label: string; cls: string }[];
 
   return (
-    <div className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-xl hover:shadow-sky-100">
-      <Link href={href} className="card-shine relative block aspect-[4/3] w-full overflow-hidden bg-gradient-to-b from-slate-50 to-white">
+    <div className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-sky-100 bg-white shadow-[0_12px_30px_-16px_rgba(18,53,92,0.35)] ring-1 ring-white transition duration-300 hover:-translate-y-1.5 hover:border-sky-300 hover:shadow-[0_26px_50px_-20px_rgba(31,95,153,0.55)]">
+      <Link href={href} className="card-shine product-stage relative block aspect-square w-full overflow-hidden sm:aspect-[5/4]">
         {image && !imgFailed ? (
           <Image
             src={image}
             alt={name}
             fill
             sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
-            className={`object-contain p-1 transition-transform duration-300 group-hover:scale-105 ${isSoldOut ? 'opacity-50' : ''}`}
+            className={`product-img object-contain p-4 transition-transform duration-500 group-hover:scale-[1.08] md:p-5 ${isSoldOut ? 'opacity-50 grayscale' : ''}`}
             onError={() => setImgFailed(true)}
           />
         ) : (
@@ -102,12 +102,12 @@ export function ProductCard({ product }: ProductCardProps) {
           ) : (
             <>
               {discount && discount >= 3 && (
-                <span className="rounded-full bg-red-600 px-2.5 py-0.5 text-[11px] font-bold text-white">
+                <span className="rounded-full bg-gradient-to-l from-rose-600 to-orange-500 px-2.5 py-1 text-[11px] font-extrabold text-white shadow-md shadow-rose-500/30">
                   {ar ? `خصم ${discount}%` : `-${discount}%`}
                 </span>
               )}
               {product.best_seller && (
-                <span className="rounded-full bg-amber-400 px-2.5 py-0.5 text-[11px] font-bold text-slate-900">
+                <span className="rounded-full bg-gradient-to-l from-amber-300 to-yellow-400 px-2.5 py-1 text-[11px] font-extrabold text-slate-900 shadow-md shadow-amber-400/30">
                   {ar ? 'الأكثر مبيعاً' : 'Best seller'}
                 </span>
               )}
@@ -120,20 +120,20 @@ export function ProductCard({ product }: ProductCardProps) {
           <button
             onClick={handleFavoriteClick}
             aria-label={ar ? 'المفضلة' : 'Favorite'}
-            className={`rounded-full p-1.5 shadow-sm transition ${inFavorites ? 'bg-red-500 text-white' : 'bg-white/90 text-slate-500 hover:text-red-500'}`}
+            className={`rounded-full p-1.5 shadow-sm transition ${inFavorites ? 'bg-red-500 text-white' : 'bg-white text-slate-500 ring-1 ring-sky-100 hover:text-red-500'}`}
           >
             <Heart className={`h-4 w-4 ${inFavorites ? 'fill-current' : ''}`} />
           </button>
           <button
             onClick={handleCompareClick}
             aria-label={ar ? 'قارن' : 'Compare'}
-            className={`rounded-full p-1.5 shadow-sm transition ${inCompare ? 'bg-primary text-white' : 'bg-white/90 text-slate-500 hover:text-primary'}`}
+            className={`rounded-full p-1.5 shadow-sm transition ${inCompare ? 'bg-primary text-white' : 'bg-white text-slate-500 ring-1 ring-sky-100 hover:text-primary'}`}
           >
             <Scale className="h-4 w-4" />
           </button>
         </div>
 
-      <div className="flex flex-grow flex-col gap-2 p-3 md:p-4">
+      <div className="flex flex-grow flex-col gap-2 border-t border-sky-100 p-3 md:p-4">
         <Link href={href} className="hover:text-primary-dark">
           <h3 className="line-clamp-2 text-sm font-bold leading-snug text-slate-900 md:text-base">{name}</h3>
         </Link>
@@ -158,7 +158,7 @@ export function ProductCard({ product }: ProductCardProps) {
         <div className="mt-auto pt-1">
           {product.price ? (
             <div className="flex flex-wrap items-baseline gap-x-2">
-              <span className="text-lg font-extrabold text-slate-900 md:text-xl">{formatPrice(product.price, language)}</span>
+              <span className="text-lg font-black text-[#12355c] md:text-2xl">{formatPrice(product.price, language)}</span>
               {product.price_before && product.price_before > product.price && (
                 <span className="text-xs text-slate-400 line-through">{formatPrice(product.price_before, language)}</span>
               )}
@@ -173,7 +173,7 @@ export function ProductCard({ product }: ProductCardProps) {
             href={whatsappLink(waMessage)}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-[#25D366] px-2 py-2 text-xs font-bold text-white transition hover:bg-[#1ebe5a] md:text-sm"
+            className="flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-gradient-to-l from-[#25D366] to-[#1ebe5a] px-2 py-2.5 text-xs font-bold text-white shadow-md shadow-emerald-500/25 transition hover:brightness-110 md:text-sm"
           >
             <WhatsAppIcon className="h-4 w-4 shrink-0" />
             <span className="whitespace-nowrap">{ar ? 'اطلب' : 'Order'}<span className="hidden sm:inline">{ar ? ' واتساب' : ' on WhatsApp'}</span></span>
@@ -182,8 +182,8 @@ export function ProductCard({ product }: ProductCardProps) {
             <button
               onClick={handleCartClick}
               aria-label={ar ? 'أضف للسلة' : 'Add to cart'}
-              className={`flex items-center justify-center rounded-lg px-3 py-2 transition ${
-                inCart ? 'bg-emerald-600 text-white' : 'bg-slate-900 text-white hover:bg-primary-dark'
+              className={`flex items-center justify-center rounded-xl px-3 py-2.5 shadow-md transition ${
+                inCart ? 'bg-emerald-600 text-white' : 'bg-gradient-to-br from-[#12355c] to-[#1f5f99] text-white hover:from-[#1f5f99] hover:to-[#3b9be8]'
               }`}
             >
               {inCart ? <Check className="h-4 w-4" /> : <ShoppingCart className="h-4 w-4" />}

@@ -1,4 +1,5 @@
 'use client';
+import { SectionHeading } from './SectionHeading';
 
 import { useLanguage } from './LanguageProvider';
 import { getTranslation } from '@/lib/i18n';
@@ -37,61 +38,44 @@ export function ServicesSection() {
   ];
 
   return (
-    <section data-reveal id="services" className="mb-8 md:mb-16 py-6 md:py-12">
-      <div className="text-center mb-6 md:mb-12">
-        <h2 className="text-2xl md:text-4xl font-bold text-slate-900 mb-4 md:mb-8">{t('ourServices')}</h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6 max-w-5xl mx-auto mb-4 md:mb-8">
-          {/* AlfaAir Card */}
-          <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 md:p-6 transition-all duration-300">
-            <div className="flex justify-center mb-4">
-              <Image
-                src="/logo-alfa-air.png"
-                alt="AlfaAir"
-                width={200}
-                height={67}
-                className="h-16 md:h-20 w-auto"
-              />
-            </div>
-            <h3 className="text-2xl font-bold text-slate-900 mb-2">AlfaAir</h3>
-            <p className="text-slate-600 text-lg">
-              {language === 'ar' 
-                ? 'شركة رائدة في تجارة أجهزة التكييف عالية الجودة'
-                : 'Leading company in trading high-quality air conditioning units'}
+    <section data-reveal id="services" className="mb-10 py-4 md:mb-16 md:py-8">
+      <SectionHeading eyebrow={language === 'ar' ? 'من الشراء للصيانة' : 'From purchase to maintenance'} title={t('ourServices')} sub={language === 'ar' ? 'شركتين في خدمتك: ألفا إير للبيع، والورشة للتركيب والصيانة' : 'Two teams: Alfa Air for sales, Al Warsha for installation and service'} />
+      <div className="mx-auto mb-5 grid max-w-5xl grid-cols-1 gap-4 md:mb-8 md:grid-cols-2 md:gap-6">
+        <div className="glass-light lift flex items-center gap-4 rounded-3xl p-5 md:p-6">
+          <div className="flex h-20 w-28 shrink-0 items-center justify-center rounded-2xl bg-white p-2 shadow-inner ring-1 ring-sky-100 md:h-24 md:w-36">
+            <Image src="/logo-alfa-air.png" alt="AlfaAir" width={200} height={67} className="h-auto w-full" />
+          </div>
+          <div>
+            <h3 className="mb-1 text-xl font-black text-[#12355c] md:text-2xl">AlfaAir</h3>
+            <p className="text-sm text-slate-600 md:text-base">
+              {language === 'ar' ? 'شركة رائدة في تجارة أجهزة التكييف عالية الجودة' : 'Leading company in trading high-quality air conditioning units'}
             </p>
           </div>
-
-          {/* Al Warsha Card */}
-          <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 md:p-6 transition-all duration-300">
-            <div className="flex justify-center mb-4">
-              <div className="rounded-full bg-white w-24 h-24 md:w-32 md:h-32 flex items-center justify-center aspect-square">
-                <Image
-                  src="/warsha.png"
-                  alt="Al Warsha"
-                  width={200}
-                  height={100}
-                  className="h-16 md:h-20 w-auto"
-                />
-              </div>
-            </div>
-            <h3 className="text-2xl font-bold text-slate-900 mb-2">{t('alWarsha')}</h3>
-            <p className="text-slate-600 text-lg">{t('alWarshaDescription')}</p>
+        </div>
+        <div className="glass-light lift flex items-center gap-4 rounded-3xl p-5 md:p-6">
+          <div className="flex h-20 w-28 shrink-0 items-center justify-center rounded-2xl bg-white p-2 shadow-inner ring-1 ring-sky-100 md:h-24 md:w-36">
+            <Image src="/warsha.png" alt="Al Warsha" width={200} height={100} className="h-full w-auto object-contain" />
+          </div>
+          <div>
+            <h3 className="mb-1 text-xl font-black text-[#12355c] md:text-2xl">{t('alWarsha')}</h3>
+            <p className="text-sm text-slate-600 md:text-base">{t('alWarshaDescription')}</p>
           </div>
         </div>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div data-reveal-grid className="grid grid-cols-2 gap-3 md:gap-5 lg:grid-cols-4">
         {services.map((service, index) => {
           const Icon = service.icon;
           return (
-            <div
-              key={index}
-              className="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 md:p-6 transition-all duration-300"
-            >
-              <div className={`inline-flex items-center justify-center w-12 h-12 rounded-lg ${service.color} mb-4`}>
-                <Icon className="w-6 h-6" />
+            <div key={index} className="glass-light lift group relative overflow-hidden rounded-3xl p-4 md:p-6">
+              <span aria-hidden className="absolute -left-3 -top-4 text-7xl font-black text-sky-100 transition group-hover:text-sky-200">{String(index + 1).padStart(2, '0')}</span>
+              <div className="relative">
+                <div className="icon-tile mb-3 h-11 w-11 md:mb-4 md:h-12 md:w-12">
+                  <Icon className="h-5 w-5 md:h-6 md:w-6" />
+                </div>
+                <h3 className="mb-1 text-base font-black text-[#12355c] md:text-xl">{service.title}</h3>
+                <p className="text-xs leading-relaxed text-slate-600 md:text-sm">{service.description}</p>
               </div>
-              <h3 className="text-xl font-bold text-slate-900 mb-2">{service.title}</h3>
-              <p className="text-slate-600 text-sm">{service.description}</p>
             </div>
           );
         })}

@@ -1,15 +1,16 @@
+import { SectionHeading } from './SectionHeading';
 import type { FaqItem } from '@/lib/faq';
 
 export function FaqSection({ items, title = 'أسئلة بتتسأل كتير' }: { items: FaqItem[]; title?: string }) {
   return (
-    <section data-reveal id="faq" className="mb-8 md:mb-12">
-      <h2 className="mb-4 text-xl font-extrabold text-slate-900 md:text-3xl">{title}</h2>
-      <div className="divide-y divide-slate-200 overflow-hidden rounded-2xl border border-slate-200 bg-white">
+    <section data-reveal id="faq" className="mb-10 md:mb-16">
+      <SectionHeading eyebrow="قبل ما تشتري" title={title} />
+      <div className="mx-auto grid max-w-4xl gap-3">
         {items.map((f) => (
-          <details key={f.q} className="group p-4 md:p-5">
-            <summary className="flex cursor-pointer list-none items-center justify-between gap-3 font-bold text-slate-900">
+          <details key={f.q} className="glass-light group rounded-2xl px-4 py-3 transition open:ring-2 open:ring-sky-300 md:px-6 md:py-4">
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-3 font-bold text-[#12355c]">
               {f.q}
-              <span className="text-xl leading-none text-slate-400 transition group-open:rotate-45">+</span>
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#1f5f99] to-[#3b9be8] text-lg leading-none text-white shadow transition group-open:rotate-45">+</span>
             </summary>
             <p className="mt-2 leading-relaxed text-slate-600">{f.a}</p>
           </details>

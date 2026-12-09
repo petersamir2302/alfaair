@@ -9,7 +9,7 @@ export function LanguageSwitcher() {
   return (
     <button
       onClick={() => setLanguage(language === 'ar' ? 'en' : 'ar')}
-      className="flex items-center gap-2 px-4 py-2 rounded-lg bg-white/90 hover:bg-white text-primary-dark hover:text-primary-dark transition-all duration-200 font-medium backdrop-blur-sm border-2 border-primary hover:border-primary-dark shadow-lg"
+      className="flex items-center gap-2 rounded-lg border border-sky-300/40 bg-white/10 px-3 py-1.5 font-bold text-sky-100 transition-all duration-200 hover:bg-white/20 hover:text-white"
       aria-label="Switch language"
     >
       <Languages className="w-4 h-4" />

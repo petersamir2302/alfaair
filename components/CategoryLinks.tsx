@@ -5,17 +5,17 @@ import { CATEGORY_PAGES } from '@/lib/catalog';
 export function CategoryLinks({ current, title }: { current?: string; title?: string }) {
   return (
     <section data-reveal className="mb-8 md:mb-12">
-      {title && <h2 className="mb-3 text-lg font-extrabold text-slate-900 md:text-2xl">{title}</h2>}
+      {title && <h2 className="mb-3 text-lg font-black text-white drop-shadow md:text-2xl">{title}</h2>}
       <div className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1 md:flex-wrap">
         {CATEGORY_PAGES.map((c) => (
           <Link
             key={c.slug}
             href={`/ac/${c.slug}`}
             aria-current={current === c.slug ? 'page' : undefined}
-            className={`whitespace-nowrap rounded-xl border px-4 py-2.5 text-sm font-bold transition ${
+            className={`whitespace-nowrap rounded-full border px-4 py-2.5 text-sm font-bold backdrop-blur transition ${
               current === c.slug
-                ? 'border-slate-900 bg-slate-900 text-white'
-                : 'border-slate-200 bg-white text-slate-800 shadow-sm hover:border-primary hover:text-primary-dark'
+                ? 'border-sky-300 bg-gradient-to-l from-[#1f5f99] to-[#3b9be8] text-white shadow-lg shadow-sky-900/30'
+                : 'border-sky-300/30 bg-white/10 text-sky-50 hover:-translate-y-0.5 hover:bg-white hover:text-[#12355c]'
             }`}
           >
             {c.shortAr}

@@ -1,3 +1,4 @@
+import { SiteBackdrop } from '@/components/SiteBackdrop';
 import type { Metadata } from "next";
 import "./globals.css";
 import { LanguageProvider } from "@/components/LanguageProvider";
@@ -66,7 +67,8 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="ar" dir="rtl" className={`light scroll-smooth ${cairo.variable}`}>
-      <body className="bg-slate-50 text-slate-900 font-sans overflow-x-hidden">
+      <body className="text-slate-900 font-sans overflow-x-hidden">
+        <SiteBackdrop />
         <GoogleAnalytics />
         <GoogleTagManager />
         <GoogleTagManagerNoscript />
