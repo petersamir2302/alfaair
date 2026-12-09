@@ -81,6 +81,9 @@ export function Footer() {
       <p className="container mx-auto mt-8 border-t border-white/10 px-4 pt-4 text-xs text-slate-500">
         © {year} Alfa Air ألفا إير. كل الحقوق محفوظة.
       </p>
+      <p className="container mx-auto px-4 pb-4 pt-1 text-[11px] text-slate-600">
+        السعر للتكييف بس، والتركيب علينا بسعر معقول: من 700 لـ 2,000 جنيه حسب الحصانية والمكان.
+      </p>
     </footer>
   );
 }

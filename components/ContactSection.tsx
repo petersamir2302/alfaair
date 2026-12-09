@@ -77,7 +77,7 @@ export function ContactSection() {
   ];
 
   return (
-    <section id="contact" className="mb-8 md:mb-16 py-6 md:py-12">
+    <section data-reveal id="contact" className="mb-8 md:mb-16 py-6 md:py-12">
       <div className="text-center mb-6 md:mb-12">
         <h2 className="text-2xl md:text-4xl font-bold text-slate-900 mb-4">{t('getInTouch')}</h2>
       </div>

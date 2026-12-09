@@ -285,3 +285,10 @@ Trend: flat. Aqua Tech, Zahran XCOOL, Carrefour (Eco Master cool, XCOOL inv), Ka
 | ميديا إكستريم برو 3 حصان بارد ساخن M1SEFT-24HRN8F-Q8 | 40,025 | 42,799 | كارفور | -6.5% |
 
 Summary: 48 of 56 models found online. Ours cheaper on 45, above market on 3 (Optimax Pro 1.5 cool +1.0% vs B.TECH seller 22,725; Optimax Pro 1.5 cool/heat +0.5% vs Carrefour seller 24,790; ClassiCool Pro concealed 2.25 +0.9% vs smartshop-it 44,849). Not found: Mission Pro 1.5/2.25/3 cool/heat, Mission Pro 4/5 HP, Mission Inverter 5 HP, Optimax Pro 5 HP, XCOOL fixed 3 cool/heat. Concealed prices mostly from carrier-egy.com (dealer). Trend vs 2026-11-26 reference models: flat (Carrefour XCOOL inv 1.5 cool/heat now 29,500 on another listing).
+
+## 2026-12-09 — owner price increase
+- Carrier XCool Inverter 2.25 HP cool/heat: 42,247 → 43,092 (+2%)
+- Carrier XCool Inverter 3 HP cool/heat: 47,970 → 48,929 (+2%)
+- Carrier XCool Inverter 1.5 HP cool/heat: 28,538 → 28,823 (+1%)
+- Midea AI EcoMaster Inverter 3 HP cool only: 39,654 → 40,051 (+1%)
+- Midea AI EcoMaster Inverter 2.25 HP cool/heat: 37,765 → 38,520 (+2%)

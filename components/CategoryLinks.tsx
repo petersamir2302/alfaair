@@ -4,7 +4,7 @@ import { CATEGORY_PAGES } from '@/lib/catalog';
 /** Internal links to the SEO landing pages (/ac/<slug>). Server component. */
 export function CategoryLinks({ current, title }: { current?: string; title?: string }) {
   return (
-    <section className="mb-8 md:mb-12">
+    <section data-reveal className="mb-8 md:mb-12">
       {title && <h2 className="mb-3 text-lg font-extrabold text-slate-900 md:text-2xl">{title}</h2>}
       <div className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1 md:flex-wrap">
         {CATEGORY_PAGES.map((c) => (

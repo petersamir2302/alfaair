@@ -37,7 +37,7 @@ export function ServicesSection() {
   ];
 
   return (
-    <section id="services" className="mb-8 md:mb-16 py-6 md:py-12">
+    <section data-reveal id="services" className="mb-8 md:mb-16 py-6 md:py-12">
       <div className="text-center mb-6 md:mb-12">
         <h2 className="text-2xl md:text-4xl font-bold text-slate-900 mb-4 md:mb-8">{t('ourServices')}</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6 max-w-5xl mx-auto mb-4 md:mb-8">

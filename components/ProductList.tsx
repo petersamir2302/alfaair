@@ -143,7 +143,7 @@ export function ProductList({ initialProducts, brands = [], hideControls, initia
           {ar ? 'مفيش تكييفات بالمواصفات دي. جرّب تغيّر الفلاتر.' : 'No products match. Try other filters.'}
         </div>
       ) : (
-        <div className="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-5 xl:grid-cols-4">
+        <div data-reveal-grid className="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-5 xl:grid-cols-4">
           {filtered.map((p) => (
             <ProductCard key={p.id} product={p} />
           ))}

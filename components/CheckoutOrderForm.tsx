@@ -53,37 +53,33 @@ export function CheckoutOrderForm({ isOpen, onClose }: CheckoutOrderFormProps) {
     setSuccess(false);
 
     try {
-      // Submit order for each cart item
-      const orderPromises = cartItems.map(async (item) => {
-        const productName = language === 'ar' ? item.product.name_ar : item.product.name_en;
-        
-        const response = await fetch('/api/order', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-          },
-          body: JSON.stringify({
+      // Submit the whole cart in ONE request (one email for the whole order)
+      const response = await fetch('/api/order', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          items: cartItems.map((item) => ({
             productId: item.product.id,
-            productName,
+            productName: language === 'ar' ? item.product.name_ar : item.product.name_en,
             productNameAr: item.product.name_ar,
             productNameEn: item.product.name_en,
             quantity: item.quantity,
-            name: formData.name,
-            phone: formData.phone,
-            email: formData.email,
-            notes: formData.notes,
-          }),
-        });
-
-        if (!response.ok) {
-          const data = await response.json();
-          throw new Error(data.error || t('orderError'));
-        }
-
-        return response.json();
+          })),
+          name: formData.name,
+          phone: formData.phone,
+          email: formData.email,
+          notes: formData.notes,
+        }),
       });
 
-      const orders = await Promise.all(orderPromises);
+      if (!response.ok) {
+        const data = await response.json();
+        throw new Error(data.error || t('orderError'));
+      }
+
+      const orders = [await response.json()];
 
       // Track purchase event
       const totalValue = cartItems.reduce(

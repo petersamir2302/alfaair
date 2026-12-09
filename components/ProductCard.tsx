@@ -79,8 +79,8 @@ export function ProductCard({ product }: ProductCardProps) {
   ].filter(Boolean) as { key: string; icon: typeof Snowflake; label: string; cls: string }[];
 
   return (
-    <div className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-lg">
-      <Link href={href} className="relative block aspect-[4/3] w-full overflow-hidden bg-gradient-to-b from-slate-50 to-white">
+    <div className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-xl hover:shadow-sky-100">
+      <Link href={href} className="card-shine relative block aspect-[4/3] w-full overflow-hidden bg-gradient-to-b from-slate-50 to-white">
         {image && !imgFailed ? (
           <Image
             src={image}

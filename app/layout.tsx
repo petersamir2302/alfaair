@@ -11,6 +11,7 @@ import { GoogleAnalytics } from "@/components/GoogleAnalytics";
 import { Cairo } from "next/font/google";
 import { Suspense } from "react";
 import { Footer } from "@/components/Footer";
+import { RevealObserver } from "@/components/RevealObserver";
 import { SITE_URL } from "@/lib/site";
 
 const cairo = Cairo({
@@ -77,6 +78,7 @@ export default function RootLayout({
                   <Loader />
                 </Suspense>
                 {children}
+                <RevealObserver />
                 <Footer />
                 <ContactFAB />
               </CartProvider>

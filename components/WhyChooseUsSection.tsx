@@ -40,7 +40,7 @@ export function WhyChooseUsSection() {
   ];
 
   return (
-    <section id="why-choose-us" className="mb-8 md:mb-16 py-6 md:py-12 bg-slate-50 rounded-3xl border border-slate-200">
+    <section data-reveal id="why-choose-us" className="mb-8 md:mb-16 py-6 md:py-12 bg-slate-50 rounded-3xl border border-slate-200">
       <div className="container mx-auto px-4">
         <div className="text-center mb-6 md:mb-12">
           <h2 className="text-2xl md:text-4xl font-bold text-slate-900 mb-4">{t('whyChooseUs')}</h2>

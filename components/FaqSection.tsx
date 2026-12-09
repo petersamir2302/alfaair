@@ -2,7 +2,7 @@ import type { FaqItem } from '@/lib/faq';
 
 export function FaqSection({ items, title = 'أسئلة بتتسأل كتير' }: { items: FaqItem[]; title?: string }) {
   return (
-    <section id="faq" className="mb-8 md:mb-12">
+    <section data-reveal id="faq" className="mb-8 md:mb-12">
       <h2 className="mb-4 text-xl font-extrabold text-slate-900 md:text-3xl">{title}</h2>
       <div className="divide-y divide-slate-200 overflow-hidden rounded-2xl border border-slate-200 bg-white">
         {items.map((f) => (

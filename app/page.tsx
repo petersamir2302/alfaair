@@ -46,9 +46,9 @@ export default async function HomePage() {
 
         <CategoryLinks title="تسوّق حسب النوع" />
 
-        <section id="products" className="mb-10 md:mb-14">
+        <section id="products" data-reveal className="mb-10 md:mb-14">
           <div className="mb-4 flex items-end justify-between gap-3">
-            <h2 className="text-xl font-extrabold text-slate-900 md:text-3xl">أحسن العروض دلوقتي</h2>
+            <h2 className="title-line text-xl font-extrabold text-slate-900 md:text-3xl">أحسن العروض دلوقتي</h2>
             <Link href="/products" className="shrink-0 text-sm font-bold text-primary-dark hover:underline">
               كل الـ{products.length} تكييف ←
             </Link>

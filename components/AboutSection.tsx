@@ -9,7 +9,7 @@ export function AboutSection() {
   const t = (key: keyof typeof import('@/lib/i18n').translations.ar) => getTranslation(language, key);
 
   return (
-    <section id="about" className="mb-8 md:mb-16 py-6 md:py-12">
+    <section data-reveal id="about" className="mb-8 md:mb-16 py-6 md:py-12">
       <div className="bg-white border border-slate-200 rounded-2xl p-4 md:p-12">
         <div className="max-w-4xl mx-auto">
           <div className="text-center mb-4 md:mb-8">

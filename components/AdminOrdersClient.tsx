@@ -18,6 +18,7 @@ interface Order {
   customer_email: string;
   notes: string | null;
   email_sent: boolean;
+  email_error?: string | null;
   created_at: string;
 }
 
@@ -102,12 +103,15 @@ export function AdminOrdersClient({ orders: initialOrders }: AdminOrdersClientPr
                 <th className={`px-4 py-3 text-sm font-semibold text-secondary ${isRTL ? 'text-right' : 'text-left'}`}>
                   {t('notes')}
                 </th>
+                <th className={`px-4 py-3 text-sm font-semibold text-secondary ${isRTL ? 'text-right' : 'text-left'}`}>
+                  {isRTL ? 'الإيميل وصل؟' : 'Email sent?'}
+                </th>
               </tr>
             </thead>
             <tbody>
               {filteredOrders.length === 0 ? (
                 <tr>
-                  <td colSpan={7} className="px-4 py-8 text-center text-secondary">
+                  <td colSpan={8} className="px-4 py-8 text-center text-secondary">
                     {t('noOrders')}
                   </td>
                 </tr>
@@ -136,6 +140,16 @@ export function AdminOrdersClient({ orders: initialOrders }: AdminOrdersClientPr
                     </td>
                     <td className="px-4 py-3 text-secondary">
                       {order.notes || '-'}
+                    </td>
+                    <td className="px-4 py-3 text-sm" title={order.email_error || ''}>
+                      {order.email_sent ? (
+                        <span className="rounded-full bg-emerald-50 px-2 py-0.5 font-bold text-emerald-700">{isRTL ? 'وصل' : 'Sent'}</span>
+                      ) : (
+                        <span className="rounded-full bg-red-50 px-2 py-0.5 font-bold text-red-700">
+                          {isRTL ? 'موصلش' : 'Failed'}
+                          {order.email_error ? ` — ${order.email_error.slice(0, 60)}` : ''}
+                        </span>
+                      )}
                     </td>
                   </tr>
                 ))
