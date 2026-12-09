@@ -162,7 +162,7 @@ export function ProductDetail({ product, brandName, crumbs = [] }: ProductDetail
               <span className="text-lg font-bold text-slate-700">{ar ? 'اسأل عن السعر' : 'Ask for price'}</span>
             )}
             <p className="mt-2 text-xs text-slate-500">
-              {ar ? 'السعر للجهاز. التوصيل والتركيب حسب منطقتك، واسألنا على التكلفة قبل الطلب.' : 'Price is for the unit. Delivery and installation depend on your area.'}
+              {ar ? 'السعر للتكييف بس، والتوصيل والتركيب علينا بسعر معقول: من 700 لـ 2,000 جنيه حسب الحصانية والمكان.' : 'Price is for the unit only. Delivery and installation cost EGP 700–2,000 depending on capacity and location.'}
             </p>
             {isSoldOut && <p className="mt-2 font-bold text-red-600">{ar ? 'غير متوفر حالياً — كلمنا نبلغك أول ما يوصل' : 'Currently out of stock'}</p>}
           </div>

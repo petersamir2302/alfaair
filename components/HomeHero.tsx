@@ -62,6 +62,11 @@ export function HomeHero({ productCount, minPrice }: { productCount: number; min
               ? `${productCount} موديل سبليت وكونسيلد${minPrice ? ` تبدأ من ${Math.round(minPrice).toLocaleString('en-US')} ج.م` : ''}، بأسعار أقل من أغلب المتاجر الكبيرة، وضمان الوكيل الرسمي.`
               : `${productCount} split and concealed models${minPrice ? ` from EGP ${Math.round(minPrice).toLocaleString('en-US')}` : ''}, priced below most big retailers, with official agent warranty.`}
           </p>
+          <p className="hero-rise hero-rise-3 -mt-3 mb-5 text-xs text-sky-200/80 md:text-sm">
+            {ar
+              ? 'السعر للتكييف بس، والتوصيل والتركيب من 700 لـ 2,000 جنيه حسب الحصانية والمكان.'
+              : 'Prices are for the unit; delivery and installation cost EGP 700–2,000 depending on capacity and location.'}
+          </p>
           <div className="hero-rise hero-rise-4 flex flex-wrap gap-2.5">
             <Link
               href="/products"
