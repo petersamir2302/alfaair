@@ -361,13 +361,13 @@ body {
 }
 /* homepage: dark navy band behind the hero that melts into the light middle */
 .home-top-band {
-  position: absolute; inset-inline: 0; top: 0; height: 1150px; z-index: -2; pointer-events: none;
+  position: absolute; inset-inline: 0; top: 0; height: 900px; z-index: -2; pointer-events: none;
   background:
     radial-gradient(1100px 560px at 85% 0%, rgba(56, 145, 230, 0.55), transparent 60%),
     radial-gradient(800px 480px at 0% 10%, rgba(155, 224, 255, 0.2), transparent 60%),
-    linear-gradient(180deg, var(--navy-950) 0, var(--navy-900) 30%, #1d4f86 62%, rgba(207, 230, 248, 0.6) 85%, transparent 100%);
+    linear-gradient(180deg, var(--navy-950) 0, var(--navy-900) 35%, #1d4f86 70%, rgba(207, 230, 248, 0.7) 90%, transparent 100%);
 }
-@media (max-width: 767px) { .home-top-band { height: 1250px; } }
+@media (max-width: 767px) { .home-top-band { height: 860px; } }
 /* dark band above the footer */
 .pre-footer-band {
   position: absolute; inset-inline: 0; bottom: 0; height: 700px; z-index: -2; pointer-events: none;
@@ -449,7 +449,7 @@ body {
 /* product image stage */
 .product-stage {
   background:
-    radial-gradient(70% 60% at 50% 42%, #ffffff 0%, #eef7fe 55%, #d6eafa 100%);
+    radial-gradient(75% 65% at 50% 45%, #ffffff 0%, #f1f8fe 50%, #d9ecfb 100%);
 }
 .product-stage::before {
   content: ""; position: absolute; left: 18%; right: 18%; bottom: 9%; height: 10%;
@@ -457,7 +457,8 @@ body {
   background: radial-gradient(closest-side, rgba(18, 53, 92, 0.22), transparent);
   filter: blur(2px);
 }
-.product-img { filter: drop-shadow(0 14px 14px rgba(18, 53, 92, 0.18)) saturate(1.12) contrast(1.04); }
+/* multiply melts the photos' white backgrounds into the icy stage */
+.product-img { mix-blend-mode: multiply; filter: saturate(1.15) contrast(1.05); }
 
 @media (prefers-reduced-motion: reduce) {
   .site-snow { display: none; }

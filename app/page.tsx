@@ -49,7 +49,7 @@ export default async function HomePage() {
 
         <CategoryLinks title="تسوّق حسب النوع" />
 
-        <section id="products" data-reveal className="mb-10 md:mb-14">
+        <section id="products" data-reveal className="glass-light mb-10 rounded-[2rem] p-3 pt-5 md:mb-16 md:p-8">
           <SectionHeading
             align="start"
             eyebrow="عروض الموسم"
