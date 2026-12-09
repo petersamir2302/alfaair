@@ -351,7 +351,7 @@ html:not(.reveal-ready) .title-line::after { width: 56px; }
   --ice: #9be0ff;
   --ice-soft: #e8f4fd;
 }
-html { background: #e6f2fc; }
+/* no html background: body background must propagate to the canvas so the z<0 snow/band layers stay visible */
 body {
   /* light icy page for every route; the homepage adds its own dark top band */
   background:
