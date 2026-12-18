@@ -17,6 +17,7 @@ export const BUSINESS = {
   phone2Display: '01020246047',
   whatsapp: '201288215167',
   email: 'alfa.air.condition.1995@gmail.com',
+  streetAr: '35 شارع صدقي، متفرع من شارع الزهراء، عين شمس الشرقية',
   facebook: 'https://www.facebook.com/Alfa.Air.EG',
   instagram: 'https://www.instagram.com/alfaair.eg',
   areasAr: ['القاهرة', 'الجيزة', 'التجمع الخامس', 'التجمع السادس', 'العاصمة الإدارية الجديدة', 'مدينتي'],

@@ -6,7 +6,7 @@ import { ProductDetail } from '@/components/ProductDetail';
 import { ProductViewTracker } from '@/components/ProductViewTracker';
 import type { Product } from '@/lib/supabase/types';
 import { getBrands } from '@/lib/data';
-import { brandKey, brandName, formatPrice, modelCode, plainText, productIdFromParam, productPath } from '@/lib/catalog';
+import { brandKey, brandName, formatPrice, modelCode, productIdFromParam, productPath } from '@/lib/catalog';
 import { SITE_URL } from '@/lib/site';
 import { JsonLd, breadcrumbJsonLd, productJsonLd } from '@/lib/seo';
 
@@ -31,15 +31,21 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   const model = modelCode(product);
   const price = product.price ? ` بسعر ${formatPrice(product.price)}` : '';
   const brand = brandName(product, brands) || '';
-  const desc =
-    `${name}${model ? ` موديل ${model}` : ''}${price} من ألفا إير، الموزع المعتمد ل${brand || 'كاريير وميديا'}. ضمان الوكيل وتوصيل وتركيب في القاهرة الكبرى. ` +
-    plainText(product.description_ar).slice(0, 80);
+  // Google shows ~155 characters: price and the reasons to buy come first, no catalogue text.
+  const before = product.price && product.price_before && product.price_before > product.price ? ` بدل ${formatPrice(product.price_before)}` : '';
+  const warranty = product.warranty_years ? ` ${product.warranty_years} سنين` : '';
+  const candidates = [
+    `${name}${price}${before} — موزع معتمد ل${brand || 'كاريير وميديا'}، ضمان الوكيل${warranty}، توصيل وتركيب بالقاهرة.`,
+    `${name}${price}${before} — موزع معتمد، ضمان الوكيل، توصيل وتركيب بالقاهرة.`,
+    `${name}${price} — موزع معتمد، ضمان الوكيل، توصيل وتركيب.`,
+  ];
+  const desc = candidates.find((c) => c.length <= 155) || candidates[candidates.length - 1];
   const url = `${SITE_URL}${productPath(product)}`;
   const image = product.images?.[0] || product.image_url || '/logo-alfa-air-full.png';
 
   return {
     title: `سعر ${name}${model ? ` ${model}` : ''}`,
-    description: desc.slice(0, 300),
+    description: desc,
     alternates: { canonical: url },
     openGraph: { title: `${name}${price}`, description: desc.slice(0, 200), url, type: 'website', images: [{ url: image, alt: name }] },
     twitter: { card: 'summary_large_image', title: name, description: desc.slice(0, 200), images: [image] },

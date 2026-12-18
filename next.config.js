@@ -42,6 +42,20 @@ const nextConfig = {
       minimumCacheTTL: 0,
     }),
   },
+  // Articles are Markdown files read at runtime (sitemap revalidates on the server),
+  // so ship them with every server function.
+  outputFileTracingIncludes: {
+    '/**/*': ['./content/blog/**/*'],
+  },
+  // Old English blog posts now live as Arabic articles.
+  async redirects() {
+    return [
+      { source: '/blog/choosing-right-ac-size', destination: '/blog/ac-size-for-room-area', permanent: true },
+      { source: '/blog/energy-saving-tips-ac', destination: '/blog/inverter-vs-normal-ac', permanent: true },
+      { source: '/blog/ac-maintenance-tips-egypt', destination: '/blog/ac-maintenance-guide', permanent: true },
+      { source: '/blog/best-ac-units-egypt-2024', destination: '/blog/carrier-vs-midea', permanent: true },
+    ];
+  },
 };
 
 module.exports = nextConfig;

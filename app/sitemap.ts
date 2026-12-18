@@ -1,6 +1,6 @@
 import { MetadataRoute } from 'next';
 import { createClient } from '@/lib/supabase/server';
-import { getAllBlogPosts } from '@/lib/blog';
+import { getAllArticles } from '@/lib/articles';
 import { CATEGORY_PAGES, productPath } from '@/lib/catalog';
 import { SITE_URL } from '@/lib/site';
 
@@ -10,16 +10,22 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const supabase = await createClient();
   const { data: products } = await supabase.from('products').select('id, name_en, updated_at');
   const now = new Date();
+  const articles = getAllArticles();
+
+  // Real "last changed" dates: Google ignores lastmod when it is always "now".
+  const times = (products || []).map((p) => (p.updated_at ? new Date(p.updated_at).getTime() : 0)).filter(Boolean);
+  const catalogUpdated = times.length ? new Date(Math.max(...times)) : now;
+  const blogUpdated = articles.length ? new Date(articles.map((a) => a.updated).sort().at(-1)!) : now;
 
   const staticPages: MetadataRoute.Sitemap = [
-    { url: SITE_URL, lastModified: now, changeFrequency: 'daily', priority: 1 },
-    { url: `${SITE_URL}/products`, lastModified: now, changeFrequency: 'daily', priority: 0.9 },
-    { url: `${SITE_URL}/blog`, lastModified: now, changeFrequency: 'weekly', priority: 0.6 },
+    { url: SITE_URL, lastModified: catalogUpdated, changeFrequency: 'daily', priority: 1 },
+    { url: `${SITE_URL}/products`, lastModified: catalogUpdated, changeFrequency: 'daily', priority: 0.9 },
+    { url: `${SITE_URL}/blog`, lastModified: blogUpdated, changeFrequency: 'weekly', priority: 0.7 },
   ];
 
   const categoryPages: MetadataRoute.Sitemap = CATEGORY_PAGES.map((c) => ({
     url: `${SITE_URL}/ac/${c.slug}`,
-    lastModified: now,
+    lastModified: catalogUpdated,
     changeFrequency: 'daily' as const,
     priority: 0.9,
   }));
@@ -31,11 +37,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.8,
   }));
 
-  const blogPages: MetadataRoute.Sitemap = getAllBlogPosts().map((post) => ({
-    url: `${SITE_URL}/blog/${post.slug}`,
-    lastModified: new Date(post.publishedAt),
+  const blogPages: MetadataRoute.Sitemap = articles.map((a) => ({
+    url: `${SITE_URL}/blog/${a.slug}`,
+    lastModified: new Date(a.updated),
     changeFrequency: 'monthly' as const,
-    priority: 0.6,
+    priority: 0.7,
   }));
 
   return [...staticPages, ...categoryPages, ...productPages, ...blogPages];

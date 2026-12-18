@@ -7,7 +7,7 @@ const abs = (u: string | null | undefined) => (!u ? undefined : u.startsWith('ht
 export function businessJsonLd() {
   return {
     '@context': 'https://schema.org',
-    '@type': 'Store',
+    '@type': ['Store', 'HVACBusiness'],
     '@id': `${SITE_URL}/#business`,
     name: 'Alfa Air',
     alternateName: ['ألفا إير', 'AlfaAir', 'Alfa Air Egypt'],
@@ -17,9 +17,15 @@ export function businessJsonLd() {
     image: `${SITE_URL}/hero-v2.jpeg`,
     telephone: BUSINESS.phone,
     email: BUSINESS.email,
-    priceRange: 'EGP',
+    priceRange: '$$',
     currenciesAccepted: 'EGP',
-    address: { '@type': 'PostalAddress', addressLocality: 'Cairo', addressCountry: 'EG' },
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: BUSINESS.streetAr,
+      addressLocality: 'عين شمس',
+      addressRegion: 'القاهرة',
+      addressCountry: 'EG',
+    },
     areaServed: BUSINESS.areasEn.map((name) => ({ '@type': 'City', name })),
     brand: [
       { '@type': 'Brand', name: 'Carrier' },
