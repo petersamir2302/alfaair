@@ -54,6 +54,9 @@ const nextConfig = {
       { source: '/blog/energy-saving-tips-ac', destination: '/blog/inverter-vs-normal-ac', permanent: true },
       { source: '/blog/ac-maintenance-tips-egypt', destination: '/blog/ac-maintenance-guide', permanent: true },
       { source: '/blog/best-ac-units-egypt-2024', destination: '/blog/carrier-vs-midea', permanent: true },
+      // QR on the printed shop card. Keep permanent:false so the target can change without reprinting.
+      // Now: Facebook reviews. When Google verifies the Business Profile, switch to the Google review link.
+      { source: '/review', destination: 'https://www.facebook.com/Alfa.Air.EG/reviews', permanent: false },
     ];
   },
 };
