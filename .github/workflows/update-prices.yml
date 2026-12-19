@@ -25,7 +25,7 @@ jobs:
         run: |
           if [ -z "$PRICE_API_TOKEN" ]; then echo "::error::PRICE_API_TOKEN secret is not set"; exit 1; fi
           code=$(curl -sS -o created.json -w '%{http_code}' -X POST \
-            https://www.alfaair.shop/api/admin/prices \
+            https://www.alfaair.net/api/admin/prices \
             -H "Authorization: Bearer $PRICE_API_TOKEN" \
             -H 'Content-Type: application/json' \
             --data @prices/new-products.json)
@@ -33,13 +33,13 @@ jobs:
           jq -r '(.created[] | "CREATED\t\(.id)\t\(.name_en)"), (.skipped[] | "EXISTS\t\(.id)\t\(.name_en)"), (.failed[]? | "FAILED\t\(.name_en)\t\(.error)")' created.json
           test "$code" = 200
 
-      - name: Send prices to alfaair.shop
+      - name: Send prices to alfaair.net
         env:
           PRICE_API_TOKEN: ${{ secrets.PRICE_API_TOKEN }}
         run: |
           if [ -z "$PRICE_API_TOKEN" ]; then echo "::error::PRICE_API_TOKEN secret is not set"; exit 1; fi
           code=$(curl -sS -o resp.json -w '%{http_code}' -X PATCH \
-            https://www.alfaair.shop/api/admin/prices \
+            https://www.alfaair.net/api/admin/prices \
             -H "Authorization: Bearer $PRICE_API_TOKEN" \
             -H 'Content-Type: application/json' \
             --data @prices/updates.json)
@@ -51,7 +51,7 @@ jobs:
         env:
           PRICE_API_TOKEN: ${{ secrets.PRICE_API_TOKEN }}
         run: |
-          curl -sS https://www.alfaair.shop/api/admin/prices -H "Authorization: Bearer $PRICE_API_TOKEN" > now.json
+          curl -sS https://www.alfaair.net/api/admin/prices -H "Authorization: Bearer $PRICE_API_TOKEN" > now.json
           jq -n --slurpfile want prices/updates.json --slurpfile now now.json '
             ($now[0].products | map({(.id): .}) | add) as $by
             | [$want[0].updates[] as $u

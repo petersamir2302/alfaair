@@ -23,7 +23,7 @@ jobs:
           PRICE_API_TOKEN: ${{ secrets.PRICE_API_TOKEN }}
         run: |
           if [ -z "$PRICE_API_TOKEN" ]; then echo "::error::PRICE_API_TOKEN secret is not set"; exit 1; fi
-          curl -sSf https://www.alfaair.shop/api/admin/prices -H "Authorization: Bearer $PRICE_API_TOKEN" \
+          curl -sSf https://www.alfaair.net/api/admin/prices -H "Authorization: Bearer $PRICE_API_TOKEN" \
             | jq '{exported_at: (now | todate), products: (.products | sort_by(.id))}' > prices/catalogue.json
           jq '.products | length' prices/catalogue.json
       - name: Commit

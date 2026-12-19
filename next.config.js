@@ -50,6 +50,8 @@ const nextConfig = {
   // Old English blog posts now live as Arabic articles.
   async redirects() {
     return [
+      // Old domain: every alfaair.shop page moves to the same page on alfaair.net (alfaair.shop expires 2026-12-29).
+      { source: '/:path*', has: [{ type: 'host', value: '(www\\.)?alfaair\\.shop' }], destination: 'https://www.alfaair.net/:path*', permanent: true },
       { source: '/blog/choosing-right-ac-size', destination: '/blog/ac-size-for-room-area', permanent: true },
       { source: '/blog/energy-saving-tips-ac', destination: '/blog/inverter-vs-normal-ac', permanent: true },
       { source: '/blog/ac-maintenance-tips-egypt', destination: '/blog/ac-maintenance-guide', permanent: true },
