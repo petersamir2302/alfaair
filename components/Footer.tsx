@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import { AREA_PAGES } from '@/lib/areas';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { Phone, Mail, Facebook, Instagram, MapPin } from 'lucide-react';
@@ -42,6 +43,10 @@ export function Footer() {
             <li><Link href="/#services" className="hover:text-white">خدماتنا</Link></li>
             <li><Link href="/#faq" className="hover:text-white">أسئلة شائعة</Link></li>
             <li><Link href="/blog" className="hover:text-white">المدونة</Link></li>
+            <li><Link href="/areas" className="hover:text-white">المناطق اللي بنخدمها</Link></li>
+            {AREA_PAGES.map((a) => (
+              <li key={a.slug}><Link href={`/areas/${a.slug}`} className="hover:text-white">تكييفات {a.nameAr}</Link></li>
+            ))}
             <li><Link href="/compare" className="hover:text-white">قارن التكييفات</Link></li>
             <li><Link href="/cart" className="hover:text-white">السلة</Link></li>
           </ul>

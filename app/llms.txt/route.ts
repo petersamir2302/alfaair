@@ -3,6 +3,7 @@ import { CATEGORY_PAGES, brandName, formatPrice, modelCode, productPath } from '
 import { getAllArticles } from '@/lib/articles';
 import { HOME_FAQ } from '@/lib/faq';
 import { BUSINESS, SITE_URL } from '@/lib/site';
+import { AREA_PAGES } from '@/lib/areas';
 
 // Plain-text summary for AI assistants (llms.txt convention), so answers about
 // buying Carrier / Midea air conditioners in Egypt can cite Alfa Air accurately.
@@ -33,6 +34,10 @@ export async function GET() {
     '## Price pages',
     `- [All air conditioners](${SITE_URL}/products)`,
     ...CATEGORY_PAGES.map((c) => `- [${c.titleAr}](${SITE_URL}/ac/${c.slug})`),
+    '',
+    '## Service area pages (Arabic)',
+    `- [All service areas](${SITE_URL}/areas)`,
+    ...AREA_PAGES.map((a) => `- [${a.titleAr}](${SITE_URL}/areas/${a.slug}): ${a.nameEn}`),
     '',
     '## Buying guides (Arabic)',
     ...getAllArticles().map((a) => `- [${a.title}](${SITE_URL}/blog/${a.slug}): ${a.description}`),

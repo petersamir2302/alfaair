@@ -3,6 +3,7 @@ import { createClient } from '@/lib/supabase/server';
 import { getAllArticles } from '@/lib/articles';
 import { CATEGORY_PAGES, productPath } from '@/lib/catalog';
 import { SITE_URL } from '@/lib/site';
+import { AREA_PAGES } from '@/lib/areas';
 
 export const revalidate = 3600;
 
@@ -44,5 +45,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.7,
   }));
 
-  return [...staticPages, ...categoryPages, ...productPages, ...blogPages];
+  // Area pages change only when we edit lib/areas.ts.
+  const areasUpdated = new Date('2026-12-21');
+  const areaPages: MetadataRoute.Sitemap = [
+    { url: `${SITE_URL}/areas`, lastModified: areasUpdated, changeFrequency: 'monthly' as const, priority: 0.6 },
+    ...AREA_PAGES.map((a) => ({ url: `${SITE_URL}/areas/${a.slug}`, lastModified: areasUpdated, changeFrequency: 'monthly' as const, priority: 0.7 })),
+  ];
+
+  return [...staticPages, ...categoryPages, ...areaPages, ...productPages, ...blogPages];
 }
