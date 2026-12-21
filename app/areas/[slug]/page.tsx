@@ -125,7 +125,7 @@ export default async function AreaPage({ params }: { params: Promise<{ slug: str
         </div>
 
         <div className="mt-6">
-          <FaqSection items={area.faq} title={`أسئلة عن التكييفات في ${area.nameAr}`} />
+          <FaqSection items={area.faq} title="أسئلة بتتسأل كتير" />
         </div>
 
         <section className="mt-10 max-w-3xl">

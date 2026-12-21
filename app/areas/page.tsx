@@ -29,7 +29,7 @@ export default function AreasPage() {
       <div className="container mx-auto px-4 pb-10 pt-20 md:pt-28">
         <h1 className="mb-3 text-2xl font-extrabold text-slate-900 md:text-4xl">المناطق اللي بنخدمها</h1>
         <p className="mb-6 max-w-3xl leading-relaxed text-slate-700">
-          ألفا إير في عين شمس الشرقية ({BUSINESS.streetAr}). بنبيع ونوصّل ونركّب ونصين تكييفات كاريير وميديا في القاهرة الكبرى. التوصيل والتركيب بيتحسبوا حسب المنطقة، وبنقولك التكلفة قبل ما تأكد.
+          ألفا إير بتبيع وتوصّل وتركّب وتعمل صيانة لتكييفات كاريير وميديا في القاهرة الكبرى كلها، ومحلنا في {BUSINESS.streetAr}. التوصيل والتركيب بيتحسبوا حسب المنطقة، وبنقولك التكلفة قبل ما تأكد.
         </p>
 
         <h2 className="mb-3 text-xl font-bold text-slate-900">صفحات المناطق</h2>
