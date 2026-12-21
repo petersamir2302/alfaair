@@ -6,6 +6,8 @@ import { CompareProvider } from "@/components/CompareProvider";
 import { FavoriteProvider } from "@/components/FavoriteProvider";
 import { CartProvider } from "@/components/CartProvider";
 import { ContactFAB } from "@/components/ContactFAB";
+import { SiteAssistant } from "@/components/SiteAssistant";
+import { ASSISTANT_LIVE, assistantEnabled } from "@/lib/assistant";
 import { Loader } from "@/components/Loader";
 import { GoogleTagManager, GoogleTagManagerNoscript } from "@/components/GoogleTagManager";
 import { GoogleAnalytics } from "@/components/GoogleAnalytics";
@@ -83,6 +85,7 @@ export default function RootLayout({
                 <RevealObserver />
                 <Footer />
                 <ContactFAB />
+                {assistantEnabled() && <SiteAssistant live={ASSISTANT_LIVE} />}
               </CartProvider>
             </FavoriteProvider>
           </CompareProvider>
