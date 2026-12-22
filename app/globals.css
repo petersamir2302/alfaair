@@ -367,7 +367,8 @@ body {
     radial-gradient(800px 480px at 0% 10%, rgba(155, 224, 255, 0.2), transparent 60%),
     linear-gradient(180deg, var(--navy-950) 0, var(--navy-900) 35%, #1d4f86 70%, rgba(207, 230, 248, 0.7) 90%, transparent 100%);
 }
-@media (max-width: 767px) { .home-top-band { height: 1330px; } }
+@media (max-width: 1023px) { .home-top-band { height: 1220px; } }
+@media (max-width: 767px) { .home-top-band { height: 1380px; } }
 /* dark band above the footer */
 .pre-footer-band {
   position: absolute; inset-inline: 0; bottom: 0; height: 700px; z-index: -2; pointer-events: none;
@@ -493,7 +494,7 @@ body {
 .logo-3d img { filter: drop-shadow(0 5px 6px rgba(2, 10, 22, .55)); }
 
 /* --- hero scene --- */
-.hero-scene { position: relative; height: 230px; perspective: 1000px; direction: ltr; }
+.hero-scene { position: relative; width: 100%; max-width: 580px; margin-inline: auto; aspect-ratio: 1.46; perspective: 1000px; direction: ltr; }
 .hero-scene-world {
   position: absolute; inset: 0; transform-style: preserve-3d;
   transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
@@ -503,7 +504,7 @@ body {
 .hero-unit { position: absolute; display: block; }
 .hero-unit img { display: block; width: 100%; height: auto; filter: drop-shadow(0 18px 16px rgba(2, 10, 22, .5)); }
 .hero-unit-a { width: 80%; left: 0; top: 4%; transform: translateZ(20px) rotateY(16deg) rotateX(4deg); }
-.hero-unit-b { width: 72%; right: 0; bottom: 6%; transform: translateZ(90px) rotateY(-15deg) rotateX(3deg); }
+.hero-unit-b { width: 70%; right: 5%; bottom: 6%; transform: translateZ(90px) rotateY(-15deg) rotateX(3deg); }
 .hero-float { position: relative; display: block; animation: float-soft 6s ease-in-out infinite; }
 .hero-float-2 { animation-duration: 7.5s; animation-delay: -3s; }
 /* cold air coming out of the louvres */
@@ -533,9 +534,7 @@ body {
   0%, 100% { transform: translateZ(150px) translateY(0) rotateY(-38deg) rotate(0); }
   50% { transform: translateZ(150px) translateY(-12px) rotateY(38deg) rotate(24deg); }
 }
-@media (max-width: 767px) { .hero-crystal-1 { top: 26%; right: 0; width: 14%; } }
-@media (min-width: 768px) { .hero-scene { height: 330px; } }
-@media (min-width: 1024px) { .hero-scene { height: 400px; } }
+@media (max-width: 767px) { .hero-scene { max-width: 500px; } .hero-crystal-1 { top: 22%; right: 1%; width: 13%; } }
 
 /* --- page backdrop crystals --- */
 .site-crystal { position: absolute; perspective: 700px; }
