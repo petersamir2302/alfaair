@@ -7,23 +7,6 @@ import { WhatsAppIcon } from './WhatsAppIcon';
 import { HeroScene } from './HeroScene';
 import { whatsappLink } from '@/lib/site';
 
-// Fixed positions so server and client render the same markup.
-const SNOW = [
-  { l: '4%', s: '10px', d: '11s', delay: '-2s', drift: '18px', o: 0.55 },
-  { l: '11%', s: '14px', d: '13s', delay: '-7s', drift: '-14px', o: 0.7 },
-  { l: '19%', s: '9px', d: '9s', delay: '-4s', drift: '22px', o: 0.5 },
-  { l: '27%', s: '12px', d: '12s', delay: '-9s', drift: '-20px', o: 0.65 },
-  { l: '35%', s: '8px', d: '10s', delay: '-1s', drift: '16px', o: 0.45 },
-  { l: '43%', s: '13px', d: '14s', delay: '-11s', drift: '-12px', o: 0.6 },
-  { l: '51%', s: '10px', d: '11s', delay: '-5s', drift: '24px', o: 0.55 },
-  { l: '59%', s: '15px', d: '15s', delay: '-8s', drift: '-18px', o: 0.7 },
-  { l: '67%', s: '9px', d: '10s', delay: '-3s', drift: '14px', o: 0.5 },
-  { l: '75%', s: '12px', d: '13s', delay: '-10s', drift: '-22px', o: 0.6 },
-  { l: '83%', s: '11px', d: '12s', delay: '-6s', drift: '20px', o: 0.55 },
-  { l: '91%', s: '14px', d: '14s', delay: '-12s', drift: '-16px', o: 0.65 },
-  { l: '96%', s: '8px', d: '9s', delay: '-2.5s', drift: '12px', o: 0.45 },
-];
-
 export function HomeHero({ productCount, minPrice }: { productCount: number; minPrice: number | null }) {
   const { language } = useLanguage();
   const ar = language === 'ar';
@@ -36,28 +19,18 @@ export function HomeHero({ productCount, minPrice }: { productCount: number; min
   ];
 
   return (
-    <section className="relative mb-8 overflow-hidden rounded-[2rem] bg-gradient-to-br from-[#071526] via-[#12355c] to-[#1f5f99] text-white shadow-2xl shadow-black/30 ring-1 ring-sky-300/20 md:mb-12">
-      <div aria-hidden className="hero-glow -top-1/4 left-[-10%]" />
-      <div aria-hidden className="hero-glow bottom-[-30%] right-[-15%]" style={{ animationDelay: '-4s' }} />
-      <div aria-hidden className="hero-snow">
-        {SNOW.map((f, i) => (
-          <span
-            key={i}
-            style={{ left: f.l, ['--s' as string]: f.s, ['--d' as string]: f.d, ['--delay' as string]: f.delay, ['--drift' as string]: f.drift, ['--o' as string]: f.o } as React.CSSProperties}
-          >
-            ❄
-          </span>
-        ))}
-      </div>
-      <div className="relative grid items-center gap-6 p-5 md:grid-cols-2 md:p-10">
+    <section className="hero-card relative mb-8 overflow-hidden rounded-[2rem] bg-[#06101f] text-white shadow-2xl shadow-black/40 ring-1 ring-sky-300/20 md:mb-12">
+      <HeroScene ar={ar} />
+      {/* The text always sits on the quiet right side of the photo, in both languages. */}
+      <div className="hero-copy relative">
         <div>
           <span className="hero-rise hero-rise-1 mb-3 inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-xs font-semibold text-sky-200 ring-1 ring-white/20">
             {ar ? 'أسعار محدّثة يوم بيوم' : 'Prices updated regularly'}
           </span>
-          <h1 className="hero-rise hero-rise-2 mb-3 text-2xl font-extrabold leading-tight md:text-4xl lg:text-5xl">
+          <h1 className="hero-rise hero-rise-2 mb-3 text-2xl font-extrabold !leading-[1.3] md:text-3xl lg:text-4xl xl:text-5xl">
             {ar ? 'تكييفات كاريير وميديا بسعر الموزع المعتمد' : 'Carrier & Midea air conditioners at authorized-distributor prices'}
           </h1>
-          <p className="hero-rise hero-rise-3 mb-5 text-sm leading-relaxed text-slate-200 md:text-lg">
+          <p className="hero-rise hero-rise-3 mb-5 text-sm leading-relaxed text-slate-200 md:text-base lg:text-lg">
             {ar
               ? `${productCount} موديل سبليت وكونسيلد${minPrice ? ` تبدأ من ${Math.round(minPrice).toLocaleString('en-US')} ج.م` : ''}، بأسعار أقل من أغلب المتاجر الكبيرة، وضمان الوكيل الرسمي.`
               : `${productCount} split and concealed models${minPrice ? ` from EGP ${Math.round(minPrice).toLocaleString('en-US')}` : ''}, priced below most big retailers, with official agent warranty.`}
@@ -86,7 +59,6 @@ export function HomeHero({ productCount, minPrice }: { productCount: number; min
             </a>
           </div>
         </div>
-        <HeroScene ar={ar} />
       </div>
       <ul className="relative grid grid-cols-2 gap-px border-t border-white/10 bg-white/10 md:grid-cols-4">
         {trust.map(({ icon: Icon, t }) => (

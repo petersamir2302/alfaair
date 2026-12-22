@@ -85,7 +85,7 @@ export default async function CalculatorPage() {
           <Link href="/" className="hover:text-slate-900">الرئيسية</Link> <span className="mx-1">/</span>
           <span className="font-semibold text-slate-800">حاسبة قدرة التكييف</span>
         </nav>
-        <h1 className="mb-2 text-2xl font-extrabold text-slate-900 md:text-4xl">حاسبة قدرة التكييف: كام حصان لأوضتك؟</h1>
+        <h1 className="mb-2 text-2xl font-extrabold !leading-[1.35] text-slate-900 md:text-4xl">حاسبة قدرة التكييف: كام حصان لأوضتك؟</h1>
         <p className="mb-6 max-w-3xl leading-relaxed text-slate-700">
           اكتب طول وعرض الأوضة، وعلّم على الحاجات اللي بتسخّن المكان، وهتعرف القدرة المناسبة والموديلات بأسعارها الحالية.
         </p>

@@ -35,7 +35,7 @@ export default async function ProductsPage() {
           <Link href="/" className="hover:text-slate-900">الرئيسية</Link> <span className="mx-1">/</span>
           <span className="font-semibold text-slate-800">كل التكييفات</span>
         </nav>
-        <h1 className="mb-2 text-2xl font-extrabold text-slate-900 md:text-4xl">كل التكييفات وأسعارها</h1>
+        <h1 className="mb-2 text-2xl font-extrabold !leading-[1.35] text-slate-900 md:text-4xl">كل التكييفات وأسعارها</h1>
         <p className="mb-5 max-w-3xl text-slate-600">
           {products.length} موديل من كاريير وميديا بسعر الموزع المعتمد وضمان الوكيل. اختار الماركة والقدرة، وتقدر تطلب على واتساب من أي منتج.
         </p>

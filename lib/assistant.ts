@@ -6,6 +6,7 @@ import { roomSizeFor } from '@/lib/rooms';
 import { CATEGORY_PAGES, brandName, formatHp, isConcealed, modelCode, productPath } from '@/lib/catalog';
 import { HOME_FAQ } from '@/lib/faq';
 import { AREA_PAGES } from '@/lib/areas';
+import { INFO_PAGES } from '@/lib/info-pages';
 import { getAllArticles } from '@/lib/articles';
 import { BUSINESS } from '@/lib/site';
 
@@ -99,6 +100,7 @@ export function assistantCatalog(products: Product[], brands: Brand[]): string {
     '- [جدول أسعار التكييفات](/prices)',
     '- [حاسبة قدرة التكييف](/calculator)',
     '- [مين ألفا إير](/about)',
+    ...INFO_PAGES.map((d) => `- [${d.crumb}](${d.path})`),
     ...CATEGORY_PAGES.map((c) => `- [${c.titleAr}](/ac/${c.slug})`),
     '- [المناطق اللي بنخدمها](/areas)',
     ...AREA_PAGES.map((a) => `- [${a.titleAr}](/areas/${a.slug})`),

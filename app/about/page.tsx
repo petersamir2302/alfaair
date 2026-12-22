@@ -41,7 +41,7 @@ export default function AboutPage() {
           <Link href="/" className="hover:text-slate-900">الرئيسية</Link> <span className="mx-1">/</span>
           <span className="font-semibold text-slate-800">مين ألفا إير</span>
         </nav>
-        <h1 className="mb-3 text-2xl font-extrabold text-slate-900 md:text-4xl">مين ألفا إير؟</h1>
+        <h1 className="mb-3 text-2xl font-extrabold !leading-[1.35] text-slate-900 md:text-4xl">مين ألفا إير؟</h1>
         <p className="mb-6 max-w-3xl text-lg leading-relaxed text-slate-700">
           ألفا إير (Alfa Air) شركة تكييفات في القاهرة، وموزع معتمد لكاريير وميديا في مصر. بنبيع التكييف ونوصّله ونركّبه ونعمل صيانته، في القاهرة الكبرى كلها. عندنا أكتر من 16 سنة خبرة، واشترى مننا أكتر من 5,000 عميل.
         </p>
@@ -61,9 +61,9 @@ export default function AboutPage() {
           <section className={card}>
             <h2 className={h2}>بنعمل إيه تاني</h2>
             <ul className="grid list-disc gap-2 pr-5 leading-relaxed text-slate-700">
-              <li>توصيل وتركيب، من 700 لـ 2,000 جنيه حسب القدرة والمكان.</li>
+              <li><Link href="/ac-installation" className={link}>توصيل وتركيب</Link>، من 700 لـ 2,000 جنيه حسب القدرة والمكان.</li>
               <li>تأسيس التكييف قبل التشطيب.</li>
-              <li>صيانة دورية وإصلاح أعطال.</li>
+              <li><Link href="/ac-maintenance" className={link}>صيانة دورية وإصلاح أعطال</Link>.</li>
               <li>معاينة وترشيح القدرة المناسبة للبيت أو المكتب أو المحل.</li>
             </ul>
             <p className="mt-4 text-slate-700">مش عارف محتاج كام حصان؟ جرّب <Link href="/calculator" className={link}>حاسبة قدرة التكييف</Link>.</p>
@@ -86,6 +86,13 @@ export default function AboutPage() {
             <p className="mt-4 text-slate-700">التفاصيل في <Link href="/areas" className={link}>صفحة المناطق</Link>.</p>
           </section>
         </div>
+
+        <section className={`${card} mt-5`}>
+          <h2 className={h2}>إزاي تتأكد إنك بتكلم ألفا إير</h2>
+          <p className="leading-relaxed text-slate-700">
+            موقعنا الوحيد alfaair.net، ورقم المبيعات والواتساب <span dir="ltr">{BUSINESS.phoneDisplay}</span>، ورقم الصيانة <span dir="ltr">{BUSINESS.phone2Display}</span>. فيه شركات تانية اسمها قريب مننا في مصر وبرّه، ومالناش علاقة بيها. ولو لسه بتختار بين الشركات، شوف <Link href="/choose-ac-company" className={link}>8 حاجات تتأكد منها قبل ما تدفع</Link>.
+          </p>
+        </section>
 
         <section className={`${card} mt-5`}>
           <h2 className={h2}>بتشتري إزاي</h2>

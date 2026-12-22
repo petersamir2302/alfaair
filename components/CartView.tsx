@@ -28,10 +28,10 @@ export function CartView() {
   } = useCart();
 
   const [showCheckoutForm, setShowCheckoutForm] = useState(false);
-  const [orderedPhone, setOrderedPhone] = useState<string | null>(null);
+  const [ordered, setOrdered] = useState<{ phone: string; message: string } | null>(null);
 
   // Sending an order empties the cart, so the confirmation has to come before the empty-cart message.
-  if (orderedPhone !== null && cartItems.length === 0) {
+  if (ordered && cartItems.length === 0) {
     return (
       <div>
         <Breadcrumbs />
@@ -39,11 +39,11 @@ export function CartView() {
           <CheckCircle2 className="mx-auto mb-4 h-16 w-16 text-emerald-600" aria-hidden />
           <h1 className="mb-2 text-2xl font-black text-[#12355c] md:text-3xl">{language === 'ar' ? 'طلبك وصلنا' : 'We received your order'}</h1>
           <p className="mb-6 text-slate-600">
-            {language === 'ar' ? 'هنكلمك قريب على' : 'We will call you soon on'} <span dir="ltr" className="font-bold text-slate-900">{orderedPhone}</span>
-            {language === 'ar' ? ' عشان نأكد التفاصيل وميعاد التوصيل.' : ' to confirm the details and delivery time.'}
+            {language === 'ar' ? 'هنكلمك قريب على' : 'We will call you soon on'} <span dir="ltr" className="font-bold text-slate-900">{ordered.phone}</span>
+            {language === 'ar' ? ' عشان نأكد التفاصيل وميعاد التوصيل. ولو عايز رد أسرع، ابعت الطلب على الواتساب دلوقتي.' : ' to confirm the details and delivery time. For a faster reply, send the order on WhatsApp now.'}
           </p>
           <div className="flex flex-wrap justify-center gap-2.5">
-            <a href={whatsappLink('السلام عليكم، لسه باعت طلب من الموقع وعايز أأكده')} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-xl bg-[#25D366] px-5 py-3 font-bold text-white hover:bg-[#1ebe5a]">
+            <a href={whatsappLink(ordered.message)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-xl bg-[#25D366] px-5 py-3 font-bold text-white hover:bg-[#1ebe5a]">
               <WhatsAppIcon className="h-5 w-5" /> {language === 'ar' ? 'أكّد على واتساب' : 'Confirm on WhatsApp'}
             </a>
             <Link href="/products" className="rounded-xl border border-sky-200 bg-white px-5 py-3 font-bold text-[#12355c] hover:bg-sky-50">{language === 'ar' ? 'كمّل تصفح' : 'Keep browsing'}</Link>
@@ -247,9 +247,9 @@ export function CartView() {
       <CheckoutOrderForm 
         isOpen={showCheckoutForm} 
         onClose={() => setShowCheckoutForm(false)}
-        onSuccess={(phone) => {
+        onSuccess={(order) => {
           setShowCheckoutForm(false);
-          setOrderedPhone(phone);
+          setOrdered(order);
           window.scrollTo({ top: 0 });
         }}
       />

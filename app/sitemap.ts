@@ -3,6 +3,7 @@ import { getAllArticles } from '@/lib/articles';
 import { CATEGORY_PAGES, productPath } from '@/lib/catalog';
 import { SITE_URL } from '@/lib/site';
 import { AREA_PAGES } from '@/lib/areas';
+import { INFO_PAGES } from '@/lib/info-pages';
 import { catalogUpdatedAt, getProducts } from '@/lib/data';
 
 export const revalidate = 3600;
@@ -24,6 +25,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${SITE_URL}/about`, lastModified: new Date('2026-12-22'), changeFrequency: 'yearly', priority: 0.5 },
     { url: `${SITE_URL}/blog`, lastModified: blogUpdated, changeFrequency: 'weekly', priority: 0.7 },
   ];
+
+  const infoPages: MetadataRoute.Sitemap = INFO_PAGES.map((d) => ({
+    url: `${SITE_URL}${d.path}`,
+    lastModified: new Date(d.updated),
+    changeFrequency: 'monthly' as const,
+    priority: 0.8,
+  }));
 
   const categoryPages: MetadataRoute.Sitemap = CATEGORY_PAGES.map((c) => ({
     url: `${SITE_URL}/ac/${c.slug}`,
@@ -53,5 +61,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...AREA_PAGES.map((a) => ({ url: `${SITE_URL}/areas/${a.slug}`, lastModified: areasUpdated, changeFrequency: 'monthly' as const, priority: 0.7 })),
   ];
 
-  return [...staticPages, ...categoryPages, ...areaPages, ...productPages, ...blogPages];
+  return [...staticPages, ...infoPages, ...categoryPages, ...areaPages, ...productPages, ...blogPages];
 }

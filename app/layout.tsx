@@ -15,7 +15,6 @@ import { Cairo } from "next/font/google";
 import { Suspense } from "react";
 import { Footer } from "@/components/Footer";
 import { RevealObserver } from "@/components/RevealObserver";
-import { TiltObserver } from "@/components/TiltObserver";
 import { OG_IMAGE, SITE_URL } from "@/lib/site";
 
 const cairo = Cairo({
@@ -84,7 +83,6 @@ export default function RootLayout({
                 </Suspense>
                 {children}
                 <RevealObserver />
-                <TiltObserver />
                 <Footer />
                 <ContactFAB />
                 {assistantEnabled() && <SiteAssistant live={ASSISTANT_LIVE} />}

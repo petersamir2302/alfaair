@@ -29,7 +29,7 @@ export default function BlogPage() {
           <Link href="/" className="hover:text-slate-900">الرئيسية</Link> <span className="mx-1">/</span>
           <span className="font-semibold text-slate-800">المدونة</span>
         </nav>
-        <h1 className="mb-2 text-2xl font-extrabold text-slate-900 md:text-4xl">نصايح ومقالات التكييف</h1>
+        <h1 className="mb-2 text-2xl font-extrabold !leading-[1.35] text-slate-900 md:text-4xl">نصايح ومقالات التكييف</h1>
         <p className="mb-8 max-w-3xl leading-relaxed text-slate-600">
           كل اللي محتاج تعرفه قبل ما تشتري تكييف أو تصونه، من فريق ألفا إير، الموزع المعتمد لكاريير وميديا.
         </p>

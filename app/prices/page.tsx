@@ -164,7 +164,7 @@ export default async function PricesPage() {
           <Link href="/" className="hover:text-slate-900">الرئيسية</Link> <span className="mx-1">/</span>
           <span className="font-semibold text-slate-800">أسعار التكييفات</span>
         </nav>
-        <h1 className="mb-2 text-2xl font-extrabold text-slate-900 md:text-4xl">أسعار التكييفات اليوم في مصر</h1>
+        <h1 className="mb-2 text-2xl font-extrabold !leading-[1.35] text-slate-900 md:text-4xl">أسعار التكييفات اليوم في مصر</h1>
         {updated && (
           <p className="mb-4 text-sm text-slate-500">
             آخر تحديث للأسعار: <time dateTime={updated.toISOString().slice(0, 10)}>{fullDate(updated)}</time>

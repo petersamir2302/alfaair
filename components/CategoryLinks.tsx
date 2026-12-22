@@ -1,13 +1,13 @@
 import Link from 'next/link';
-import { CATEGORY_PAGES } from '@/lib/catalog';
+import { MAIN_CATEGORIES } from '@/lib/catalog';
 
 /** Internal links to the SEO landing pages (/ac/<slug>). Server component. `light` = on a light background. */
 export function CategoryLinks({ current, title, light = false }: { current?: string; title?: string; light?: boolean }) {
   return (
-    <section data-reveal className="mb-8 md:mb-12">
+    <section data-reveal dir="rtl" lang="ar" className="mb-8 md:mb-12">
       {title && <h2 className="mb-3 text-lg font-black text-white drop-shadow md:text-2xl">{title}</h2>}
       <div className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1 md:flex-wrap">
-        {CATEGORY_PAGES.map((c) => (
+        {MAIN_CATEGORIES.map((c) => (
           <Link
             key={c.slug}
             href={`/ac/${c.slug}`}

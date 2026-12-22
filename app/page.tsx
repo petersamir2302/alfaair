@@ -7,6 +7,7 @@ import { WhyChooseUsSection } from '@/components/WhyChooseUsSection';
 import { AboutSection } from '@/components/AboutSection';
 import { ContactSection } from '@/components/ContactSection';
 import { HomeHero } from '@/components/HomeHero';
+import { Snowfall } from '@/components/Snowfall';
 import { SectionHeading } from '@/components/SectionHeading';
 import { CategoryLinks } from '@/components/CategoryLinks';
 import { FaqSection, faqJsonLd } from '@/components/FaqSection';
@@ -38,7 +39,7 @@ export default async function HomePage() {
 
   return (
     <main className="relative min-h-screen">
-      <div aria-hidden className="home-top-band" />
+      <div aria-hidden className="home-top-band"><Snowfall className="h-full w-full" /></div>
       <div aria-hidden className="pre-footer-band" />
       <JsonLd data={businessJsonLd()} />
       <JsonLd data={faqJsonLd(HOME_FAQ)} />

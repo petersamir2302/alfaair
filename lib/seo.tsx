@@ -14,6 +14,8 @@ export function businessJsonLd() {
     // "Alpha Air" is how many people type the name (Search Console, Dec 2026).
     alternateName: ['ألفا إير', 'الفا اير', 'ألفا إير للتكييفات', 'AlfaAir', 'Alpha Air', 'Alfa Air Egypt'],
     description: 'ألفا إير موزع معتمد لتكييفات كاريير وميديا في مصر: بيع، توصيل، تركيب وصيانة في القاهرة الكبرى.',
+    disambiguatingDescription:
+      'شركة تكييفات في عين شمس الشرقية بالقاهرة، موقعها الوحيد alfaair.net. مش تابعة لأي شركة تانية اسمها قريب في مصر أو برّه.',
     url: SITE_URL,
     logo: `${SITE_URL}/brand/alfa-air-logo.png`,
     image: `${SITE_URL}/og-alfa-air.jpg`,
@@ -50,6 +52,10 @@ export function businessJsonLd() {
       'Midea air conditioners',
       'Air conditioner installation',
     ],
+    makesOffer: [
+      { name: 'تركيب التكييفات', path: '/ac-installation' },
+      { name: 'صيانة وغسيل وإصلاح التكييفات', path: '/ac-maintenance' },
+    ].map((s) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: s.name, url: `${SITE_URL}${s.path}` } })),
     brand: [
       { '@type': 'Brand', name: 'Carrier' },
       { '@type': 'Brand', name: 'Midea' },

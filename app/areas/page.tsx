@@ -27,7 +27,7 @@ export default function AreasPage() {
       />
       <Header />
       <div className="container mx-auto px-4 pb-10 pt-20 md:pt-28">
-        <h1 className="mb-3 text-2xl font-extrabold text-slate-900 md:text-4xl">المناطق اللي بنخدمها</h1>
+        <h1 className="mb-3 text-2xl font-extrabold !leading-[1.35] text-slate-900 md:text-4xl">المناطق اللي بنخدمها</h1>
         <p className="mb-6 max-w-3xl leading-relaxed text-slate-700">
           ألفا إير بتبيع وتوصّل وتركّب وتعمل صيانة لتكييفات كاريير وميديا في القاهرة الكبرى كلها، ومحلنا في {BUSINESS.streetAr}. التوصيل والتركيب من 700 لـ 2,000 جنيه حسب القدرة والمكان، وبنقولك التكلفة بالظبط قبل ما تأكد.
         </p>

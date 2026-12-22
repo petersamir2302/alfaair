@@ -4,8 +4,8 @@ import Link from 'next/link';
 import { AREA_PAGES } from '@/lib/areas';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
-import { Phone, Mail, Facebook, Instagram, MapPin } from 'lucide-react';
-import { CATEGORY_PAGES } from '@/lib/catalog';
+import { Phone, Mail, Facebook, Instagram, Clock, MapPin } from 'lucide-react';
+import { MAIN_CATEGORIES } from '@/lib/catalog';
 import { BUSINESS } from '@/lib/site';
 
 export function Footer() {
@@ -31,7 +31,7 @@ export function Footer() {
             <li>
               <Link href="/prices" className="hover:text-white">جدول أسعار التكييفات</Link>
             </li>
-            {CATEGORY_PAGES.map((c) => (
+            {MAIN_CATEGORIES.map((c) => (
               <li key={c.slug}>
                 <Link href={`/ac/${c.slug}`} className="hover:text-white">
                   {c.titleAr}
@@ -45,7 +45,9 @@ export function Footer() {
           <ul className="grid gap-1.5 text-sm">
             <li><Link href="/about" className="hover:text-white">مين ألفا إير</Link></li>
             <li><Link href="/calculator" className="hover:text-white">حاسبة قدرة التكييف</Link></li>
-            <li><Link href="/#services" className="hover:text-white">خدماتنا</Link></li>
+            <li><Link href="/choose-ac-company" className="hover:text-white">تختار شركة تكييفات إزاي</Link></li>
+            <li><Link href="/ac-installation" className="hover:text-white">تركيب التكييف</Link></li>
+            <li><Link href="/ac-maintenance" className="hover:text-white">صيانة التكييف</Link></li>
             <li><Link href="/#faq" className="hover:text-white">أسئلة شائعة</Link></li>
             <li><Link href="/blog" className="hover:text-white">المدونة</Link></li>
             <li><Link href="/areas" className="hover:text-white">المناطق اللي بنخدمها</Link></li>
@@ -75,7 +77,13 @@ export function Footer() {
               </a>
             </li>
             <li className="flex items-start gap-2">
-              <MapPin className="mt-0.5 h-4 w-4 shrink-0" /> {BUSINESS.areasAr.join('، ')}
+              <MapPin className="mt-0.5 h-4 w-4 shrink-0" /> <span>{BUSINESS.streetAr}، القاهرة</span>
+            </li>
+            <li className="flex items-start gap-2">
+              <Clock className="mt-0.5 h-4 w-4 shrink-0" /> <span>{BUSINESS.hoursAr}</span>
+            </li>
+            <li className="text-xs leading-relaxed text-slate-400">
+              بنوصّل في: {BUSINESS.areasAr.join('، ')}
             </li>
             <li className="flex gap-3 pt-1">
               <a href={BUSINESS.facebook} target="_blank" rel="noopener noreferrer" aria-label="Facebook" className="rounded-lg bg-white/10 p-2 hover:bg-white/20">

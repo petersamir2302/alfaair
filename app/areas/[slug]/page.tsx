@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { Header } from '@/components/Header';
-import { CATEGORY_PAGES } from '@/lib/catalog';
+import { MAIN_CATEGORIES } from '@/lib/catalog';
 import { FaqSection, faqJsonLd } from '@/components/FaqSection';
 import { AREA_PAGES, areaBySlug } from '@/lib/areas';
 import { OG_IMAGE, BUSINESS, SITE_URL, whatsappLink } from '@/lib/site';
@@ -73,7 +73,7 @@ export default async function AreaPage({ params }: { params: Promise<{ slug: str
           <Link href="/areas" className="hover:text-slate-900">المناطق اللي بنخدمها</Link> <span className="mx-1">/</span>
           <span className="font-semibold text-slate-800">{area.nameAr}</span>
         </nav>
-        <h1 className="mb-3 text-2xl font-extrabold text-slate-900 md:text-4xl">{area.titleAr}</h1>
+        <h1 className="mb-3 text-2xl font-extrabold !leading-[1.35] text-slate-900 md:text-4xl">{area.titleAr}</h1>
         <p className="mb-6 max-w-3xl leading-relaxed text-slate-700">{area.introAr}</p>
 
         <div className="mb-8 flex flex-wrap gap-3">
@@ -116,7 +116,7 @@ export default async function AreaPage({ params }: { params: Promise<{ slug: str
           <h2 className="mb-3 text-xl font-bold text-slate-900 md:text-2xl">أسعار التكييفات النهارده</h2>
           <ul className="flex flex-wrap gap-2">
             <li><Link href="/products" className="inline-block rounded-full bg-slate-900 px-4 py-2 text-sm font-bold text-white hover:bg-slate-700">كل التكييفات</Link></li>
-            {CATEGORY_PAGES.map((c) => (
+            {MAIN_CATEGORIES.map((c) => (
               <li key={c.slug}>
                 <Link href={`/ac/${c.slug}`} className="inline-block rounded-full border border-sky-200 bg-sky-50 px-4 py-2 text-sm font-bold text-sky-800 hover:bg-sky-100">{c.titleAr}</Link>
               </li>

@@ -106,7 +106,7 @@ export function ProductDetail({ product, brandName, crumbs = [], children }: Pro
 
       <div className="grid gap-5 rounded-3xl border border-slate-200 bg-white p-4 shadow-sm md:grid-cols-2 md:gap-10 md:p-8">
         <div>
-          <div data-tilt className="product-stage relative aspect-[4/3] w-full overflow-hidden rounded-2xl ring-1 ring-sky-100">
+          <div className="product-stage relative aspect-[4/3] w-full overflow-hidden rounded-2xl ring-1 ring-sky-100">
             <ProductImage src={image} alt={name} fill priority sizes="(max-width: 768px) 100vw, 50vw" className="product-img object-contain p-3 md:p-5" iconClassName="h-16 w-16" />
             {discount && discount >= 3 && !isSoldOut && (
               <span className="absolute right-3 top-3 rounded-full bg-red-600 px-3 py-1 text-sm font-bold text-white">

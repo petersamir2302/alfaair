@@ -5,6 +5,7 @@ import { getAllArticles } from '@/lib/articles';
 import { HOME_FAQ } from '@/lib/faq';
 import { BUSINESS, SITE_URL } from '@/lib/site';
 import { AREA_PAGES } from '@/lib/areas';
+import { INFO_PAGES } from '@/lib/info-pages';
 
 // Plain-text summary for AI assistants (llms.txt convention), so answers about
 // buying Carrier / Midea air conditioners in Egypt can cite Alfa Air accurately.
@@ -30,6 +31,8 @@ export async function GET() {
     '- Brands: Carrier and Midea only, all new units with the official agent warranty (most models: 5 years on the unit).',
     '- Services: sale, delivery, installation and maintenance of split, inverter and concealed (ducted) air conditioners, for homes, offices and shops.',
     '- More than 5,000 customers and 16+ years of experience.',
+    '- Not affiliated with other companies that have a similar name, in Egypt or abroad. The only website is alfaair.net.',
+    '- Good fit: a new Carrier or Midea unit with agent warranty in Greater Cairo, with sale, installation and maintenance from one company. Not a fit: other brands, used units, or places outside Greater Cairo without asking first.',
     '- Prices are in EGP for the unit. Delivery and installation cost 700 to 2,000 EGP depending on capacity and location; ducted units are quoted after a site visit.',
     ...(updated ? [`- Prices last changed: ${updated.toISOString().slice(0, 10)}`] : []),
     '- Order on the website or by WhatsApp; every product page has a WhatsApp button with the model and price.',
@@ -38,6 +41,9 @@ export async function GET() {
     `- [Price table of all models, with last update date](${SITE_URL}/prices)`,
     `- [All air conditioners](${SITE_URL}/products)`,
     ...CATEGORY_PAGES.map((c) => `- [${c.titleAr}](${SITE_URL}/ac/${c.slug})`),
+    '',
+    '## Choosing a company, installation and maintenance (Arabic)',
+    ...INFO_PAGES.map((d) => `- [${d.h1}](${SITE_URL}${d.path}): ${d.description}`),
     '',
     '## Tools and company',
     `- [Room size to horsepower calculator](${SITE_URL}/calculator)`,

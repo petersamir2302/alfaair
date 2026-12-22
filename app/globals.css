@@ -108,53 +108,11 @@ input[type="checkbox"]:focus {
 .hero-rise-3 { animation-delay: 0.25s; }
 .hero-rise-4 { animation-delay: 0.35s; }
 
-/* Falling snow in the hero */
-@keyframes snow-fall {
-  0% { transform: translate3d(0, -12%, 0) rotate(0deg); opacity: 0; }
-  10% { opacity: var(--o, 0.7); }
-  90% { opacity: var(--o, 0.7); }
-  100% { transform: translate3d(var(--drift, 20px), 115%, 0) rotate(180deg); opacity: 0; }
-}
-.hero-snow {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  overflow: hidden;
-}
-.hero-snow span {
-  position: absolute;
-  top: -10%;
-  height: 100%;
-  color: rgba(224, 242, 254, 0.9);
-  font-size: var(--s, 12px);
-  line-height: 1;
-  animation: snow-fall var(--d, 9s) linear infinite;
-  animation-delay: var(--delay, 0s);
-}
-
-/* Cold-air glow drifting behind the hero */
+/* Cold glow drifting behind the page */
 @keyframes cold-glow {
   0%, 100% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.45; }
   50% { transform: translate3d(-8%, 6%, 0) scale(1.15); opacity: 0.7; }
 }
-.hero-glow {
-  position: absolute;
-  width: 55%;
-  aspect-ratio: 1;
-  border-radius: 9999px;
-  background: radial-gradient(circle, rgba(125, 211, 252, 0.35), rgba(125, 211, 252, 0) 65%);
-  filter: blur(10px);
-  animation: cold-glow 9s ease-in-out infinite;
-  pointer-events: none;
-}
-
-/* Hero product image: gentle float */
-@keyframes float-soft {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-10px); }
-}
-.float-soft { animation: float-soft 6s ease-in-out infinite; }
-
 /* WhatsApp button pulse ring */
 @keyframes wa-ring {
   0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.55); }
@@ -204,8 +162,7 @@ html:not(.reveal-ready) .title-line::after { width: 56px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero-rise, .hero-snow span, .hero-glow, .float-soft, .wa-pulse, .parallax-img { animation: none !important; }
-  .hero-snow { display: none; }
+  .hero-rise, .wa-pulse, .parallax-img { animation: none !important; }
   [data-reveal], [data-reveal-grid] > * { transition: none !important; }
 }
 
@@ -375,7 +332,7 @@ body {
   background: linear-gradient(180deg, transparent 0, #c9e2f6 35%, #2a5f97 80%, var(--navy-900) 100%);
 }
 
-/* page-wide falling snow (fixed to the viewport, sits behind content) */
+/* page-wide cold glow (fixed to the viewport, sits behind content) */
 .site-snow {
   position: fixed;
   inset: 0;
@@ -383,26 +340,11 @@ body {
   pointer-events: none;
   overflow: hidden;
 }
-.site-snow span {
-  position: absolute;
-  top: -8%;
-  height: 100%;
-  color: #8fd6ff;
-  text-shadow: 0 0 6px rgba(56, 145, 230, 0.55), 0 0 1px rgba(11, 30, 54, 0.4);
-  font-size: var(--s, 12px);
-  line-height: 1;
-  animation: snow-fall var(--d, 12s) linear infinite;
-  animation-delay: var(--delay, 0s);
-  will-change: transform;
-}
 .site-glow {
   position: absolute;
   border-radius: 9999px;
   filter: blur(30px);
   animation: cold-glow 14s ease-in-out infinite;
-}
-@media (max-width: 767px) {
-  .site-snow span:nth-child(3n) { display: none; }
 }
 
 /* section heading eyebrow + gradient text */
@@ -466,17 +408,10 @@ body {
   .site-glow, .lift { animation: none !important; transition: none !important; }
 }
 
-/* ============ 3D layer (Dec 2026): CSS only, no 3D library ============ */
+/* ============ Depth and light (Dec 2026) ============ */
 
-/* anything marked data-tilt turns towards the mouse (TiltObserver) */
-[data-tilt]:not([data-tilt="scene"]).is-tilting {
-  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-6px);
-  transition: transform .14s ease-out, box-shadow .3s ease, border-color .3s ease;
-  z-index: 2;
-}
 .product-img { transition: transform .5s cubic-bezier(.22, 1, .36, 1); }
 .group:hover .product-img { transform: scale(1.06); }
-.is-tilting .product-img { transform: translate3d(var(--px, 0), var(--py, 0), 0) scale(1.08); transition-duration: .18s; }
 
 /* outline of an AC while its photo loads */
 .product-img-wait { color: #b9defa; animation: img-wait 1.4s ease-in-out infinite; }
@@ -493,71 +428,45 @@ body {
 /* header logo: sits on the bar with its own shadow, no box behind it */
 .logo-3d img { filter: drop-shadow(0 5px 6px rgba(2, 10, 22, .55)); }
 
-/* --- hero scene --- */
-.hero-scene { position: relative; width: 100%; max-width: 580px; margin-inline: auto; aspect-ratio: 1.46; perspective: 1000px; direction: ltr; }
-.hero-scene-world {
-  position: absolute; inset: 0; transform-style: preserve-3d;
-  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
-  transition: transform .5s cubic-bezier(.22, 1, .36, 1);
-}
-.hero-scene.is-tilting .hero-scene-world { transition-duration: .16s; }
-.hero-unit { position: absolute; display: block; }
-.hero-unit img { display: block; width: 100%; height: auto; filter: drop-shadow(0 18px 16px rgba(2, 10, 22, .5)); }
-.hero-unit-a { width: 80%; left: 0; top: 4%; transform: translateZ(20px) rotateY(16deg) rotateX(4deg); }
-.hero-unit-b { width: 70%; right: 5%; bottom: 6%; transform: translateZ(90px) rotateY(-15deg) rotateX(3deg); }
-.hero-float { position: relative; display: block; animation: float-soft 6s ease-in-out infinite; }
-.hero-float-2 { animation-duration: 7.5s; animation-delay: -3s; }
-/* cold air coming out of the louvres */
+/* --- hero: photo rooms with cold air --- */
+.hero-card { isolation: isolate; }
+.hero-frame { position: relative; height: 66vw; max-height: 440px; container-type: size; overflow: hidden; direction: ltr; }
+/* the stage keeps the photo's 16:9 shape and always covers the frame, so the air stays glued to the louvres */
+.hero-stage { position: absolute; left: 0; top: 0; width: max(196cqw, 200cqh); aspect-ratio: 16 / 9; transform: translateY(-9%); }
+.hero-room { position: absolute; inset: 0; transform-origin: 24% 34%; animation: hero-push 32s ease-in-out infinite alternate; }
+.hero-room-b { animation: hero-push 32s ease-in-out infinite alternate, hero-swap 20s ease-in-out infinite; }
+@keyframes hero-push { from { transform: scale(1); } to { transform: scale(1.07); } }
+@keyframes hero-swap { 0%, 42% { opacity: 0; } 50%, 92% { opacity: 1; } 100% { opacity: 0; } }
 .hero-air {
-  position: absolute; left: 14%; right: 14%; top: 88%; height: 60%;
-  background: linear-gradient(180deg, rgba(190, 232, 255, .55), rgba(155, 224, 255, .16) 55%, transparent);
-  clip-path: polygon(6% 0, 94% 0, 100% 100%, 0 100%);
-  filter: blur(7px); transform-origin: top;
-  animation: hero-air 3.6s ease-in-out infinite;
+  position: absolute; aspect-ratio: 8 / 5; object-fit: fill; pointer-events: none;
+  mix-blend-mode: screen; opacity: 0; animation: hero-air-in 2.5s ease-out forwards;
 }
-@keyframes hero-air { 0%, 100% { opacity: .55; transform: scaleY(.8); } 50% { opacity: .95; transform: scaleY(1.08); } }
-.hero-floor {
-  position: absolute; left: -4%; right: -4%; bottom: -12%; height: 60%;
-  transform: translateZ(-30px) rotateX(74deg);
-  background:
-    radial-gradient(closest-side, rgba(155, 224, 255, .55), rgba(59, 155, 232, .16) 60%, transparent),
-    repeating-radial-gradient(closest-side, rgba(255, 255, 255, .16) 0 1px, transparent 1px 34px);
-  border-radius: 50%;
+@keyframes hero-air-in { to { opacity: .8; } }
+.hero-room-a .hero-air { left: 5.7%; top: 31.3%; width: 35%; }
+.hero-room-b .hero-air { left: 6.7%; top: 30%; width: 32%; }
+.hero-shade { position: absolute; inset: 0; background: linear-gradient(180deg, transparent 58%, rgba(6, 16, 31, .75) 88%, #06101f 100%); }
+.hero-brands { position: absolute; left: 1rem; bottom: 1rem; display: flex; gap: .5rem; }
+.hero-brands a {
+  border-radius: 9999px; padding: .4rem .9rem; font-size: .75rem; font-weight: 700; color: #fff;
+  background: rgba(6, 16, 31, .55); border: 1px solid rgba(190, 226, 255, .35); backdrop-filter: blur(8px); transition: background .25s ease;
 }
-.hero-crystal { position: absolute; background: url(/brand/ice-crystal-3d.webp) center / contain no-repeat; aspect-ratio: 1; pointer-events: none; }
-.hero-crystal-back { width: 62%; left: 20%; top: -16%; opacity: .34; transform: translateZ(-130px); animation: crystal-turn 38s linear infinite; }
-.hero-crystal-1 { width: 17%; right: 3%; top: -4%; animation: crystal-float 7s ease-in-out infinite; }
-.hero-crystal-2 { width: 11%; left: 3%; bottom: 8%; animation: crystal-float 8.5s ease-in-out -3s infinite; }
-.hero-crystal-3 { width: 8%; left: 44%; bottom: -2%; animation: crystal-float 6s ease-in-out -1.5s infinite; }
-@keyframes crystal-turn { from { transform: translateZ(-130px) rotate(0); } to { transform: translateZ(-130px) rotate(360deg); } }
-@keyframes crystal-float {
-  0%, 100% { transform: translateZ(150px) translateY(0) rotateY(-38deg) rotate(0); }
-  50% { transform: translateZ(150px) translateY(-12px) rotateY(38deg) rotate(24deg); }
+.hero-brands a:hover { background: rgba(59, 155, 232, .55); }
+.hero-copy { padding: .25rem 1.25rem 1.5rem; }
+@media (min-width: 768px) {
+  .hero-frame { position: absolute; inset: 0; height: auto; max-height: none; }
+  .hero-stage { left: -5cqw; width: max(127cqw, 188cqh); transform: translateY(-5%); }
+  .hero-shade { background: linear-gradient(270deg, rgba(4, 11, 23, .72) 0, rgba(4, 11, 23, .42) 40%, transparent 64%), linear-gradient(180deg, transparent 70%, rgba(4, 11, 23, .55) 100%); }
+  .hero-brands { bottom: 5rem; left: 1.5rem; }
+  .hero-brands a { font-size: .85rem; }
+  .hero-copy { width: 50%; margin-left: 50%; margin-right: 0; padding: 2.5rem 2rem 3rem .5rem; min-height: 26rem; display: flex; align-items: center; pointer-events: none; }
+  .hero-copy > div { pointer-events: auto; }
 }
-@media (max-width: 767px) { .hero-scene { max-width: 500px; } .hero-crystal-1 { top: 22%; right: 1%; width: 13%; } }
+@media (min-width: 1024px) {
+  .hero-stage { left: 0; width: max(122cqw, 192cqh); }
+  .hero-copy { width: 52%; margin-left: 48%; padding-right: 2.75rem; min-height: 32rem; }
+}
 
-/* --- page backdrop crystals --- */
-.site-crystal { position: absolute; perspective: 700px; }
-.site-crystal i {
-  display: block; width: 100%; height: 100%;
-  background: url(/brand/ice-crystal-3d.webp) center / contain no-repeat;
-  animation: crystal-spin var(--spin, 40s) linear infinite;
-}
-@keyframes crystal-spin {
-  0% { transform: rotateY(0) rotateZ(0); }
-  50% { transform: rotateY(55deg) rotateZ(180deg); }
-  100% { transform: rotateY(0) rotateZ(360deg); }
-}
-/* depth while scrolling: near crystals travel further than far ones */
-@supports (animation-timeline: scroll()) {
-  @keyframes crystal-drift { to { translate: 0 var(--shift, -120px); } }
-  .site-crystal { animation: crystal-drift linear both; animation-timeline: scroll(root); }
-}
-@media (max-width: 767px) {
-  .site-crystal { scale: .6; }
-  .site-crystal:nth-of-type(n + 6) { display: none; }
-}
 @media (prefers-reduced-motion: reduce) {
-  .hero-float, .hero-air, .hero-crystal, .site-crystal, .site-crystal i, .product-img-wait { animation: none !important; }
-  .hero-crystal-1, .hero-crystal-2, .hero-crystal-3 { transform: translateZ(150px); }
+  .hero-room, .product-img-wait { animation: none !important; }
+  .hero-room-b { opacity: 0; }
 }

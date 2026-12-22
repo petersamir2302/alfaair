@@ -5,6 +5,7 @@ import { useLanguage } from './LanguageProvider';
 import { getTranslation } from '@/lib/i18n';
 import { Wrench, Settings, Toolbox, Building2 } from 'lucide-react';
 import Image from 'next/image';
+import Link from 'next/link';
 
 export function ServicesSection() {
   const { language } = useLanguage();
@@ -13,24 +14,28 @@ export function ServicesSection() {
   const services = [
     {
       icon: Building2,
+      href: '/ac-installation',
       title: t('foundation'),
       description: t('foundationDesc'),
       color: 'bg-indigo-100 text-indigo-700 border-indigo-200',
     },
     {
       icon: Settings,
+      href: '/ac-installation',
       title: t('installation'),
       description: t('installationDesc'),
       color: 'bg-blue-100 text-blue-700 border-blue-200',
     },
     {
       icon: Wrench,
+      href: '/ac-maintenance',
       title: t('maintenance'),
       description: t('maintenanceDesc'),
       color: 'bg-green-100 text-green-700 border-green-200',
     },
     {
       icon: Toolbox,
+      href: '/ac-maintenance',
       title: t('repair'),
       description: t('repairDesc'),
       color: 'bg-orange-100 text-orange-700 border-orange-200',
@@ -67,7 +72,7 @@ export function ServicesSection() {
         {services.map((service, index) => {
           const Icon = service.icon;
           return (
-            <div key={index} data-tilt className="glass-light lift group relative overflow-hidden rounded-3xl p-4 md:p-6">
+            <Link key={index} href={service.href} className="glass-light lift group relative block overflow-hidden rounded-3xl p-4 md:p-6">
               <span aria-hidden className="absolute -left-3 -top-4 text-7xl font-black text-sky-100 transition group-hover:text-sky-200">{String(index + 1).padStart(2, '0')}</span>
               <div className="relative">
                 <div className="icon-tile mb-3 h-11 w-11 md:mb-4 md:h-12 md:w-12">
@@ -76,7 +81,7 @@ export function ServicesSection() {
                 <h3 className="mb-1 text-base font-black text-[#12355c] md:text-xl">{service.title}</h3>
                 <p className="text-xs leading-relaxed text-slate-600 md:text-sm">{service.description}</p>
               </div>
-            </div>
+            </Link>
           );
         })}
       </div>

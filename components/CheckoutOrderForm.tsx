@@ -11,7 +11,7 @@ interface CheckoutOrderFormProps {
   isOpen: boolean;
   onClose: () => void;
   /** The order reached us; the cart page shows the confirmation (the cart itself is emptied). */
-  onSuccess: (phone: string) => void;
+  onSuccess: (order: { phone: string; message: string }) => void;
 }
 
 export function CheckoutOrderForm({ isOpen, onClose, onSuccess }: CheckoutOrderFormProps) {
@@ -100,7 +100,15 @@ export function CheckoutOrderForm({ isOpen, onClose, onSuccess }: CheckoutOrderF
         })),
       });
 
+      // The full order as a WhatsApp message: it reaches the sales number even when the email notification fails.
       const phone = formData.phone;
+      const message = [
+        `السلام عليكم، أنا ${formData.name}. بعت طلب من الموقع وعايز أأكده:`,
+        ...cartItems.map((i) => `- ${i.product.name_ar} × ${i.quantity}`),
+        `الإجمالي: ${totalValue.toLocaleString('en-US')} ج.م`,
+        `تليفوني: ${phone}`,
+        ...(formData.notes ? [`ملاحظات: ${formData.notes}`] : []),
+      ].join('\n');
       setFormData({
         name: '',
         phone: '',
@@ -109,7 +117,7 @@ export function CheckoutOrderForm({ isOpen, onClose, onSuccess }: CheckoutOrderF
       });
       
       clearCart();
-      onSuccess(phone);
+      onSuccess({ phone, message });
     } catch (err) {
       setError(err instanceof Error ? err.message : t('orderError'));
     } finally {

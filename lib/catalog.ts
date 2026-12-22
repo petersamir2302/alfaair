@@ -109,6 +109,8 @@ export interface CategoryPage {
   titleAr: string; // H1 and <title>
   shortAr: string; // chip / link label
   introAr: string;
+  /** Brand + capacity pages: the two broader pages they belong to. Kept out of the footer and chips. */
+  parents?: string[];
   match: (p: Product, brands: Brand[]) => boolean;
 }
 
@@ -182,6 +184,47 @@ export const CATEGORY_PAGES: CategoryPage[] = [
     match: (p) => isConcealed(p),
   },
 ];
+
+// "سعر تكييف كاريير 1.5 حصان" is how people search, so each brand + capacity has its own page.
+const COMBO_INTRO: Record<string, string> = {
+  'carrier-1-5-hp':
+    'كل موديلات كاريير 1.5 حصان: أوبتيماكس برو وإكس كول العادي، وإكس كول إنفرتر. القدرة دي لأوضة نوم أو مكتب لحد حوالي 16 متر. لو الأوضة في دور أخير أو الشمس داخلة عليها بعد الضهر، بص على 2.25 حصان.',
+  'carrier-2-25-hp':
+    'كل موديلات كاريير 2.25 حصان: أوبتيماكس برو وإكس كول العادي، وإكس كول إنفرتر. القدرة دي لأوضة ماستر كبيرة أو ريسبشن صغير، من 17 لحد حوالي 24 متر.',
+  'carrier-3-hp':
+    'كل موديلات كاريير 3 حصان: أوبتيماكس برو وإكس كول العادي، وإكس كول إنفرتر. القدرة دي لريسبشن أو صالة من 25 لحد حوالي 32 متر، والتشغيل فيها بيبقى طويل، فقارن سعر الإنفرتر قبل ما تقرر.',
+  'midea-1-5-hp':
+    'كل موديلات ميديا 1.5 حصان: ميشن برو وإكستريم برو العادي، وAI إيكو ماستر إنفرتر. القدرة دي لأوضة نوم أو أوضة أطفال أو مكتب لحد حوالي 16 متر.',
+  'midea-2-25-hp':
+    'كل موديلات ميديا 2.25 حصان: ميشن برو وإكستريم برو العادي، وAI إيكو ماستر إنفرتر. القدرة دي لأوضة كبيرة أو ريسبشن صغير، من 17 لحد حوالي 24 متر.',
+  'midea-3-hp':
+    'كل موديلات ميديا 3 حصان: ميشن برو وإكستريم برو العادي، وAI إيكو ماستر إنفرتر. القدرة دي لريسبشن أو صالة من 25 لحد حوالي 32 متر.',
+};
+
+for (const [brand, brandAr] of [['midea', 'ميديا'], ['carrier', 'كاريير']] as const) {
+  for (const [hpSlug, hp] of [['1-5-hp', 1.5], ['2-25-hp', 2.25], ['3-hp', 3]] as const) {
+    const slug = `${brand}-${hpSlug}`;
+    CATEGORY_PAGES.push({
+      slug,
+      titleAr: `سعر تكييف ${brandAr} ${hp} حصان`,
+      shortAr: `${brandAr} ${hp} حصان`,
+      introAr: COMBO_INTRO[slug],
+      parents: [brand, hpSlug],
+      match: (p, b) => brandKey(p, b) === brand && hpIs(p, hp) && !isConcealed(p),
+    });
+  }
+}
+
+/** The broad pages, for menus and chips. */
+export const MAIN_CATEGORIES = CATEGORY_PAGES.filter((c) => !c.parents);
+
+/** Narrower pages for a broad one; for a brand + capacity page, its two parents and its sisters. */
+export function relatedCategories(cat: CategoryPage): CategoryPage[] {
+  if (!cat.parents) return CATEGORY_PAGES.filter((c) => c.parents?.includes(cat.slug));
+  const parents = CATEGORY_PAGES.filter((c) => cat.parents!.includes(c.slug));
+  const sisters = CATEGORY_PAGES.filter((c) => c.slug !== cat.slug && c.parents?.some((x) => cat.parents!.includes(x)));
+  return [...sisters, ...parents];
+}
 
 export function categoryBySlug(slug: string): CategoryPage | undefined {
   return CATEGORY_PAGES.find((c) => c.slug === slug);
