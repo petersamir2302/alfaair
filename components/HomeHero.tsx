@@ -87,7 +87,7 @@ export function HomeHero({ productCount, minPrice }: { productCount: number; min
           </div>
         </div>
         <div className="parallax-img relative hidden h-72 md:block"><div className="float-soft relative h-full w-full">
-          <Image src="/hero-v2.jpeg" alt={ar ? 'تكييفات ألفا إير' : 'Alfa Air air conditioners'} fill className="rounded-2xl object-contain" priority sizes="50vw" />
+          <Image src="/hero-v3.jpg" alt={ar ? 'تكييفات ألفا إير' : 'Alfa Air air conditioners'} fill className="rounded-2xl object-contain" priority sizes="50vw" />
         </div></div>
       </div>
       <ul className="relative grid grid-cols-2 gap-px border-t border-white/10 bg-white/10 md:grid-cols-4">

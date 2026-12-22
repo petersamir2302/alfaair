@@ -19,7 +19,7 @@ export function AboutSection() {
             <Image src="/logo-alfa-air.png" alt="AlfaAir" width={200} height={67} className="h-16 w-auto md:h-20" />
           </div>
           <div className="text-center md:text-start">
-            <span className="eyebrow mb-3">❄ {language === 'ar' ? 'من 1995' : 'Since 1995'}</span>
+            <span className="eyebrow mb-3">❄ {language === 'ar' ? 'أكتر من 16 سنة خبرة' : 'Over 16 years of experience'}</span>
             <h2 className="text-navy-gradient mb-3 text-3xl font-black md:text-4xl">{t('aboutUs')}</h2>
             <p className="text-base leading-relaxed text-slate-600 md:text-lg">{t('aboutDescription')}</p>
             <Link href="/about" className="mt-4 inline-block font-bold text-sky-800 hover:underline">{language === 'ar' ? 'اعرف أكتر عن ألفا إير' : 'More about Alfa Air'}</Link>

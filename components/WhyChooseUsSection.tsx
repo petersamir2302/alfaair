@@ -35,7 +35,7 @@ export function WhyChooseUsSection() {
       icon: Headphones,
       title: t('support'),
       description: t('supportDesc'),
-      number: t('support247'),
+      number: t('supportHours'),
       color: 'bg-purple-100 text-purple-700',
     },
   ];
