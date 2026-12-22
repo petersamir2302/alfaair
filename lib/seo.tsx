@@ -11,7 +11,8 @@ export function businessJsonLd() {
     '@type': ['Store', 'HVACBusiness'],
     '@id': `${SITE_URL}/#business`,
     name: 'Alfa Air',
-    alternateName: ['ألفا إير', 'الفا اير', 'ألفا إير للتكييفات', 'AlfaAir', 'Alfa Air Egypt'],
+    // "Alpha Air" is how many people type the name (Search Console, Dec 2026).
+    alternateName: ['ألفا إير', 'الفا اير', 'ألفا إير للتكييفات', 'AlfaAir', 'Alpha Air', 'Alfa Air Egypt'],
     description: 'ألفا إير موزع معتمد لتكييفات كاريير وميديا في مصر: بيع، توصيل، تركيب وصيانة في القاهرة الكبرى.',
     url: SITE_URL,
     logo: `${SITE_URL}/logo-alfa-air-full.png`,
