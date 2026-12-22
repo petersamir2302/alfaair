@@ -95,7 +95,7 @@ export function OrderForm({ product }: OrderFormProps) {
       )}
 
       {isSoldOut ? (
-        <div className="bg-gray-700 rounded-lg p-6 text-center">
+        <div className="bg-slate-100 rounded-lg p-6 text-center">
           <p className="text-lg font-semibold text-slate-900">{t('soldOut')}</p>
           <p className="text-sm text-slate-600 mt-2">
             {language === 'ar' 
@@ -113,7 +113,7 @@ export function OrderForm({ product }: OrderFormProps) {
             type="text"
             value={productName}
             disabled
-            className="w-full px-4 py-2 bg-gray-700 border border-slate-300 rounded-lg text-slate-600 cursor-not-allowed"
+            className="w-full px-4 py-2 bg-slate-100 border border-slate-300 rounded-lg text-slate-600 cursor-not-allowed"
           />
         </div>
 
@@ -127,7 +127,7 @@ export function OrderForm({ product }: OrderFormProps) {
             value={formData.quantity}
             onChange={(e) => setFormData({ ...formData, quantity: parseInt(e.target.value) || 1 })}
             required
-            className="w-full px-4 py-2 bg-gray-700 text-slate-900 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary"
+            className="w-full rounded-xl border border-sky-200 bg-white px-4 py-3 text-base text-slate-900 shadow-inner shadow-sky-900/5 focus:outline-none focus:ring-2 focus:ring-primary"
           />
         </div>
 
@@ -144,7 +144,7 @@ export function OrderForm({ product }: OrderFormProps) {
                 value={formData.name}
                 onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                 required
-                className="w-full px-4 py-2 bg-gray-700 text-slate-900 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary"
+                className="w-full rounded-xl border border-sky-200 bg-white px-4 py-3 text-base text-slate-900 shadow-inner shadow-sky-900/5 focus:outline-none focus:ring-2 focus:ring-primary"
               />
             </div>
 
@@ -157,7 +157,7 @@ export function OrderForm({ product }: OrderFormProps) {
                 value={formData.phone}
                 onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                 required
-                className="w-full px-4 py-2 bg-gray-700 text-slate-900 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary"
+                className="w-full rounded-xl border border-sky-200 bg-white px-4 py-3 text-base text-slate-900 shadow-inner shadow-sky-900/5 focus:outline-none focus:ring-2 focus:ring-primary"
               />
             </div>
 
@@ -170,7 +170,7 @@ export function OrderForm({ product }: OrderFormProps) {
                 value={formData.email}
                 onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                 required
-                className="w-full px-4 py-2 bg-gray-700 text-slate-900 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary"
+                className="w-full rounded-xl border border-sky-200 bg-white px-4 py-3 text-base text-slate-900 shadow-inner shadow-sky-900/5 focus:outline-none focus:ring-2 focus:ring-primary"
               />
             </div>
 
@@ -182,7 +182,7 @@ export function OrderForm({ product }: OrderFormProps) {
                 value={formData.notes}
                 onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
                 rows={4}
-                className="w-full px-4 py-2 bg-gray-700 text-slate-900 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary"
+                className="w-full rounded-xl border border-sky-200 bg-white px-4 py-3 text-base text-slate-900 shadow-inner shadow-sky-900/5 focus:outline-none focus:ring-2 focus:ring-primary"
               />
             </div>
           </div>

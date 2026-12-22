@@ -42,19 +42,20 @@ export function AdminHeader() {
   };
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-transparent backdrop-blur-md shadow-lg border-b border-primary/20">
+    <header className="fixed top-0 left-0 right-0 z-50 bg-[#0b1e36]/95 backdrop-blur-md shadow-lg border-b border-sky-300/15">
       <div className="container mx-auto px-4 py-4">
         <div className="flex items-center justify-between">
           <Link href="/admin" className="flex items-center gap-2 hover:opacity-80 transition-opacity">
             <Image
-              src="/logo-alfa-air.png"
-              alt="AlfaAir"
-              width={120}
-              height={40}
-              className="h-10 w-auto"
+              src="/brand/alfa-air-header-3d.webp"
+              alt="Alfa Air"
+              width={640}
+              height={262}
+              sizes="120px"
+              className="h-12 w-auto"
               priority
             />
-            <span className="text-lg font-semibold text-primary ml-2 hidden sm:inline">{t('admin')}</span>
+            <span className="text-lg font-semibold text-sky-100 ms-2 hidden sm:inline">{t('admin')}</span>
           </Link>
 
           {/* Desktop Navigation */}
@@ -67,8 +68,8 @@ export function AdminHeader() {
                   href={item.href}
                   className={`flex items-center gap-2 px-3 py-2 rounded-lg transition-all duration-200 font-medium text-sm ${
                     isActive(item.href)
-                      ? 'text-primary-lighter bg-white/60'
-                      : 'text-white hover:text-primary-lighter hover:bg-white/60'
+                      ? 'bg-white text-[#12355c]'
+                      : 'text-white hover:bg-white/15'
                   }`}
                 >
                   <Icon className="w-4 h-4" />
@@ -81,7 +82,7 @@ export function AdminHeader() {
               href="/"
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-2 px-3 py-2 rounded-lg text-white hover:text-primary-lighter hover:bg-white/60 transition-all duration-200 font-medium text-sm"
+              className="flex items-center gap-2 px-3 py-2 rounded-lg text-white hover:bg-white/15 transition-all duration-200 font-medium text-sm"
             >
               <ExternalLink className="w-4 h-4" />
               <span>{language === 'ar' ? 'الموقع' : 'View Site'}</span>
@@ -131,8 +132,8 @@ export function AdminHeader() {
                 onClick={() => setMobileMenuOpen(false)}
                 className={`flex items-center gap-3 px-4 py-3 rounded-lg transition-all duration-200 font-medium ${
                   isActive(item.href)
-                    ? 'text-primary-lighter bg-white/60'
-                    : 'text-white hover:text-primary-lighter hover:bg-white/20'
+                    ? 'bg-white text-[#12355c]'
+                    : 'text-white hover:bg-white/15'
                 }`}
               >
                 <Icon className="w-5 h-5 flex-shrink-0" />
@@ -146,7 +147,7 @@ export function AdminHeader() {
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => setMobileMenuOpen(false)}
-            className="flex items-center gap-3 px-4 py-3 rounded-lg text-white hover:text-primary-lighter hover:bg-white/20 transition-all duration-200 font-medium"
+            className="flex items-center gap-3 px-4 py-3 rounded-lg text-white hover:bg-white/15 transition-all duration-200 font-medium"
           >
             <ExternalLink className="w-5 h-5 flex-shrink-0" />
             <span>{language === 'ar' ? 'الموقع' : 'View Site'}</span>

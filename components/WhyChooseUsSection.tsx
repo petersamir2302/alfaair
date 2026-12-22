@@ -50,7 +50,7 @@ export function WhyChooseUsSection() {
           {features.map((feature, index) => {
             const Icon = feature.icon;
             return (
-              <div key={index} className="glass-dark lift rounded-2xl p-4 text-center md:p-6">
+              <div key={index} data-tilt className="glass-dark lift rounded-2xl p-4 text-center md:p-6">
                 <div className="icon-tile mx-auto mb-3 h-12 w-12 md:mb-4 md:h-14 md:w-14">
                   <Icon className="h-6 w-6 md:h-7 md:w-7" />
                 </div>

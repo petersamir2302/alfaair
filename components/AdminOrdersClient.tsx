@@ -60,7 +60,7 @@ export function AdminOrdersClient({ orders: initialOrders }: AdminOrdersClientPr
       <Breadcrumbs />
       <BackButton />
       <div className="flex items-center justify-between mb-6">
-        <h1 className="text-3xl font-bold text-white">{t('orders')}</h1>
+        <h1 className="text-3xl font-bold text-[#12355c]">{t('orders')}</h1>
       </div>
 
       <div className="mb-6">

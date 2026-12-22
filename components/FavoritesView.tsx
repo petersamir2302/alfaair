@@ -1,20 +1,16 @@
 'use client';
 
-import Image from 'next/image';
 import Link from 'next/link';
-import { Product } from '@/lib/supabase/types';
 import { useLanguage } from './LanguageProvider';
-import { getTranslation } from '@/lib/i18n';
 import { useFavorites } from './FavoriteProvider';
-import { X, ArrowRight, Trash2, Heart } from 'lucide-react';
+import { ArrowLeft, Trash2, Heart } from 'lucide-react';
 import { BackButton } from './BackButton';
 import { Breadcrumbs } from './Breadcrumbs';
 import { ProductCard } from './ProductCard';
 
 export function FavoritesView() {
   const { language } = useLanguage();
-  const t = (key: keyof typeof import('@/lib/i18n').translations.ar) => getTranslation(language, key);
-  const { favoriteItems, removeFromFavorites, clearFavorites } = useFavorites();
+  const { favoriteItems, clearFavorites } = useFavorites();
 
   if (favoriteItems.length === 0) {
     return (
@@ -26,15 +22,16 @@ export function FavoritesView() {
             <div className="w-20 h-20 mx-auto mb-6 bg-slate-100 rounded-full flex items-center justify-center">
               <Heart className="w-10 h-10 text-slate-500" />
             </div>
-            <p className="text-slate-600 text-lg md:text-xl mb-6">
-              {language === 'ar' ? 'لا توجد منتجات مفضلة' : 'No favorite products'}
+            <h1 className="mb-2 text-2xl font-black text-[#12355c]">{language === 'ar' ? 'المفضلة' : 'Favorites'}</h1>
+            <p className="text-slate-600 mb-6">
+              {language === 'ar' ? 'لسه ماحفظتش أي تكييف. دوس على القلب اللي على أي تكييف وهتلاقيه هنا.' : 'Nothing saved yet. Tap the heart on any AC and it will show up here.'}
             </p>
             <Link
-              href="/#products"
+              href="/products"
               className="inline-flex items-center gap-2 px-6 py-3 bg-primary hover:bg-primary-dark text-white rounded-lg transition-colors font-medium"
             >
-              <ArrowRight className="w-5 h-5" />
-              <span>{language === 'ar' ? 'تصفح المنتجات' : 'Browse Products'}</span>
+              <span>{language === 'ar' ? 'شوف التكييفات' : 'Browse Products'}</span>
+              <ArrowLeft className="h-5 w-5 ltr:rotate-180" />
             </Link>
           </div>
         </div>
@@ -54,7 +51,7 @@ export function FavoritesView() {
           </h1>
           <p className="text-slate-500 text-sm">
             {language === 'ar' 
-              ? `${favoriteItems.length} منتج${favoriteItems.length > 1 ? 'ات' : ''} مفضل${favoriteItems.length > 1 ? 'ة' : ''}`
+              ? `عدد التكييفات المحفوظة: ${favoriteItems.length}`
               : `${favoriteItems.length} favorite product${favoriteItems.length > 1 ? 's' : ''}`
             }
           </p>
@@ -68,22 +65,9 @@ export function FavoritesView() {
         </button>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+      <div className="grid grid-cols-2 gap-3 md:gap-6 lg:grid-cols-3 xl:grid-cols-4">
         {favoriteItems.map((product) => (
-          <div key={product.id} className="relative group">
-            <ProductCard product={product} />
-            <button
-              onClick={(e) => {
-                e.preventDefault();
-                e.stopPropagation();
-                removeFromFavorites(product.id);
-              }}
-              className="absolute top-2 right-2 z-30 p-2 bg-red-600 hover:bg-red-700 text-white rounded-full transition-colors shadow-lg"
-              title={language === 'ar' ? 'إزالة من المفضلة' : 'Remove from favorites'}
-            >
-              <X className="w-4 h-4" />
-            </button>
-          </div>
+          <ProductCard key={product.id} product={product} />
         ))}
       </div>
     </div>

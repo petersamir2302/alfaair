@@ -1,16 +1,15 @@
 'use client';
 
 import Link from 'next/link';
-import Image from 'next/image';
-import { useState } from 'react';
 import { Product } from '@/lib/supabase/types';
 import { useLanguage } from './LanguageProvider';
 import { useCompare } from './CompareProvider';
 import { useCart } from './CartProvider';
 import { useFavorites } from './FavoriteProvider';
 import { useRouter } from 'next/navigation';
-import { Snowflake, Flame, Zap, Scale, ShoppingCart, Heart, Check, ImageOff } from 'lucide-react';
+import { Snowflake, Flame, Zap, Scale, ShoppingCart, Heart, Check } from 'lucide-react';
 import { WhatsAppIcon } from './WhatsAppIcon';
+import { ProductImage } from './ProductImage';
 import { productPath, modelCode, discountPercent, formatPrice } from '@/lib/catalog';
 import { SITE_URL, whatsappLink } from '@/lib/site';
 
@@ -25,7 +24,6 @@ export function ProductCard({ product }: ProductCardProps) {
   const { addToCart, isInCart } = useCart();
   const { addToFavorites, removeFromFavorites, isInFavorites } = useFavorites();
   const router = useRouter();
-  const [imgFailed, setImgFailed] = useState(false);
 
   const name = ar ? product.name_ar : product.name_en || product.name_ar;
   const href = productPath(product);
@@ -79,22 +77,15 @@ export function ProductCard({ product }: ProductCardProps) {
   ].filter(Boolean) as { key: string; icon: typeof Snowflake; label: string; cls: string }[];
 
   return (
-    <div className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-sky-100 bg-white shadow-[0_12px_30px_-16px_rgba(18,53,92,0.35)] ring-1 ring-white transition duration-300 hover:-translate-y-1.5 hover:border-sky-300 hover:shadow-[0_26px_50px_-20px_rgba(31,95,153,0.55)]">
+    <div data-tilt className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-sky-100 bg-white shadow-[0_12px_30px_-16px_rgba(18,53,92,0.35)] ring-1 ring-white transition duration-300 hover:-translate-y-1.5 hover:border-sky-300 hover:shadow-[0_26px_50px_-20px_rgba(31,95,153,0.55)]">
       <Link href={href} className="card-shine product-stage relative block aspect-square w-full overflow-hidden sm:aspect-[5/4]">
-        {image && !imgFailed ? (
-          <Image
-            src={image}
-            alt={name}
-            fill
-            sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
-            className={`product-img object-contain p-4 transition-transform duration-500 group-hover:scale-[1.08] md:p-5 ${isSoldOut ? 'opacity-50 grayscale' : ''}`}
-            onError={() => setImgFailed(true)}
-          />
-        ) : (
-          <div className="absolute inset-0 flex items-center justify-center text-slate-300">
-            <ImageOff className="h-10 w-10" />
-          </div>
-        )}
+        <ProductImage
+          src={image}
+          alt={name}
+          fill
+          sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
+          className={`product-img object-contain p-4 md:p-5 ${isSoldOut ? 'opacity-50 grayscale' : ''}`}
+        />
 
         <div className="absolute right-2 top-2 flex flex-col items-start gap-1">
           {isSoldOut ? (

@@ -2,6 +2,7 @@
 
 import { createContext, useContext, useState, useEffect, ReactNode } from 'react';
 import { Product } from '@/lib/supabase/types';
+import { refreshSaved, type FreshProduct } from '@/lib/saved';
 
 interface CompareContextType {
   compareItems: Product[];
@@ -11,6 +12,7 @@ interface CompareContextType {
   clearCompare: () => void;
   canAddMore: () => boolean;
   maxItems: number;
+  syncCompare: (fresh: FreshProduct[]) => void;
 }
 
 const CompareContext = createContext<CompareContextType | undefined>(undefined);
@@ -43,24 +45,15 @@ export function CompareProvider({ children }: { children: ReactNode }) {
     }
   }, [compareItems]);
 
+  const syncCompare = (fresh: FreshProduct[]) => {
+    setCompareItems((prev) => refreshSaved(prev, fresh, (p) => p, (_, product) => product));
+  };
+
+  /** Returns true when there is now something to compare with, so the caller can open the compare page. */
   const addToCompare = (product: Product): boolean => {
-    let shouldRedirect = false;
-    setCompareItems((prev) => {
-      // Check if already in compare
-      if (prev.some((p) => p.id === product.id)) {
-        return prev;
-      }
-      // Check if max items reached
-      if (prev.length >= MAX_COMPARE_ITEMS) {
-        return prev;
-      }
-      // If this will be the second item, mark for redirect
-      if (prev.length === 1) {
-        shouldRedirect = true;
-      }
-      return [...prev, product];
-    });
-    return shouldRedirect;
+    if (compareItems.some((p) => p.id === product.id) || compareItems.length >= MAX_COMPARE_ITEMS) return false;
+    setCompareItems((prev) => (prev.some((p) => p.id === product.id) || prev.length >= MAX_COMPARE_ITEMS ? prev : [...prev, product]));
+    return compareItems.length === 1;
   };
 
   const canAddMore = () => {
@@ -87,6 +80,7 @@ export function CompareProvider({ children }: { children: ReactNode }) {
         removeFromCompare,
         isInCompare,
         clearCompare,
+        syncCompare,
         canAddMore,
         maxItems: MAX_COMPARE_ITEMS,
       }}

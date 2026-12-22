@@ -1,21 +1,28 @@
 import { Header } from '@/components/Header';
 import { CartView } from '@/components/CartView';
+import { SyncSavedProducts } from '@/components/SyncSavedProducts';
+import { getProducts } from '@/lib/data';
+import { toFresh } from '@/lib/saved';
 import type { Metadata } from 'next';
 
+export const revalidate = 300;
+
 export const metadata: Metadata = {
-  title: "Shopping Cart",
-  description: "Review your selected air conditioning units and proceed to checkout.",
+  title: "سلة التسوق",
+  description: "راجع التكييفات اللي اخترتها وابعت طلبك.",
   robots: {
     index: false,
     follow: false,
   },
 };
 
-export default function CartPage() {
+export default async function CartPage() {
+  const products = (await getProducts()).map(toFresh);
   return (
     <main className="min-h-screen">
       <Header />
       <div className="container mx-auto px-4 py-8 pt-24">
+        <SyncSavedProducts products={products} />
         <CartView />
       </div>
     </main>

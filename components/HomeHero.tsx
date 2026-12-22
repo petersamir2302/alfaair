@@ -1,10 +1,10 @@
 'use client';
 
 import Link from 'next/link';
-import Image from 'next/image';
 import { ShieldCheck, BadgeCheck, Truck, Users, ArrowLeft } from 'lucide-react';
 import { useLanguage } from './LanguageProvider';
 import { WhatsAppIcon } from './WhatsAppIcon';
+import { HeroScene } from './HeroScene';
 import { whatsappLink } from '@/lib/site';
 
 // Fixed positions so server and client render the same markup.
@@ -86,9 +86,7 @@ export function HomeHero({ productCount, minPrice }: { productCount: number; min
             </a>
           </div>
         </div>
-        <div className="parallax-img relative hidden h-72 md:block"><div className="float-soft relative h-full w-full">
-          <Image src="/hero-v3.jpg" alt={ar ? 'تكييفات ألفا إير' : 'Alfa Air air conditioners'} fill className="rounded-2xl object-contain" priority sizes="50vw" />
-        </div></div>
+        <HeroScene ar={ar} />
       </div>
       <ul className="relative grid grid-cols-2 gap-px border-t border-white/10 bg-white/10 md:grid-cols-4">
         {trust.map(({ icon: Icon, t }) => (

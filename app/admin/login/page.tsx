@@ -44,11 +44,12 @@ export default function AdminLoginPage() {
         <div className="text-center mb-6">
           <div className="flex justify-center mb-4">
             <Image
-              src="/logo-alfa-air.png"
-              alt="AlfaAir"
-              width={150}
-              height={50}
-              className="h-12 w-auto"
+              src="/brand/alfa-air-logo.webp"
+              alt="Alfa Air"
+              width={1200}
+              height={631}
+              sizes="200px"
+              className="h-24 w-auto"
               priority
             />
           </div>

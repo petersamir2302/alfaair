@@ -2,6 +2,7 @@
 
 import { createContext, useContext, useState, useEffect, ReactNode } from 'react';
 import { Product } from '@/lib/supabase/types';
+import { refreshSaved, type FreshProduct } from '@/lib/saved';
 
 interface FavoriteContextType {
   favoriteItems: Product[];
@@ -9,6 +10,7 @@ interface FavoriteContextType {
   removeFromFavorites: (productId: string) => void;
   isInFavorites: (productId: string) => boolean;
   clearFavorites: () => void;
+  syncFavorites: (fresh: FreshProduct[]) => void;
 }
 
 const FavoriteContext = createContext<FavoriteContextType | undefined>(undefined);
@@ -40,6 +42,10 @@ export function FavoriteProvider({ children }: { children: ReactNode }) {
     }
   }, [favoriteItems]);
 
+  const syncFavorites = (fresh: FreshProduct[]) => {
+    setFavoriteItems((prev) => refreshSaved(prev, fresh, (p) => p, (_, product) => product));
+  };
+
   const addToFavorites = (product: Product) => {
     setFavoriteItems((prev) => {
       // Check if already in favorites
@@ -70,6 +76,7 @@ export function FavoriteProvider({ children }: { children: ReactNode }) {
         removeFromFavorites,
         isInFavorites,
         clearFavorites,
+        syncFavorites,
       }}
     >
       {children}

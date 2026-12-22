@@ -1,6 +1,5 @@
 'use client';
 
-import Image from 'next/image';
 import Link from 'next/link';
 import { useState, type ReactNode } from 'react';
 import { Product } from '@/lib/supabase/types';
@@ -9,9 +8,10 @@ import { useCompare } from './CompareProvider';
 import { useCart } from './CartProvider';
 import { useFavorites } from './FavoriteProvider';
 import { useRouter } from 'next/navigation';
-import { Check, Scale, ShoppingCart, Plus, Minus, Heart, ShieldCheck, Truck, BadgeCheck, Phone, ImageOff } from 'lucide-react';
+import { Check, Scale, ShoppingCart, Plus, Minus, Heart, ShieldCheck, Truck, BadgeCheck, Phone } from 'lucide-react';
 import { SimilarProducts } from './SimilarProducts';
 import { WhatsAppIcon } from './WhatsAppIcon';
+import { ProductImage } from './ProductImage';
 import { discountPercent, formatPrice, modelCode, productPath } from '@/lib/catalog';
 import { BUSINESS, SITE_URL, whatsappLink } from '@/lib/site';
 import { cleanDescription, roomSizeFor } from '@/lib/rooms';
@@ -33,7 +33,6 @@ export function ProductDetail({ product, brandName, crumbs = [], children }: Pro
   const router = useRouter();
   const [selected, setSelected] = useState(0);
   const [quantity, setQuantity] = useState(1);
-  const [imgFailed, setImgFailed] = useState(false);
 
   const inCompare = isInCompare(product.id);
   const inCart = isInCart(product.id);
@@ -107,14 +106,8 @@ export function ProductDetail({ product, brandName, crumbs = [], children }: Pro
 
       <div className="grid gap-5 rounded-3xl border border-slate-200 bg-white p-4 shadow-sm md:grid-cols-2 md:gap-10 md:p-8">
         <div>
-          <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-gradient-to-b from-slate-50 to-white">
-            {image && !imgFailed ? (
-              <Image src={image} alt={name} fill priority sizes="(max-width: 768px) 100vw, 50vw" className="object-contain" onError={() => setImgFailed(true)} />
-            ) : (
-              <div className="absolute inset-0 flex items-center justify-center text-slate-300">
-                <ImageOff className="h-16 w-16" />
-              </div>
-            )}
+          <div data-tilt className="product-stage relative aspect-[4/3] w-full overflow-hidden rounded-2xl ring-1 ring-sky-100">
+            <ProductImage src={image} alt={name} fill priority sizes="(max-width: 768px) 100vw, 50vw" className="product-img object-contain p-3 md:p-5" iconClassName="h-16 w-16" />
             {discount && discount >= 3 && !isSoldOut && (
               <span className="absolute right-3 top-3 rounded-full bg-red-600 px-3 py-1 text-sm font-bold text-white">
                 {ar ? `خصم ${discount}%` : `-${discount}%`}
@@ -126,14 +119,11 @@ export function ProductDetail({ product, brandName, crumbs = [], children }: Pro
               {images.map((img, i) => (
                 <button
                   key={img + i}
-                  onClick={() => {
-                    setSelected(i);
-                    setImgFailed(false);
-                  }}
+                  onClick={() => setSelected(i)}
                   className={`relative aspect-square overflow-hidden rounded-xl border-2 bg-slate-50 ${selected === i ? 'border-primary' : 'border-transparent hover:border-slate-300'}`}
                   aria-label={`${name} ${i + 1}`}
                 >
-                  <Image src={img} alt={`${name} ${i + 1}`} fill sizes="80px" className="object-contain p-1" />
+                  <ProductImage src={img} alt={`${name} ${i + 1}`} fill sizes="80px" className="object-contain p-1" iconClassName="h-5 w-5" />
                 </button>
               ))}
             </div>

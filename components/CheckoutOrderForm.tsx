@@ -3,7 +3,6 @@
 import { useState, useEffect } from 'react';
 import { useLanguage } from './LanguageProvider';
 import { getTranslation } from '@/lib/i18n';
-import { Product } from '@/lib/supabase/types';
 import { ShoppingCart, Send, X } from 'lucide-react';
 import { useCart } from './CartProvider';
 import { trackBeginCheckout, trackPurchase } from '@/lib/analytics';
@@ -11,9 +10,11 @@ import { trackBeginCheckout, trackPurchase } from '@/lib/analytics';
 interface CheckoutOrderFormProps {
   isOpen: boolean;
   onClose: () => void;
+  /** The order reached us; the cart page shows the confirmation (the cart itself is emptied). */
+  onSuccess: (phone: string) => void;
 }
 
-export function CheckoutOrderForm({ isOpen, onClose }: CheckoutOrderFormProps) {
+export function CheckoutOrderForm({ isOpen, onClose, onSuccess }: CheckoutOrderFormProps) {
   const { language } = useLanguage();
   const t = (key: keyof typeof import('@/lib/i18n').translations.ar) => getTranslation(language, key);
   const { cartItems, clearCart } = useCart();
@@ -26,10 +27,9 @@ export function CheckoutOrderForm({ isOpen, onClose }: CheckoutOrderFormProps) {
   });
 
   const [loading, setLoading] = useState(false);
-  const [success, setSuccess] = useState(false);
   const [error, setError] = useState('');
 
-  const hasSoldOutItems = cartItems.some(item => (item.product.inventory ?? 0) === 0);
+  const hasSoldOutItems = cartItems.some(item => item.product.inventory === 0);
 
   // Track begin_checkout when form opens
   useEffect(() => {
@@ -50,7 +50,6 @@ export function CheckoutOrderForm({ isOpen, onClose }: CheckoutOrderFormProps) {
     e.preventDefault();
     setLoading(true);
     setError('');
-    setSuccess(false);
 
     try {
       // Submit the whole cart in ONE request (one email for the whole order)
@@ -101,7 +100,7 @@ export function CheckoutOrderForm({ isOpen, onClose }: CheckoutOrderFormProps) {
         })),
       });
 
-      setSuccess(true);
+      const phone = formData.phone;
       setFormData({
         name: '',
         phone: '',
@@ -109,14 +108,8 @@ export function CheckoutOrderForm({ isOpen, onClose }: CheckoutOrderFormProps) {
         notes: '',
       });
       
-      // Clear cart after successful order
       clearCart();
-      
-      // Close popup after 3 seconds
-      setTimeout(() => {
-        onClose();
-        setSuccess(false);
-      }, 3000);
+      onSuccess(phone);
     } catch (err) {
       setError(err instanceof Error ? err.message : t('orderError'));
     } finally {
@@ -127,8 +120,8 @@ export function CheckoutOrderForm({ isOpen, onClose }: CheckoutOrderFormProps) {
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50 p-4">
-      <div className="bg-white border border-slate-200 shadow-sm rounded-lg p-6 max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+    <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-[#071526]/70 p-4 backdrop-blur-sm">
+      <div role="dialog" aria-modal="true" className="bg-white border border-slate-200 shadow-sm rounded-3xl p-5 md:p-6 max-w-2xl w-full max-h-[90vh] overflow-y-auto">
         <div className="flex items-center justify-between mb-6">
           <div className="flex items-center gap-2">
             <ShoppingCart className="w-6 h-6 text-slate-900" />
@@ -168,12 +161,6 @@ export function CheckoutOrderForm({ isOpen, onClose }: CheckoutOrderFormProps) {
           </div>
         </div>
 
-        {success && (
-          <div className="mb-6 p-4 bg-green-50 border border-green-200 rounded-lg text-green-700">
-            {t('orderSuccess')}
-          </div>
-        )}
-
         {error && (
           <div className="mb-6 p-4 bg-red-50 border border-red-200 rounded-lg text-red-700">
             {error}
@@ -181,7 +168,7 @@ export function CheckoutOrderForm({ isOpen, onClose }: CheckoutOrderFormProps) {
         )}
 
         {hasSoldOutItems ? (
-          <div className="bg-gray-700 rounded-lg p-6 text-center">
+          <div className="bg-slate-100 rounded-lg p-6 text-center">
             <p className="text-lg font-semibold text-slate-900">{t('soldOut')}</p>
             <p className="text-sm text-slate-600 mt-2">
               {language === 'ar' 
@@ -196,53 +183,62 @@ export function CheckoutOrderForm({ isOpen, onClose }: CheckoutOrderFormProps) {
               
               <div className="space-y-4">
                 <div>
-                  <label className="block text-sm font-medium text-slate-600 mb-2">
+                  <label htmlFor="order-name" className="block text-sm font-medium text-slate-600 mb-2">
                     {t('yourName')} *
                   </label>
                   <input
+                    id="order-name"
                     type="text"
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                     required
-                    className="w-full px-4 py-2 bg-gray-700 text-slate-900 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary"
+                    autoComplete="name"
+                    className="w-full rounded-xl border border-sky-200 bg-white px-4 py-3 text-base text-slate-900 shadow-inner shadow-sky-900/5 focus:outline-none focus:ring-2 focus:ring-primary"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-slate-600 mb-2">
+                  <label htmlFor="order-phone" className="block text-sm font-medium text-slate-600 mb-2">
                     {t('yourPhone')} *
                   </label>
                   <input
+                    id="order-phone"
                     type="tel"
                     value={formData.phone}
                     onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                     required
-                    className="w-full px-4 py-2 bg-gray-700 text-slate-900 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary"
+                    minLength={8}
+                    autoComplete="tel"
+                    dir="ltr"
+                    className="w-full rounded-xl border border-sky-200 bg-white px-4 py-3 text-base text-slate-900 shadow-inner shadow-sky-900/5 focus:outline-none focus:ring-2 focus:ring-primary"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-slate-600 mb-2">
-                    {t('yourEmail')} *
+                  <label htmlFor="order-email" className="block text-sm font-medium text-slate-600 mb-2">
+                    {t('yourEmail')} {language === 'ar' ? '(اختياري)' : '(optional)'}
                   </label>
                   <input
+                    id="order-email"
                     type="email"
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                    required
-                    className="w-full px-4 py-2 bg-gray-700 text-slate-900 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary"
+                    autoComplete="email"
+                    dir="ltr"
+                    className="w-full rounded-xl border border-sky-200 bg-white px-4 py-3 text-base text-slate-900 shadow-inner shadow-sky-900/5 focus:outline-none focus:ring-2 focus:ring-primary"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-slate-600 mb-2">
+                  <label htmlFor="order-notes" className="block text-sm font-medium text-slate-600 mb-2">
                     {t('orderNotes')}
                   </label>
                   <textarea
+                    id="order-notes"
                     value={formData.notes}
                     onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
                     rows={4}
-                    className="w-full px-4 py-2 bg-gray-700 text-slate-900 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary"
+                    className="w-full rounded-xl border border-sky-200 bg-white px-4 py-3 text-base text-slate-900 shadow-inner shadow-sky-900/5 focus:outline-none focus:ring-2 focus:ring-primary"
                   />
                 </div>
               </div>

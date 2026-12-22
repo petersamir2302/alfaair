@@ -5,19 +5,21 @@ import { usePathname } from 'next/navigation';
 import Link from 'next/link';
 import { Phone, Facebook, X } from 'lucide-react';
 import { WhatsAppIcon } from './WhatsAppIcon';
+import { BUSINESS, whatsappLink } from '@/lib/site';
 
 export function ContactFAB() {
   const pathname = usePathname();
+  // Not on admin pages. Kept outside the button itself so its hooks always run in the same order.
+  if (pathname?.startsWith('/admin')) return null;
+  return <FloatingContact pathname={pathname} />;
+}
+
+function FloatingContact({ pathname }: { pathname: string | null }) {
   const [isOpen, setIsOpen] = useState(false);
   const [currentIconIndex, setCurrentIconIndex] = useState(0);
   const [isShaking, setIsShaking] = useState(false);
   const fabRef = useRef<HTMLDivElement>(null);
   const iconIntervalRef = useRef<NodeJS.Timeout | null>(null);
-
-  // Don't show on admin pages
-  if (pathname?.startsWith('/admin')) {
-    return null;
-  }
 
   // Check if we're on a product detail page (where sticky bottom bar appears)
   const isProductPage = pathname?.startsWith('/products/');
@@ -27,12 +29,9 @@ export function ContactFAB() {
   const bottomClass = isProductPage ? 'hidden md:block md:bottom-8' : 'bottom-6 md:bottom-8';
 
   // Contact information
-  const phoneNumber = '+201288215167';
-  const whatsappNumber = '+201288215167';
-  const whatsappMessage = encodeURIComponent('شفت موقعكم وعايز أسأل عن حاجة');
-  const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${whatsappMessage}`;
-  const telUrl = `tel:${phoneNumber}`;
-  const facebookUrl = 'https://www.facebook.com/Alfa.Air.EG';
+  const whatsappUrl = whatsappLink('شفت موقعكم وعايز أسأل عن حاجة');
+  const telUrl = `tel:${BUSINESS.phone}`;
+  const facebookUrl = BUSINESS.facebook;
 
   // Contact options configuration - only phone, WhatsApp, and Facebook
   const contactOptions = [

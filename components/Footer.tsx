@@ -17,7 +17,7 @@ export function Footer() {
     <footer className="relative mt-0 border-t border-sky-300/10 bg-gradient-to-b from-[#0b1e36] to-[#071526] pb-28 pt-14 text-sky-100/80 md:pb-10">
       <div className="container mx-auto grid gap-8 px-4 md:grid-cols-4">
         <div className="md:col-span-1">
-          <div className="mb-3 inline-block rounded-xl bg-white px-3 py-1.5"><Image src="/logo-alfa-air.png" alt="Alfa Air" width={900} height={252} className="h-10 w-auto" /></div>
+          <Image src="/brand/alfa-air-full-3d.webp" alt="Alfa Air ألفا إير" width={720} height={425} sizes="240px" className="mb-3 h-auto w-56" />
           <p className="text-sm leading-relaxed">
             ألفا إير موزع معتمد لتكييفات كاريير وميديا في مصر. بيع، توصيل، تركيب وصيانة في القاهرة الكبرى.
           </p>

@@ -1,4 +1,4 @@
-// Page-wide frosty backdrop: soft cold glows + falling snow, fixed behind all content.
+// Page-wide frosty backdrop: soft cold glows, 3D ice crystals at three depths and falling snow, fixed behind all content.
 const FLAKES = [
   { l: '2%', s: '11px', d: '16s', delay: '-3s', drift: '30px', o: 0.7 },
   { l: '7%', s: '15px', d: '19s', delay: '-11s', drift: '-24px', o: 0.8 },
@@ -22,11 +22,30 @@ const FLAKES = [
   { l: '97%', s: '15px', d: '20s', delay: '-12.5s', drift: '-26px', o: 0.8 },
 ];
 
+// Bigger = nearer: near crystals are sharper and move more while scrolling, far ones are small and blurred.
+const CRYSTALS = [
+  { l: '-3%', t: '16%', size: '190px', blur: '0px', o: 0.5, spin: '46s', shift: '-260px' },
+  { l: '88%', t: '30%', size: '230px', blur: '0px', o: 0.45, spin: '58s', shift: '-340px' },
+  { l: '78%', t: '78%', size: '120px', blur: '1.5px', o: 0.4, spin: '40s', shift: '-170px' },
+  { l: '9%', t: '72%', size: '100px', blur: '2px', o: 0.38, spin: '36s', shift: '-140px' },
+  { l: '46%', t: '92%', size: '80px', blur: '3px', o: 0.32, spin: '32s', shift: '-90px' },
+  { l: '30%', t: '6%', size: '70px', blur: '3px', o: 0.3, spin: '30s', shift: '-70px' },
+];
+
 export function SiteBackdrop() {
   return (
     <div aria-hidden className="site-snow">
       <div className="site-glow" style={{ top: '-10%', right: '-10%', width: '55vw', height: '55vw', background: 'radial-gradient(circle, rgba(155,224,255,.28), transparent 65%)' }} />
       <div className="site-glow" style={{ bottom: '-15%', left: '-15%', width: '50vw', height: '50vw', background: 'radial-gradient(circle, rgba(59,155,232,.22), transparent 65%)', animationDelay: '-7s' }} />
+      {CRYSTALS.map((c, i) => (
+        <div
+          key={`c${i}`}
+          className="site-crystal"
+          style={{ left: c.l, top: c.t, width: c.size, height: c.size, opacity: c.o, filter: c.blur === '0px' ? undefined : `blur(${c.blur})`, ['--spin' as string]: c.spin, ['--shift' as string]: c.shift } as React.CSSProperties}
+        >
+          <i />
+        </div>
+      ))}
       {FLAKES.map((f, i) => (
         <span
           key={i}

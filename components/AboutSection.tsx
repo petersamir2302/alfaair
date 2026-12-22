@@ -15,9 +15,7 @@ export function AboutSection() {
         <div aria-hidden className="absolute -left-20 -top-20 h-64 w-64 rounded-full bg-sky-200/50 blur-3xl" />
         <div aria-hidden className="absolute -bottom-24 -right-16 h-72 w-72 rounded-full bg-blue-300/30 blur-3xl" />
         <div className="relative mx-auto grid max-w-5xl items-center gap-6 md:grid-cols-[auto_1fr] md:gap-10">
-          <div className="mx-auto rounded-3xl bg-white p-4 shadow-xl shadow-sky-900/10 ring-1 ring-sky-100">
-            <Image src="/logo-alfa-air.png" alt="AlfaAir" width={200} height={67} className="h-16 w-auto md:h-20" />
-          </div>
+          <Image src="/brand/alfa-air-logo.webp" alt="Alfa Air ألفا إير" width={1200} height={631} sizes="300px" className="mx-auto h-auto w-60 drop-shadow-[0_14px_18px_rgba(18,53,92,0.22)] md:w-72" />
           <div className="text-center md:text-start">
             <span className="eyebrow mb-3">❄ {language === 'ar' ? 'أكتر من 16 سنة خبرة' : 'Over 16 years of experience'}</span>
             <h2 className="text-navy-gradient mb-3 text-3xl font-black md:text-4xl">{t('aboutUs')}</h2>

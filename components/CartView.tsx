@@ -2,17 +2,18 @@
 
 import { productPath } from '@/lib/catalog';
 
-import Image from 'next/image';
 import Link from 'next/link';
 import { useCart } from './CartProvider';
 import { useLanguage } from './LanguageProvider';
 import { getTranslation } from '@/lib/i18n';
 import { BackButton } from './BackButton';
 import { Breadcrumbs } from './Breadcrumbs';
-import { X, Plus, Minus, ShoppingCart, ArrowRight, Trash2 } from 'lucide-react';
-import { useState, useEffect } from 'react';
+import { X, Plus, Minus, ShoppingCart, ArrowLeft, Trash2, CheckCircle2 } from 'lucide-react';
+import { useState } from 'react';
+import { ProductImage } from './ProductImage';
+import { WhatsAppIcon } from './WhatsAppIcon';
+import { whatsappLink } from '@/lib/site';
 import { CheckoutOrderForm } from './CheckoutOrderForm';
-import { trackBeginCheckout } from '@/lib/analytics';
 
 export function CartView() {
   const { language } = useLanguage();
@@ -26,8 +27,31 @@ export function CartView() {
     getTotalPrice,
   } = useCart();
 
-  const [loading, setLoading] = useState(false);
   const [showCheckoutForm, setShowCheckoutForm] = useState(false);
+  const [orderedPhone, setOrderedPhone] = useState<string | null>(null);
+
+  // Sending an order empties the cart, so the confirmation has to come before the empty-cart message.
+  if (orderedPhone !== null && cartItems.length === 0) {
+    return (
+      <div>
+        <Breadcrumbs />
+        <div role="status" className="glass-light mx-auto max-w-xl rounded-[2rem] p-8 text-center md:p-12">
+          <CheckCircle2 className="mx-auto mb-4 h-16 w-16 text-emerald-600" aria-hidden />
+          <h1 className="mb-2 text-2xl font-black text-[#12355c] md:text-3xl">{language === 'ar' ? 'طلبك وصلنا' : 'We received your order'}</h1>
+          <p className="mb-6 text-slate-600">
+            {language === 'ar' ? 'هنكلمك قريب على' : 'We will call you soon on'} <span dir="ltr" className="font-bold text-slate-900">{orderedPhone}</span>
+            {language === 'ar' ? ' عشان نأكد التفاصيل وميعاد التوصيل.' : ' to confirm the details and delivery time.'}
+          </p>
+          <div className="flex flex-wrap justify-center gap-2.5">
+            <a href={whatsappLink('السلام عليكم، لسه باعت طلب من الموقع وعايز أأكده')} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-xl bg-[#25D366] px-5 py-3 font-bold text-white hover:bg-[#1ebe5a]">
+              <WhatsAppIcon className="h-5 w-5" /> {language === 'ar' ? 'أكّد على واتساب' : 'Confirm on WhatsApp'}
+            </a>
+            <Link href="/products" className="rounded-xl border border-sky-200 bg-white px-5 py-3 font-bold text-[#12355c] hover:bg-sky-50">{language === 'ar' ? 'كمّل تصفح' : 'Keep browsing'}</Link>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   if (cartItems.length === 0) {
     return (
@@ -35,16 +59,17 @@ export function CartView() {
         <Breadcrumbs />
         <BackButton />
         <div className="bg-white border border-slate-200 shadow-sm rounded-lg p-12 text-center">
-          <ShoppingCart className="w-16 h-16 text-gray-600 mx-auto mb-4" />
+          <ShoppingCart className="w-16 h-16 text-sky-300 mx-auto mb-4" />
+          <h1 className="mb-1 text-2xl font-black text-[#12355c]">{language === 'ar' ? 'سلة التسوق' : 'Shopping Cart'}</h1>
           <p className="text-slate-600 text-lg mb-4">
-            {language === 'ar' ? 'سلة التسوق فارغة' : 'Your cart is empty'}
+            {language === 'ar' ? 'السلة لسه فاضية' : 'Your cart is empty'}
           </p>
           <Link
-            href="/#products"
+            href="/products"
             className="inline-flex items-center gap-2 px-6 py-3 bg-primary hover:bg-primary-dark text-white rounded-lg transition-colors"
           >
-            <ArrowRight className="w-5 h-5" />
-            <span>{language === 'ar' ? 'تصفح المنتجات' : 'Browse Products'}</span>
+            <span>{language === 'ar' ? 'شوف التكييفات' : 'Browse Products'}</span>
+            <ArrowLeft className="h-5 w-5 ltr:rotate-180" />
           </Link>
         </div>
       </div>
@@ -52,18 +77,7 @@ export function CartView() {
   }
 
   const handleCheckout = () => {
-    // Track begin_checkout event
-    const items = cartItems.map((item) => ({
-      id: item.product.id,
-      name: language === 'ar' ? item.product.name_ar : item.product.name_en,
-      price: item.product.price || undefined,
-      quantity: item.quantity,
-      brand: undefined,
-      category: undefined,
-    }));
-    trackBeginCheckout(items);
-    
-    setShowCheckoutForm(true);
+    setShowCheckoutForm(true); // the form itself reports begin_checkout
   };
 
   return (
@@ -94,7 +108,7 @@ export function CartView() {
               : item.product.image_url;
             const price = item.product.price ?? 0;
             const maxQuantity = item.product.inventory ?? Infinity;
-            const isSoldOut = (item.product.inventory ?? 0) === 0;
+            const isSoldOut = item.product.inventory === 0;
             const itemTotal = price * item.quantity;
 
             return (
@@ -102,19 +116,12 @@ export function CartView() {
                 key={item.product.id}
                 className="bg-white border border-slate-200 shadow-sm rounded-lg p-6 flex flex-col md:flex-row gap-4"
               >
-                {imageUrl && (
-                  <Link
-                    href={productPath(item.product)}
-                    className="relative w-full md:w-32 h-32 flex-shrink-0 bg-slate-100 rounded-lg overflow-hidden"
-                  >
-                    <Image
-                      src={imageUrl}
-                      alt={name}
-                      fill
-                      className="object-cover"
-                    />
-                  </Link>
-                )}
+                <Link
+                  href={productPath(item.product)}
+                  className="product-stage relative w-full md:w-40 h-36 flex-shrink-0 rounded-xl overflow-hidden ring-1 ring-sky-100"
+                >
+                  <ProductImage src={imageUrl} alt={name} fill sizes="(max-width: 768px) 90vw, 160px" className="product-img object-contain p-3" />
+                </Link>
                 <div className="flex-1">
                   <Link
                     href={productPath(item.product)}
@@ -153,7 +160,7 @@ export function CartView() {
                       </button>
                     </div>
                     {item.quantity >= maxQuantity && maxQuantity !== Infinity && (
-                      <span className="text-yellow-500 text-xs">
+                      <span className="text-amber-700 text-xs">
                         {language === 'ar' ? 'الحد الأقصى' : 'Max stock'}
                       </span>
                     )}
@@ -219,18 +226,18 @@ export function CartView() {
 
             <button
               onClick={handleCheckout}
-              disabled={loading || cartItems.length === 0}
+              disabled={cartItems.length === 0}
               className="w-full flex items-center justify-center gap-2 px-6 py-3 bg-primary hover:bg-primary-dark text-white rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed font-medium"
             >
               <ShoppingCart className="w-5 h-5" />
-              <span>{loading ? t('sending') : t('submitOrder')}</span>
+              <span>{t('submitOrder')}</span>
             </button>
 
             <Link
-              href="/#products"
+              href="/products"
               className="block mt-4 text-center text-slate-600 hover:text-slate-900 transition-colors text-sm"
             >
-              {language === 'ar' ? '← متابعة التسوق' : '← Continue Shopping'}
+              {language === 'ar' ? 'كمّل تصفح التكييفات' : 'Continue Shopping'}
             </Link>
           </div>
         </div>
@@ -239,7 +246,12 @@ export function CartView() {
       {/* Checkout Order Form Popup */}
       <CheckoutOrderForm 
         isOpen={showCheckoutForm} 
-        onClose={() => setShowCheckoutForm(false)} 
+        onClose={() => setShowCheckoutForm(false)}
+        onSuccess={(phone) => {
+          setShowCheckoutForm(false);
+          setOrderedPhone(phone);
+          window.scrollTo({ top: 0 });
+        }}
       />
     </div>
   );

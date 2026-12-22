@@ -2,14 +2,14 @@
 
 import { productPath } from '@/lib/catalog';
 
-import Image from 'next/image';
 import Link from 'next/link';
 import { cleanDescription, roomSizeFor } from '@/lib/rooms';
 import { Product } from '@/lib/supabase/types';
 import { useLanguage } from './LanguageProvider';
 import { getTranslation } from '@/lib/i18n';
 import { useCompare } from './CompareProvider';
-import { X, Check, ArrowRight, Trash2, ShoppingCart } from 'lucide-react';
+import { X, Check, ArrowLeft, Trash2, ShoppingCart, Scale } from 'lucide-react';
+import { ProductImage } from './ProductImage';
 import { BackButton } from './BackButton';
 import { Breadcrumbs } from './Breadcrumbs';
 import { useCart } from './CartProvider';
@@ -21,8 +21,25 @@ export function CompareView() {
   const { compareItems, removeFromCompare, clearCompare } = useCompare();
   const { addToCart, isInCart } = useCart();
   const scrollContainerRef = useRef<HTMLDivElement>(null);
-  const leftGradientRef = useRef<HTMLDivElement>(null);
-  const rightGradientRef = useRef<HTMLDivElement>(null);
+  const moreRef = useRef<HTMLDivElement>(null);
+
+  // Fade on the far edge while there are more columns to scroll to.
+  // Stays above the empty-list return: hooks must run on every render, or React stops the page.
+  useEffect(() => {
+    const box = scrollContainerRef.current;
+    if (!box) return;
+    const update = () => {
+      const left = box.scrollWidth - box.clientWidth - Math.abs(box.scrollLeft);
+      if (moreRef.current) moreRef.current.style.opacity = left > 10 ? '1' : '0';
+    };
+    update();
+    box.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    return () => {
+      box.removeEventListener('scroll', update);
+      window.removeEventListener('resize', update);
+    };
+  }, [compareItems.length]);
 
   if (compareItems.length === 0) {
     return (
@@ -32,17 +49,18 @@ export function CompareView() {
         <div className="bg-white border border-slate-200 shadow-sm rounded-xl p-12 md:p-16 text-center">
           <div className="max-w-md mx-auto">
             <div className="w-20 h-20 mx-auto mb-6 bg-slate-100 rounded-full flex items-center justify-center">
-              <X className="w-10 h-10 text-slate-500" />
+              <Scale className="w-10 h-10 text-slate-500" />
             </div>
-            <p className="text-slate-600 text-lg md:text-xl mb-6">
-              {language === 'ar' ? 'لا توجد منتجات للمقارنة' : 'No products to compare'}
+            <h1 className="mb-2 text-2xl font-black text-[#12355c]">{language === 'ar' ? 'مقارنة التكييفات' : 'Compare ACs'}</h1>
+            <p className="text-slate-600 mb-6">
+              {language === 'ar' ? 'دوس على علامة الميزان اللي على أي تكييف، ولحد 4 تكييفات هتلاقيهم هنا جنب بعض.' : 'Tap the scale icon on any AC; up to 4 will show up here side by side.'}
             </p>
             <Link
-              href="/#products"
+              href="/products"
               className="inline-flex items-center gap-2 px-6 py-3 bg-primary hover:bg-primary-dark text-white rounded-lg transition-colors font-medium"
             >
-              <ArrowRight className="w-5 h-5" />
-              <span>{language === 'ar' ? 'تصفح المنتجات' : 'Browse Products'}</span>
+              <span>{language === 'ar' ? 'شوف التكييفات' : 'Browse Products'}</span>
+              <ArrowLeft className="h-5 w-5 ltr:rotate-180" />
             </Link>
           </div>
         </div>
@@ -74,52 +92,6 @@ export function CompareView() {
     }
   };
 
-  // Scroll to show partial columns on initial load and update gradient visibility
-  useEffect(() => {
-    if (scrollContainerRef.current && compareItems.length > 1) {
-      const container = scrollContainerRef.current;
-      
-      const updateGradients = () => {
-        const scrollLeft = container.scrollLeft;
-        const scrollWidth = container.scrollWidth;
-        const clientWidth = container.clientWidth;
-        const maxScroll = scrollWidth - clientWidth;
-        
-        // Show/hide gradients based on scroll position
-        if (leftGradientRef.current) {
-          leftGradientRef.current.style.opacity = scrollLeft > 10 ? '1' : '0';
-        }
-        if (rightGradientRef.current) {
-          rightGradientRef.current.style.opacity = scrollLeft < maxScroll - 10 ? '1' : '0';
-        }
-      };
-      
-      // Wait for next frame to ensure layout is complete
-      requestAnimationFrame(() => {
-        const scrollWidth = container.scrollWidth;
-        const clientWidth = container.clientWidth;
-        
-        // If content is wider than container, scroll to show partial columns
-        if (scrollWidth > clientWidth) {
-          // Calculate scroll position to center the view (showing partial columns on both sides)
-          // This makes both fade gradients visible initially
-          const scrollPosition = (scrollWidth - clientWidth) / 2;
-          container.scrollLeft = scrollPosition;
-        }
-        
-        // Update gradients after initial scroll
-        updateGradients();
-      });
-      
-      // Add scroll listener
-      container.addEventListener('scroll', updateGradients);
-      
-      return () => {
-        container.removeEventListener('scroll', updateGradients);
-      };
-    }
-  }, [compareItems.length]);
-
   return (
     <div>
       <Breadcrumbs />
@@ -132,7 +104,7 @@ export function CompareView() {
           </h1>
           <p className="text-slate-500 text-sm">
             {language === 'ar' 
-              ? `مقارنة ${compareItems.length} منتج${compareItems.length > 1 ? 'ات' : ''}`
+              ? compareItems.length === 1 ? 'تكييف واحد. ضيف كمان واحد عشان تقارن.' : `عدد التكييفات: ${compareItems.length}`
               : `Comparing ${compareItems.length} product${compareItems.length > 1 ? 's' : ''}`
             }
           </p>
@@ -147,32 +119,24 @@ export function CompareView() {
       </div>
 
       <div className="bg-white border border-slate-200 shadow-sm rounded-xl overflow-hidden shadow-lg relative">
-        {/* Left gradient overlay - shows when scrolled right */}
-        <div 
-          ref={leftGradientRef}
-          className="absolute left-0 top-0 bottom-0 w-20 bg-gradient-to-r from-slate-800 via-slate-800/80 to-transparent pointer-events-none z-10 transition-opacity duration-300"
-          style={{ opacity: 1 }}
+        <div
+          ref={moreRef}
+          aria-hidden
+          className="pointer-events-none absolute inset-y-0 end-0 z-30 w-10 bg-gradient-to-l from-sky-900/20 to-transparent opacity-0 transition-opacity duration-300 rtl:bg-gradient-to-r"
         />
-        {/* Right gradient overlay - shows when scrolled left */}
-        <div 
-          ref={rightGradientRef}
-          className="absolute right-0 top-0 bottom-0 w-20 bg-gradient-to-l from-slate-800 via-slate-800/80 to-transparent pointer-events-none z-10 transition-opacity duration-300"
-          style={{ opacity: 1 }}
-        />
-        
         <div 
           ref={scrollContainerRef}
           className="overflow-x-auto scroll-smooth"
           style={{ scrollbarWidth: 'thin' }}
         >
-          <table className="w-full min-w-[800px]">
+          <table className="w-full">
             <thead>
-              <tr className="border-b-2 border-slate-200 bg-slate-900">
-                <th className="px-2 md:px-6 py-5 text-right text-slate-600 font-semibold sticky right-0 bg-slate-900 z-20 min-w-[120px] md:min-w-[200px] text-sm md:text-base">
+              <tr className="border-b-2 border-slate-200">
+                <th className="px-2 md:px-6 py-5 text-start text-white font-bold sticky start-0 bg-gradient-to-br from-[#0b1e36] to-[#1f5f99] z-20 min-w-[96px] md:min-w-[200px] text-sm md:text-base">
                   {language === 'ar' ? 'المميزات' : 'Features'}
                 </th>
                 {compareItems.map((product) => (
-                  <th key={product.id} className="px-4 md:px-6 py-5 text-center min-w-[220px] md:min-w-[280px] relative bg-slate-50">
+                  <th key={product.id} className="px-3 md:px-6 py-5 text-center min-w-[150px] md:min-w-[280px] relative bg-slate-50">
                     <button
                       onClick={() => removeFromCompare(product.id)}
                       className="absolute top-3 left-3 p-1.5 bg-red-600 hover:bg-red-700 text-white rounded-full transition-colors shadow-lg z-10"
@@ -181,25 +145,24 @@ export function CompareView() {
                       <X className="w-4 h-4" />
                     </button>
                     <Link href={productPath(product)} className="block hover:opacity-90 transition-opacity group">
-                      <div className="relative w-full h-24 md:h-32 mb-3 bg-slate-900 rounded-lg overflow-hidden">
-                        {(product.images && product.images.length > 0 ? product.images[0] : product.image_url) && (
-                          <Image
-                            src={product.images && product.images.length > 0 ? product.images[0] : product.image_url!}
-                            alt={language === 'ar' ? product.name_ar : product.name_en}
-                            fill
-                            className="object-contain p-2 group-hover:scale-105 transition-transform duration-300"
-                          />
-                        )}
+                      <div className="product-stage relative mb-3 h-24 w-full overflow-hidden rounded-xl ring-1 ring-sky-100 md:h-36">
+                        <ProductImage
+                          src={product.images && product.images.length > 0 ? product.images[0] : product.image_url}
+                          alt={language === 'ar' ? product.name_ar : product.name_en}
+                          fill
+                          sizes="(max-width: 768px) 150px, 280px"
+                          className="product-img object-contain p-2"
+                        />
                       </div>
-                      <h3 className="text-slate-900 font-bold text-base md:text-lg mb-2 line-clamp-2 min-h-[3rem]">
+                      <h3 className="text-slate-900 font-bold text-sm md:text-lg mb-2 line-clamp-3 min-h-[3.5rem]">
                         {language === 'ar' ? product.name_ar : product.name_en}
                       </h3>
                       {product.price && product.price_before ? (
                         <div className="mb-3">
-                          <div className="text-red-400 line-through text-sm">
+                          <div className="text-slate-400 line-through text-sm">
                             {product.price_before.toLocaleString()}
                           </div>
-                          <p className="text-green-400 font-bold text-lg md:text-xl">
+                          <p className="text-emerald-700 font-bold text-lg md:text-xl">
                             {product.price.toLocaleString()} {language === 'ar' ? 'ج.م' : 'EGP'}
                           </p>
                         </div>
@@ -216,17 +179,17 @@ export function CompareView() {
             <tbody>
               {/* Price */}
               <tr className="border-b border-slate-200/50 hover:bg-slate-100/30 transition-colors">
-                <td className="px-2 md:px-6 py-4 text-slate-600 font-semibold sticky right-0 bg-white border border-slate-200 shadow-sm z-10 text-sm md:text-base">
+                <td className="px-2 md:px-6 py-4 text-slate-600 font-semibold sticky start-0 bg-white border border-slate-200 shadow-sm z-10 text-sm md:text-base">
                   {t('price')}
                 </td>
                 {compareItems.map((product) => (
-                  <td key={product.id} className="px-4 md:px-6 py-4 text-center">
+                  <td key={product.id} className="px-3 md:px-6 py-4 text-center">
                     {product.price && product.price_before ? (
                       <div>
-                        <div className="text-red-400 line-through text-sm">
+                        <div className="text-slate-400 line-through text-sm">
                           {product.price_before.toLocaleString()}
                         </div>
-                        <span className="text-green-400 font-bold text-lg md:text-xl">
+                        <span className="text-emerald-700 font-bold text-lg md:text-xl">
                           {product.price.toLocaleString()} {language === 'ar' ? 'ج.م' : 'EGP'}
                         </span>
                       </div>
@@ -243,14 +206,14 @@ export function CompareView() {
 
               {/* Power */}
               <tr className="border-b border-slate-200/50 hover:bg-slate-100/30 transition-colors">
-                <td className="px-2 md:px-6 py-4 text-slate-600 font-semibold sticky right-0 bg-white border border-slate-200 shadow-sm z-10 text-sm md:text-base">
+                <td className="px-2 md:px-6 py-4 text-slate-600 font-semibold sticky start-0 bg-white border border-slate-200 shadow-sm z-10 text-sm md:text-base">
                   {t('power')}
                 </td>
                 {compareItems.map((product) => (
-                  <td key={product.id} className="px-4 md:px-6 py-4 text-center">
+                  <td key={product.id} className="px-3 md:px-6 py-4 text-center">
                     {product.power_hp ? (
                       <span className="inline-flex items-center justify-center px-3 py-1.5 bg-primary/20 text-primary font-semibold rounded-lg">
-                        {product.power_hp} HP
+                        {product.power_hp} {language === 'ar' ? 'حصان' : 'HP'}
                       </span>
                     ) : (
                       <span className="text-slate-400">-</span>
@@ -261,15 +224,15 @@ export function CompareView() {
 
               {/* Color */}
               <tr className="border-b border-slate-200/50 hover:bg-slate-100/30 transition-colors">
-                <td className="px-2 md:px-6 py-4 text-slate-600 font-semibold sticky right-0 bg-white border border-slate-200 shadow-sm z-10 text-sm md:text-base">
+                <td className="px-2 md:px-6 py-4 text-slate-600 font-semibold sticky start-0 bg-white border border-slate-200 shadow-sm z-10 text-sm md:text-base">
                   {t('color')}
                 </td>
                 {compareItems.map((product) => (
-                  <td key={product.id} className="px-4 md:px-6 py-4 text-center">
+                  <td key={product.id} className="px-3 md:px-6 py-4 text-center">
                     {product.color ? (
                       <span className="inline-flex items-center gap-2">
                         <span className={`w-4 h-4 rounded-full border-2 border-gray-600 ${
-                          product.color.toLowerCase() === 'white' ? 'bg-white' : 'bg-gray-900'
+                          /white|[اأ]بيض/i.test(product.color) ? 'bg-white' : 'bg-gray-900'
                         }`}></span>
                         <span className="text-slate-900 capitalize">{product.color}</span>
                       </span>
@@ -282,14 +245,14 @@ export function CompareView() {
 
               {/* Warranty */}
               <tr className="border-b border-slate-200/50 hover:bg-slate-100/30 transition-colors">
-                <td className="px-2 md:px-6 py-4 text-slate-600 font-semibold sticky right-0 bg-white border border-slate-200 shadow-sm z-10 text-sm md:text-base">
+                <td className="px-2 md:px-6 py-4 text-slate-600 font-semibold sticky start-0 bg-white border border-slate-200 shadow-sm z-10 text-sm md:text-base">
                   {t('warranty')}
                 </td>
                 {compareItems.map((product) => (
-                  <td key={product.id} className="px-4 md:px-6 py-4 text-center">
+                  <td key={product.id} className="px-3 md:px-6 py-4 text-center">
                     {product.warranty_years ? (
-                      <span className="inline-flex items-center justify-center px-3 py-1.5 bg-green-500/20 text-green-400 font-semibold rounded-lg">
-                        {product.warranty_years} {language === 'ar' ? 'سنة' : 'years'}
+                      <span className="inline-flex items-center justify-center px-3 py-1.5 bg-emerald-50 text-emerald-700 font-semibold rounded-lg">
+                        {product.warranty_years} {language === 'ar' ? (product.warranty_years >= 3 && product.warranty_years <= 10 ? 'سنين' : 'سنة') : 'years'}
                       </span>
                     ) : (
                       <span className="text-slate-400">-</span>
@@ -300,11 +263,11 @@ export function CompareView() {
 
               {/* Coverage Area */}
               <tr className="border-b border-slate-200/50 hover:bg-slate-100/30 transition-colors">
-                <td className="px-2 md:px-6 py-4 text-slate-600 font-semibold sticky right-0 bg-white border border-slate-200 shadow-sm z-10 text-sm md:text-base">
+                <td className="px-2 md:px-6 py-4 text-slate-600 font-semibold sticky start-0 bg-white border border-slate-200 shadow-sm z-10 text-sm md:text-base">
                   {t('coverageArea')}
                 </td>
                 {compareItems.map((product) => (
-                  <td key={product.id} className="px-4 md:px-6 py-4 text-center">
+                  <td key={product.id} className="px-3 md:px-6 py-4 text-center">
                     {roomSizeFor(product) ? (
                       <span className="text-slate-900 font-medium">
                         {language === 'ar' ? 'لحد حوالي' : 'Up to about'} {roomSizeFor(product)!.to} {language === 'ar' ? 'م²' : 'm²'}
@@ -317,9 +280,9 @@ export function CompareView() {
               </tr>
 
               {/* Features Section Header */}
-              <tr className="border-b-2 border-slate-200 bg-slate-900/50">
-                <td colSpan={compareItems.length + 1} className="px-4 md:px-6 py-3">
-                  <h3 className="text-slate-600 font-bold text-sm uppercase tracking-wider">
+              <tr className="border-b-2 border-slate-200 bg-sky-50">
+                <td colSpan={compareItems.length + 1} className="px-3 md:px-6 py-3">
+                  <h3 className="text-[#12355c] font-bold text-sm">
                     {language === 'ar' ? 'المميزات' : 'Features'}
                   </h3>
                 </td>
@@ -328,21 +291,21 @@ export function CompareView() {
               {/* Features */}
               {features.map(({ key, label }) => (
                 <tr key={key} className="border-b border-slate-200/50 hover:bg-slate-100/30 transition-colors">
-                  <td className="px-2 md:px-6 py-3 text-slate-600 font-medium sticky right-0 bg-white border border-slate-200 shadow-sm z-10 text-sm md:text-base">
+                  <td className="px-2 md:px-6 py-3 text-slate-600 font-medium sticky start-0 bg-white border border-slate-200 shadow-sm z-10 text-sm md:text-base">
                     {label}
                   </td>
                   {compareItems.map((product) => (
-                    <td key={product.id} className="px-4 md:px-6 py-3 text-center">
+                    <td key={product.id} className="px-3 md:px-6 py-3 text-center">
                       {getFeatureValue(product, key) ? (
                         <div className="flex items-center justify-center">
-                          <div className="w-8 h-8 rounded-full bg-green-500/20 flex items-center justify-center">
-                            <Check className="w-5 h-5 text-green-400" />
+                          <div className="w-8 h-8 rounded-full bg-emerald-50 flex items-center justify-center">
+                            <Check className="w-5 h-5 text-emerald-600" />
                           </div>
                         </div>
                       ) : (
                         <div className="flex items-center justify-center">
-                          <div className="w-8 h-8 rounded-full bg-red-500/20 flex items-center justify-center">
-                            <X className="w-5 h-5 text-red-400" />
+                          <div className="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center">
+                            <X className="w-5 h-5 text-slate-400" />
                           </div>
                         </div>
                       )}
@@ -353,11 +316,11 @@ export function CompareView() {
 
               {/* Description */}
               <tr className="border-b border-slate-200/50">
-                <td className="px-2 md:px-6 py-4 text-slate-600 font-semibold sticky right-0 bg-white border border-slate-200 shadow-sm z-10 align-top pt-4 text-sm md:text-base">
+                <td className="px-2 md:px-6 py-4 text-slate-600 font-semibold sticky start-0 bg-white border border-slate-200 shadow-sm z-10 align-top pt-4 text-sm md:text-base">
                   {t('description')}
                 </td>
                 {compareItems.map((product) => (
-                  <td key={product.id} className="px-4 md:px-6 py-4 text-center text-slate-900 text-sm leading-relaxed">
+                  <td key={product.id} className="px-3 md:px-6 py-4 text-center text-slate-900 text-sm leading-relaxed">
                     {cleanDescription(language === 'ar' ? product.description_ar : product.description_en) || (
                       <span className="text-slate-400">-</span>
                     )}
@@ -366,27 +329,27 @@ export function CompareView() {
               </tr>
 
               {/* Actions */}
-              <tr className="bg-slate-900/30">
-                <td className="px-2 md:px-6 py-6 sticky right-0 bg-slate-900/30 z-10"></td>
+              <tr className="bg-sky-50/60">
+                <td className="px-2 md:px-6 py-6 sticky start-0 bg-sky-50 z-10"></td>
                 {compareItems.map((product) => {
                   const inCart = isInCart(product.id);
-                  const isSoldOut = (product.inventory ?? 0) === 0;
+                  const isSoldOut = product.inventory === 0;
                   
                   return (
-                    <td key={product.id} className="px-4 md:px-6 py-6 text-center">
+                    <td key={product.id} className="px-3 md:px-6 py-6 text-center">
                       <div className="flex flex-col gap-2">
                         <Link
                           href={productPath(product)}
-                          className="inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-primary hover:bg-primary-dark text-white rounded-lg transition-colors font-medium text-sm"
+                          className="inline-flex items-center justify-center gap-2 px-2 md:px-4 py-2.5 bg-primary hover:bg-primary-dark text-white rounded-lg transition-colors font-medium text-sm"
                         >
                           <span>{language === 'ar' ? 'عرض التفاصيل' : 'View Details'}</span>
-                          <ArrowRight className="w-4 h-4" />
+                          <ArrowLeft className="h-4 w-4 ltr:rotate-180" />
                         </Link>
                         {!isSoldOut && (
                           <button
                             onClick={() => addToCart(product, 1)}
                             disabled={inCart}
-                            className={`inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg transition-colors font-medium text-sm ${
+                            className={`inline-flex items-center justify-center gap-2 px-2 md:px-4 py-2.5 rounded-lg transition-colors font-medium text-sm ${
                               inCart
                                 ? 'bg-green-600 text-white cursor-not-allowed'
                                 : 'bg-slate-100 hover:bg-slate-200 text-slate-900'

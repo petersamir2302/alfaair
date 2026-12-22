@@ -42,7 +42,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   ];
   const desc = candidates.find((c) => c.length <= 155) || candidates[candidates.length - 1];
   const url = `${SITE_URL}${productPath(product)}`;
-  const image = product.images?.[0] || product.image_url || '/logo-alfa-air-full.png';
+  const image = product.images?.[0] || product.image_url || '/brand/alfa-air-logo.png';
 
   return {
     title: `سعر ${name}${model ? ` ${model}` : ''}`,

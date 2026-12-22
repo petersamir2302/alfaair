@@ -3,6 +3,7 @@
 import { createContext, useContext, useState, useEffect, ReactNode } from 'react';
 import { Product } from '@/lib/supabase/types';
 import { trackAddToCart } from '@/lib/analytics';
+import { refreshSaved, type FreshProduct } from '@/lib/saved';
 
 export interface CartItem {
   product: Product;
@@ -22,6 +23,7 @@ interface CartContextType {
   openCart: () => void;
   closeCart: () => void;
   isCartOpen: boolean;
+  syncCart: (fresh: FreshProduct[]) => void;
 }
 
 const CartContext = createContext<CartContextType | undefined>(undefined);
@@ -134,6 +136,10 @@ export function CartProvider({ children }: { children: ReactNode }) {
     });
   };
 
+  const syncCart = (fresh: FreshProduct[]) => {
+    setCartItems((prev) => refreshSaved(prev, fresh, (i) => i.product, (i, product) => ({ ...i, product })));
+  };
+
   const clearCart = () => {
     setCartItems([]);
   };
@@ -172,6 +178,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
         openCart,
         closeCart,
         isCartOpen,
+        syncCart,
       }}
     >
       {children}

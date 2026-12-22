@@ -58,8 +58,8 @@ export function Header() {
           </div>
         </div>
         <div className="container mx-auto flex items-center justify-between gap-3 px-4 py-2">
-          <Link href="/" className="shrink-0" aria-label="Alfa Air">
-            <span className="block rounded-xl bg-white px-2.5 py-1 shadow-md shadow-sky-900/30"><Image src="/logo-alfa-air.png" alt="Alfa Air ألفا إير" width={900} height={252} className="h-9 w-auto md:h-11" priority /></span>
+          <Link href="/" className="logo-3d group relative shrink-0" aria-label="Alfa Air">
+            <Image src="/brand/alfa-air-header-3d.webp" alt="Alfa Air ألفا إير" width={640} height={262} sizes="180px" className="-my-1 h-[54px] w-auto transition-transform duration-300 group-hover:scale-[1.04] md:-mb-3 md:-mt-1.5 md:h-[72px]" priority />
           </Link>
 
           <nav className="hidden items-center gap-1 xl:flex">
