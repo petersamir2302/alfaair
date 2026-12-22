@@ -1,4 +1,5 @@
-import { getBrands, getProducts } from '@/lib/data';
+import { catalogUpdatedAt, getBrands, getProducts } from '@/lib/data';
+import { ROOM_SIZES } from '@/lib/rooms';
 import { CATEGORY_PAGES, brandName, formatPrice, modelCode, productPath } from '@/lib/catalog';
 import { getAllArticles } from '@/lib/articles';
 import { HOME_FAQ } from '@/lib/faq';
@@ -11,6 +12,7 @@ export const revalidate = 3600;
 
 export async function GET() {
   const [products, brands] = await Promise.all([getProducts(), getBrands()]);
+  const updated = catalogUpdatedAt(products);
   const lines: string[] = [
     '# Alfa Air (ألفا إير)',
     '',
@@ -28,12 +30,22 @@ export async function GET() {
     '- Brands: Carrier and Midea only, all new units with the official agent warranty (most models: 5 years on the unit).',
     '- Services: sale, delivery, installation and maintenance of split, inverter and concealed (ducted) air conditioners, for homes, offices and shops.',
     '- More than 5,000 customers and 16+ years of experience.',
-    '- Prices are in EGP for the unit; delivery and installation are quoted separately by area.',
+    '- Prices are in EGP for the unit. Delivery and installation cost 700 to 2,000 EGP depending on capacity and location; ducted units are quoted after a site visit.',
+    ...(updated ? [`- Prices last changed: ${updated.toISOString().slice(0, 10)}`] : []),
     '- Order on the website or by WhatsApp; every product page has a WhatsApp button with the model and price.',
     '',
     '## Price pages',
+    `- [Price table of all models, with last update date](${SITE_URL}/prices)`,
     `- [All air conditioners](${SITE_URL}/products)`,
     ...CATEGORY_PAGES.map((c) => `- [${c.titleAr}](${SITE_URL}/ac/${c.slug})`),
+    '',
+    '## Tools and company',
+    `- [Room size to horsepower calculator](${SITE_URL}/calculator)`,
+    `- [About Alfa Air](${SITE_URL}/about)`,
+    '',
+    '## Which horsepower for which room (normal conditions)',
+    ...ROOM_SIZES.map((r) => `- ${r.hp} HP: up to about ${r.to} m²`),
+    '- Go up one size for a top floor, afternoon sun, large glass, an open kitchen, more than 4 people or a ceiling above 3.5 m.',
     '',
     '## Service area pages (Arabic)',
     `- [All service areas](${SITE_URL}/areas)`,

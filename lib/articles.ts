@@ -26,6 +26,7 @@ const FAQ_HEADING = /^##\s+أسئلة شائعة\s*$/m;
 
 export const CATEGORY_LABELS: Record<string, string> = {
   'buying-guide': 'دليل الشراء',
+  comparison: 'مقارنات',
   maintenance: 'صيانة',
   'energy-saving': 'توفير الكهربا',
   tips: 'نصايح',

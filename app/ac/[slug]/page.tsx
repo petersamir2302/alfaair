@@ -7,7 +7,7 @@ import { CategoryLinks } from '@/components/CategoryLinks';
 import { FaqSection, faqJsonLd } from '@/components/FaqSection';
 import { CATEGORY_PAGES, categoryBySlug, formatPrice } from '@/lib/catalog';
 import { getBrands, getProducts } from '@/lib/data';
-import { SITE_URL } from '@/lib/site';
+import { OG_IMAGE, SITE_URL } from '@/lib/site';
 import { JsonLd, breadcrumbJsonLd, itemListJsonLd } from '@/lib/seo';
 import type { FaqItem } from '@/lib/faq';
 
@@ -29,9 +29,9 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const from = prices.length ? ` تبدأ من ${formatPrice(Math.min(...prices))}` : '';
   return {
     title: `${cat.titleAr} ${year()}`,
-    description: `${cat.titleAr} ${year()}: ${list.length} موديل${from} عند ألفا إير، الموزع المعتمد لكاريير وميديا. ضمان الوكيل وتوصيل وتركيب في القاهرة الكبرى.`,
+    description: `${cat.titleAr} ${year()}: ${list.length} موديل${from} عند ألفا إير، الموزع المعتمد. بضمان الوكيل، وتوصيل وتركيب في القاهرة الكبرى.`,
     alternates: { canonical: `${SITE_URL}/ac/${cat.slug}` },
-    openGraph: { url: `${SITE_URL}/ac/${cat.slug}`, title: `${cat.titleAr} ${year()} | ألفا إير` },
+    openGraph: { url: `${SITE_URL}/ac/${cat.slug}`, title: `${cat.titleAr} ${year()} | ألفا إير`, images: [OG_IMAGE] },
   };
 }
 
@@ -55,7 +55,7 @@ export default async function CategoryPage({ params }: { params: Promise<{ slug:
     },
     {
       q: 'الأسعار دي شاملة التركيب؟',
-      a: 'السعر للجهاز. التوصيل والتركيب بيتحسبوا حسب المنطقة ونوع التركيب، وبنقولك التكلفة قبل ما تأكد الطلب.',
+      a: 'السعر للجهاز. التوصيل والتركيب من 700 لـ 2,000 جنيه حسب القدرة والمكان، وبنقولك التكلفة بالظبط قبل ما تأكد الطلب.',
     },
     {
       q: 'الأجهزة أصلية وعليها ضمان؟',
@@ -85,8 +85,13 @@ export default async function CategoryPage({ params }: { params: Promise<{ slug:
           {cat.titleAr} {year()}
         </h1>
         <p className="mb-5 max-w-3xl leading-relaxed text-slate-600">{cat.introAr}</p>
-        <CategoryLinks current={cat.slug} />
+        <CategoryLinks current={cat.slug} light />
         <ProductList initialProducts={list} brands={brands} />
+        <p className="mt-6 text-sm text-slate-600">
+          <Link href="/prices" className="font-semibold text-sky-800 hover:underline">كل أسعار التكييفات في جدول واحد</Link>
+          {' · '}
+          <Link href="/calculator" className="font-semibold text-sky-800 hover:underline">احسب القدرة المناسبة لأوضتك</Link>
+        </p>
         <div className="mt-10">
           <FaqSection items={faq} title={`أسئلة عن ${cat.titleAr}`} />
         </div>

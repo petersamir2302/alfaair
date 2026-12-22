@@ -3,6 +3,7 @@
 import { useLanguage } from './LanguageProvider';
 import { getTranslation } from '@/lib/i18n';
 import Image from 'next/image';
+import Link from 'next/link';
 
 export function AboutSection() {
   const { language } = useLanguage();
@@ -21,6 +22,7 @@ export function AboutSection() {
             <span className="eyebrow mb-3">❄ {language === 'ar' ? 'من 1995' : 'Since 1995'}</span>
             <h2 className="text-navy-gradient mb-3 text-3xl font-black md:text-4xl">{t('aboutUs')}</h2>
             <p className="text-base leading-relaxed text-slate-600 md:text-lg">{t('aboutDescription')}</p>
+            <Link href="/about" className="mt-4 inline-block font-bold text-sky-800 hover:underline">{language === 'ar' ? 'اعرف أكتر عن ألفا إير' : 'More about Alfa Air'}</Link>
           </div>
         </div>
       </div>

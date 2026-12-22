@@ -28,6 +28,9 @@ export function Footer() {
             <li>
               <Link href="/products" className="hover:text-white">كل التكييفات</Link>
             </li>
+            <li>
+              <Link href="/prices" className="hover:text-white">جدول أسعار التكييفات</Link>
+            </li>
             {CATEGORY_PAGES.map((c) => (
               <li key={c.slug}>
                 <Link href={`/ac/${c.slug}`} className="hover:text-white">
@@ -40,6 +43,8 @@ export function Footer() {
         <div>
           <h3 className="mb-3 font-bold text-white">روابط</h3>
           <ul className="grid gap-1.5 text-sm">
+            <li><Link href="/about" className="hover:text-white">مين ألفا إير</Link></li>
+            <li><Link href="/calculator" className="hover:text-white">حاسبة قدرة التكييف</Link></li>
             <li><Link href="/#services" className="hover:text-white">خدماتنا</Link></li>
             <li><Link href="/#faq" className="hover:text-white">أسئلة شائعة</Link></li>
             <li><Link href="/blog" className="hover:text-white">المدونة</Link></li>

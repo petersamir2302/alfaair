@@ -72,6 +72,13 @@ export function isConcealed(product: Product): boolean {
   return t.includes('كونسيلد') || t.includes('مخفي') || t.includes('concealed') || t.includes('ducted');
 }
 
+/** Model family without the capacity and mode, e.g. "كاريير أوبتيماكس برو". */
+export function seriesName(product: Pick<Product, 'name_ar' | 'name_en'>): string {
+  const name = (product.name_ar || product.name_en || '').replace(/^تكييف\s+/, '');
+  const cut = name.search(/\s+[\d.]+\s+حصان/);
+  return (cut > 0 ? name.slice(0, cut) : name).replace(/\s*\(مخفي في السقف\)/, '').trim();
+}
+
 export function formatHp(hp: number | null | undefined): string {
   if (hp === null || hp === undefined) return '';
   return Number(hp).toString();
@@ -156,7 +163,7 @@ export const CATEGORY_PAGES: CategoryPage[] = [
     slug: 'inverter',
     titleAr: 'أسعار تكييف إنفرتر',
     shortAr: 'إنفرتر',
-    introAr: 'تكييفات إنفرتر بتوفّر في استهلاك الكهربا لحد 60% مقارنة بالعادي. موديلات كاريير وميديا إنفرتر بكل القدرات.',
+    introAr: 'تكييفات إنفرتر من كاريير وميديا بكل القدرات. الكمبروسر بيهدّي سرعته بدل ما يفصل ويقوم، فبيوفّر كهربا أكتر كل ما ساعات التشغيل زادت.',
     match: (p) => !!p.inverter,
   },
   {

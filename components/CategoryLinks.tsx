@@ -1,8 +1,8 @@
 import Link from 'next/link';
 import { CATEGORY_PAGES } from '@/lib/catalog';
 
-/** Internal links to the SEO landing pages (/ac/<slug>). Server component. */
-export function CategoryLinks({ current, title }: { current?: string; title?: string }) {
+/** Internal links to the SEO landing pages (/ac/<slug>). Server component. `light` = on a light background. */
+export function CategoryLinks({ current, title, light = false }: { current?: string; title?: string; light?: boolean }) {
   return (
     <section data-reveal className="mb-8 md:mb-12">
       {title && <h2 className="mb-3 text-lg font-black text-white drop-shadow md:text-2xl">{title}</h2>}
@@ -15,7 +15,9 @@ export function CategoryLinks({ current, title }: { current?: string; title?: st
             className={`whitespace-nowrap rounded-full border px-4 py-2.5 text-sm font-bold backdrop-blur transition ${
               current === c.slug
                 ? 'border-sky-300 bg-gradient-to-l from-[#1f5f99] to-[#3b9be8] text-white shadow-lg shadow-sky-900/30'
-                : 'border-sky-300/30 bg-white/10 text-sky-50 hover:-translate-y-0.5 hover:bg-white hover:text-[#12355c]'
+                : light
+                  ? 'border-sky-200 bg-white text-[#12355c] hover:-translate-y-0.5 hover:border-sky-400'
+                  : 'border-sky-300/30 bg-white/10 text-sky-50 hover:-translate-y-0.5 hover:bg-white hover:text-[#12355c]'
             }`}
           >
             {c.shortAr}

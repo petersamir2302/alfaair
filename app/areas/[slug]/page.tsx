@@ -5,7 +5,7 @@ import { Header } from '@/components/Header';
 import { CATEGORY_PAGES } from '@/lib/catalog';
 import { FaqSection, faqJsonLd } from '@/components/FaqSection';
 import { AREA_PAGES, areaBySlug } from '@/lib/areas';
-import { BUSINESS, SITE_URL, whatsappLink } from '@/lib/site';
+import { OG_IMAGE, BUSINESS, SITE_URL, whatsappLink } from '@/lib/site';
 import { JsonLd, breadcrumbJsonLd } from '@/lib/seo';
 
 export const dynamicParams = false;
@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     title: area.titleAr,
     description: area.descriptionAr,
     alternates: { canonical: url },
-    openGraph: { url, title: `${area.titleAr} | ألفا إير`, description: area.descriptionAr },
+    openGraph: { url, title: `${area.titleAr} | ألفا إير`, description: area.descriptionAr, images: [OG_IMAGE] },
   };
 }
 

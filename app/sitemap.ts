@@ -1,26 +1,27 @@
 import { MetadataRoute } from 'next';
-import { createClient } from '@/lib/supabase/server';
 import { getAllArticles } from '@/lib/articles';
 import { CATEGORY_PAGES, productPath } from '@/lib/catalog';
 import { SITE_URL } from '@/lib/site';
 import { AREA_PAGES } from '@/lib/areas';
+import { catalogUpdatedAt, getProducts } from '@/lib/data';
 
 export const revalidate = 3600;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const supabase = await createClient();
-  const { data: products } = await supabase.from('products').select('id, name_en, updated_at');
+  const products = await getProducts();
   const now = new Date();
   const articles = getAllArticles();
 
   // Real "last changed" dates: Google ignores lastmod when it is always "now".
-  const times = (products || []).map((p) => (p.updated_at ? new Date(p.updated_at).getTime() : 0)).filter(Boolean);
-  const catalogUpdated = times.length ? new Date(Math.max(...times)) : now;
+  const catalogUpdated = catalogUpdatedAt(products) ?? now;
   const blogUpdated = articles.length ? new Date(articles.map((a) => a.updated).sort().at(-1)!) : now;
 
   const staticPages: MetadataRoute.Sitemap = [
     { url: SITE_URL, lastModified: catalogUpdated, changeFrequency: 'daily', priority: 1 },
     { url: `${SITE_URL}/products`, lastModified: catalogUpdated, changeFrequency: 'daily', priority: 0.9 },
+    { url: `${SITE_URL}/prices`, lastModified: catalogUpdated, changeFrequency: 'daily', priority: 0.9 },
+    { url: `${SITE_URL}/calculator`, lastModified: new Date('2026-12-22'), changeFrequency: 'monthly', priority: 0.8 },
+    { url: `${SITE_URL}/about`, lastModified: new Date('2026-12-22'), changeFrequency: 'yearly', priority: 0.5 },
     { url: `${SITE_URL}/blog`, lastModified: blogUpdated, changeFrequency: 'weekly', priority: 0.7 },
   ];
 
@@ -31,7 +32,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.9,
   }));
 
-  const productPages: MetadataRoute.Sitemap = (products || []).map((p) => ({
+  const productPages: MetadataRoute.Sitemap = products.map((p) => ({
     url: `${SITE_URL}${productPath(p)}`,
     lastModified: p.updated_at ? new Date(p.updated_at) : now,
     changeFrequency: 'weekly' as const,

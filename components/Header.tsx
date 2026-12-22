@@ -32,9 +32,11 @@ export function Header() {
   const nav = [
     { href: '/', label: ar ? 'الرئيسية' : 'Home' },
     { href: '/products', label: ar ? 'كل التكييفات' : 'All ACs' },
+    { href: '/prices', label: ar ? 'الأسعار' : 'Prices' },
     { href: '/ac/carrier', label: ar ? 'كاريير' : 'Carrier' },
     { href: '/ac/midea', label: ar ? 'ميديا' : 'Midea' },
     { href: '/ac/inverter', label: ar ? 'إنفرتر' : 'Inverter' },
+    { href: '/calculator', label: ar ? 'كام حصان؟' : 'Size calculator' },
     { href: '/#services', label: ar ? 'خدماتنا' : 'Services' },
     { href: '/blog', label: ar ? 'المدونة' : 'Blog' },
     { href: '/#contact', label: ar ? 'تواصل معنا' : 'Contact' },
@@ -60,7 +62,7 @@ export function Header() {
             <span className="block rounded-xl bg-white px-2.5 py-1 shadow-md shadow-sky-900/30"><Image src="/logo-alfa-air.png" alt="Alfa Air ألفا إير" width={900} height={252} className="h-9 w-auto md:h-11" priority /></span>
           </Link>
 
-          <nav className="hidden items-center gap-1 lg:flex">
+          <nav className="hidden items-center gap-1 xl:flex">
             {nav.map((item) => (
               <Link key={item.href} href={item.href} className="rounded-lg px-3 py-2 text-sm font-semibold text-sky-100/90 transition hover:bg-white/10 hover:text-white">
                 {item.label}
@@ -84,14 +86,14 @@ export function Header() {
             <div className="hidden sm:block">
               <LanguageSwitcher />
             </div>
-            <button onClick={() => setOpen(!open)} className={`${iconBtn} lg:hidden`} aria-label="Menu" aria-expanded={open}>
+            <button onClick={() => setOpen(!open)} className={`${iconBtn} xl:hidden`} aria-label="Menu" aria-expanded={open}>
               {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
             </button>
           </div>
         </div>
 
         {open && (
-          <div className="border-t border-white/10 bg-[#0b1e36] lg:hidden">
+          <div className="border-t border-white/10 bg-[#0b1e36] xl:hidden">
             <nav className="container mx-auto grid gap-1 px-4 py-3">
               {nav.map((item) => (
                 <Link key={item.href} href={item.href} onClick={() => setOpen(false)} className="rounded-lg px-3 py-2.5 font-semibold text-sky-50 hover:bg-white/10">

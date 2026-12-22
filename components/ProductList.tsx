@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Brand, Product } from '@/lib/supabase/types';
 import { ProductCard } from './ProductCard';
 import { useLanguage } from './LanguageProvider';
@@ -12,8 +12,6 @@ interface ProductListProps {
   brands?: Brand[];
   /** Hide the search/filter bar (e.g. on landing pages that are already filtered). */
   hideControls?: boolean;
-  initialBrand?: string;
-  initialHp?: string;
 }
 
 type Opt = { value: string; ar: string; en: string };
@@ -47,13 +45,23 @@ function Chip({ active, onClick, children }: { active: boolean; onClick: () => v
   );
 }
 
-export function ProductList({ initialProducts, brands = [], hideControls, initialBrand = 'all', initialHp = 'all' }: ProductListProps) {
+export function ProductList({ initialProducts, brands = [], hideControls }: ProductListProps) {
   const { language } = useLanguage();
   const ar = language === 'ar';
   const [q, setQ] = useState('');
-  const [brand, setBrand] = useState(initialBrand);
-  const [hp, setHp] = useState(initialHp);
+  const [brand, setBrand] = useState('all');
+  const [hp, setHp] = useState('all');
   const [type, setType] = useState('all');
+
+  // /products?brand=carrier&hp=1.5 still opens filtered. Read in the browser so the page itself stays cached.
+  useEffect(() => {
+    if (hideControls) return;
+    const params = new URLSearchParams(window.location.search);
+    const b = params.get('brand');
+    const h = params.get('hp');
+    if (b === 'carrier' || b === 'midea') setBrand(b);
+    if (h && !isNaN(Number(h))) setHp(h);
+  }, [hideControls]);
 
   const hpOptions = useMemo(() => {
     const set = new Set(initialProducts.map((p) => p.power_hp).filter((x): x is number => x !== null && x !== undefined).map(Number));

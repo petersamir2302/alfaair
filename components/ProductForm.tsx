@@ -1,5 +1,6 @@
 'use client';
 
+import { refreshPublicSite } from '@/lib/refresh-site';
 import { useState, useEffect, useRef } from 'react';
 import { useRouter } from 'next/navigation';
 import { Product, Brand, Category } from '@/lib/supabase/types';
@@ -209,6 +210,7 @@ export function ProductForm({ product }: ProductFormProps) {
         setSaving(false);
         isSubmittingRef.current = false;
       } else {
+        await refreshPublicSite().catch(() => {});
         router.push('/admin/products');
         router.refresh();
       }
@@ -235,6 +237,7 @@ export function ProductForm({ product }: ProductFormProps) {
         setSaving(false);
         isSubmittingRef.current = false;
       } else {
+        await refreshPublicSite().catch(() => {});
         router.push('/admin/products');
         router.refresh();
       }

@@ -1,5 +1,6 @@
 'use client';
 
+import { refreshPublicSite } from '@/lib/refresh-site';
 import { Product } from '@/lib/supabase/types';
 import { useLanguage } from './LanguageProvider';
 import { getTranslation } from '@/lib/i18n';
@@ -182,6 +183,7 @@ export function ProductTable({ products: initialProducts }: ProductTableProps) {
     if (error) {
       alert(error.message);
     } else {
+      await refreshPublicSite().catch(() => {});
       router.refresh();
     }
     setDeletingId(null);
@@ -228,6 +230,7 @@ export function ProductTable({ products: initialProducts }: ProductTableProps) {
       }
 
       // Refresh to get updated data
+      await refreshPublicSite().catch(() => {});
       router.refresh();
     } catch (error) {
       console.error('Error updating product order:', error);

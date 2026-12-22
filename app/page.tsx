@@ -12,7 +12,7 @@ import { CategoryLinks } from '@/components/CategoryLinks';
 import { FaqSection, faqJsonLd } from '@/components/FaqSection';
 import { getBrands, getProducts } from '@/lib/data';
 import { HOME_FAQ } from '@/lib/faq';
-import { SITE_URL } from '@/lib/site';
+import { OG_IMAGE, SITE_URL } from '@/lib/site';
 import { JsonLd, businessJsonLd, itemListJsonLd } from '@/lib/seo';
 
 export const revalidate = 300;
@@ -20,13 +20,13 @@ export const revalidate = 300;
 export const metadata: Metadata = {
   title: { absolute: 'ألفا إير | أسعار تكييفات كاريير وميديا في مصر - موزع معتمد' },
   description:
-    'اشتري تكييف كاريير أو ميديا من ألفا إير، الموزع المعتمد، بأسعار أقل من أغلب المتاجر وضمان الوكيل. سبليت وإنفرتر وكونسيلد من 1.5 لحد 7.5 حصان، توصيل وتركيب في القاهرة الكبرى.',
+    'تكييفات كاريير وميديا من ألفا إير، الموزع المعتمد، بضمان الوكيل. سبليت وإنفرتر وكونسيلد من 1.5 لحد 7.5 حصان، وتوصيل وتركيب في القاهرة الكبرى.',
   alternates: { canonical: SITE_URL },
   openGraph: {
     title: 'ألفا إير | أسعار تكييفات كاريير وميديا في مصر',
     description: 'تكييفات كاريير وميديا بسعر الموزع المعتمد، ضمان الوكيل، توصيل وتركيب في القاهرة الكبرى.',
     url: SITE_URL,
-    images: [{ url: '/hero-v2.jpeg', width: 1200, height: 630, alt: 'Alfa Air' }],
+    images: [OG_IMAGE],
   },
 };
 

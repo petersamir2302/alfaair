@@ -4,7 +4,7 @@ import { Header } from '@/components/Header';
 import { ProductList } from '@/components/ProductList';
 import { CategoryLinks } from '@/components/CategoryLinks';
 import { getBrands, getProducts } from '@/lib/data';
-import { SITE_URL } from '@/lib/site';
+import { OG_IMAGE, SITE_URL } from '@/lib/site';
 import { JsonLd, breadcrumbJsonLd, itemListJsonLd } from '@/lib/seo';
 
 export const revalidate = 300;
@@ -12,12 +12,13 @@ export const revalidate = 300;
 export const metadata: Metadata = {
   title: 'كل التكييفات وأسعارها - كاريير وميديا',
   description:
-    'قائمة أسعار كل تكييفات كاريير وميديا عند ألفا إير: 1.5 و 2.25 و 3 و 4 و 5 حصان، بارد وبارد ساخن، عادي وإنفرتر وكونسيلد. فلتر حسب الماركة والقدرة واطلب على واتساب.',
+    'كل تكييفات كاريير وميديا عند ألفا إير بأسعارها: من 1.5 لحد 7.5 حصان، بارد وبارد ساخن، عادي وإنفرتر وكونسيلد. اختار الماركة والقدرة واطلب على واتساب.',
   alternates: { canonical: `${SITE_URL}/products` },
+  openGraph: { url: `${SITE_URL}/products`, title: 'كل التكييفات وأسعارها - كاريير وميديا | ألفا إير', images: [OG_IMAGE] },
 };
 
-export default async function ProductsPage({ searchParams }: { searchParams: Promise<{ brand?: string; hp?: string }> }) {
-  const [{ brand, hp }, products, brands] = await Promise.all([searchParams, getProducts(), getBrands()]);
+export default async function ProductsPage() {
+  const [products, brands] = await Promise.all([getProducts(), getBrands()]);
 
   return (
     <main className="min-h-screen">
@@ -38,13 +39,8 @@ export default async function ProductsPage({ searchParams }: { searchParams: Pro
         <p className="mb-5 max-w-3xl text-slate-600">
           {products.length} موديل من كاريير وميديا بسعر الموزع المعتمد وضمان الوكيل. اختار الماركة والقدرة، وتقدر تطلب على واتساب من أي منتج.
         </p>
-        <CategoryLinks />
-        <ProductList
-          initialProducts={products}
-          brands={brands}
-          initialBrand={brand === 'carrier' || brand === 'midea' ? brand : 'all'}
-          initialHp={hp && !isNaN(Number(hp)) ? hp : 'all'}
-        />
+        <CategoryLinks light />
+        <ProductList initialProducts={products} brands={brands} />
       </div>
     </main>
   );

@@ -4,6 +4,7 @@ import { productPath } from '@/lib/catalog';
 
 import Image from 'next/image';
 import Link from 'next/link';
+import { cleanDescription, roomSizeFor } from '@/lib/rooms';
 import { Product } from '@/lib/supabase/types';
 import { useLanguage } from './LanguageProvider';
 import { getTranslation } from '@/lib/i18n';
@@ -304,9 +305,9 @@ export function CompareView() {
                 </td>
                 {compareItems.map((product) => (
                   <td key={product.id} className="px-4 md:px-6 py-4 text-center">
-                    {product.coverage_area_sqm ? (
+                    {roomSizeFor(product) ? (
                       <span className="text-slate-900 font-medium">
-                        {product.coverage_area_sqm} {language === 'ar' ? 'م²' : 'm²'}
+                        {language === 'ar' ? 'لحد حوالي' : 'Up to about'} {roomSizeFor(product)!.to} {language === 'ar' ? 'م²' : 'm²'}
                       </span>
                     ) : (
                       <span className="text-slate-400">-</span>
@@ -357,7 +358,7 @@ export function CompareView() {
                 </td>
                 {compareItems.map((product) => (
                   <td key={product.id} className="px-4 md:px-6 py-4 text-center text-slate-900 text-sm leading-relaxed">
-                    {language === 'ar' ? product.description_ar : product.description_en || (
+                    {cleanDescription(language === 'ar' ? product.description_ar : product.description_en) || (
                       <span className="text-slate-400">-</span>
                     )}
                   </td>

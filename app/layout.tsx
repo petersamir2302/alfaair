@@ -15,7 +15,7 @@ import { Cairo } from "next/font/google";
 import { Suspense } from "react";
 import { Footer } from "@/components/Footer";
 import { RevealObserver } from "@/components/RevealObserver";
-import { SITE_URL } from "@/lib/site";
+import { OG_IMAGE, SITE_URL } from "@/lib/site";
 
 const cairo = Cairo({
   subsets: ["arabic", "latin"],
@@ -43,13 +43,13 @@ export const metadata: Metadata = {
     siteName: "Alfa Air ألفا إير",
     title: "ألفا إير | أسعار تكييفات كاريير وميديا في مصر",
     description: "تكييفات كاريير وميديا بسعر الموزع المعتمد، ضمان الوكيل، توصيل وتركيب في القاهرة الكبرى.",
-    images: [{ url: "/hero-v2.jpeg", width: 1200, height: 630, alt: "Alfa Air" }],
+    images: [OG_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
     title: "ألفا إير | تكييفات كاريير وميديا",
     description: "تكييفات كاريير وميديا بسعر الموزع المعتمد في مصر",
-    images: ["/hero-v2.jpeg"],
+    images: [OG_IMAGE.url],
   },
   robots: {
     index: true,

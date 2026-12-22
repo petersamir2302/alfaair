@@ -2,7 +2,7 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import { Product } from '@/lib/supabase/types';
 import { useLanguage } from './LanguageProvider';
 import { useCompare } from './CompareProvider';
@@ -14,14 +14,17 @@ import { SimilarProducts } from './SimilarProducts';
 import { WhatsAppIcon } from './WhatsAppIcon';
 import { discountPercent, formatPrice, modelCode, productPath } from '@/lib/catalog';
 import { BUSINESS, SITE_URL, whatsappLink } from '@/lib/site';
+import { cleanDescription, roomSizeFor } from '@/lib/rooms';
 
 interface ProductDetailProps {
   product: Product;
   brandName?: string | null;
   crumbs?: { name: string; path: string }[];
+  /** Server-rendered extra sections (price comparison, room size, FAQ). */
+  children?: ReactNode;
 }
 
-export function ProductDetail({ product, brandName, crumbs = [] }: ProductDetailProps) {
+export function ProductDetail({ product, brandName, crumbs = [], children }: ProductDetailProps) {
   const { language } = useLanguage();
   const ar = language === 'ar';
   const { addToCompare, removeFromCompare, isInCompare, canAddMore, compareItems } = useCompare();
@@ -42,7 +45,8 @@ export function ProductDetail({ product, brandName, crumbs = [] }: ProductDetail
   const saving = product.price && product.price_before && product.price_before > product.price ? product.price_before - product.price : 0;
 
   const name = ar ? product.name_ar : product.name_en || product.name_ar;
-  const description = ar ? product.description_ar : product.description_en || product.description_ar;
+  const description = cleanDescription(ar ? product.description_ar : product.description_en || product.description_ar);
+  const room = roomSizeFor(product);
   const additionalSpecs = ar ? product.additional_specs_ar : product.additional_specs_en || product.additional_specs_ar;
   const images = product.images && product.images.length > 0 ? product.images : product.image_url ? [product.image_url] : [];
   const image = images[selected] || images[0];
@@ -74,7 +78,7 @@ export function ProductDetail({ product, brandName, crumbs = [] }: ProductDetail
     [ar ? 'النوع' : 'Type', product.inverter ? (ar ? 'إنفرتر' : 'Inverter') : ar ? 'عادي (ثابت السرعة)' : 'Fixed speed'],
     product.warranty_years ? [ar ? 'الضمان' : 'Warranty', `${product.warranty_years} ${ar ? 'سنوات' : 'years'}`] : null,
     product.color ? [ar ? 'اللون' : 'Color', product.color] : null,
-    product.coverage_area_sqm ? [ar ? 'المساحة' : 'Area', `${product.coverage_area_sqm} م²`] : null,
+    room ? [ar ? 'المساحة المناسبة' : 'Room size', ar ? `لحد حوالي ${room.to} متر مربع` : `Up to about ${room.to} m²`] : null,
   ].filter(Boolean) as [string, string][];
 
   const extras = [
@@ -250,6 +254,8 @@ export function ProductDetail({ product, brandName, crumbs = [] }: ProductDetail
           {additionalSpecs && <p className="mt-4 whitespace-pre-line leading-relaxed text-slate-700">{additionalSpecs}</p>}
         </section>
       )}
+
+      {children}
 
       <div className="pb-24 md:pb-8">
         {product.brand_id && <SimilarProducts productId={product.id} brandId={product.brand_id} powerHp={product.power_hp} filterType="brand" limit={4} />}

@@ -1,11 +1,11 @@
 import { notFound, permanentRedirect } from 'next/navigation';
 import type { Metadata } from 'next';
-import { createClient } from '@/lib/supabase/server';
 import { Header } from '@/components/Header';
 import { ProductDetail } from '@/components/ProductDetail';
+import { ProductInsights } from '@/components/ProductInsights';
 import { ProductViewTracker } from '@/components/ProductViewTracker';
 import type { Product } from '@/lib/supabase/types';
-import { getBrands } from '@/lib/data';
+import { getBrands, getProduct, getProducts } from '@/lib/data';
 import { brandKey, brandName, formatPrice, modelCode, productIdFromParam, productPath } from '@/lib/catalog';
 import { SITE_URL } from '@/lib/site';
 import { JsonLd, breadcrumbJsonLd, productJsonLd } from '@/lib/seo';
@@ -14,11 +14,12 @@ export const revalidate = 300;
 
 async function loadProduct(param: string): Promise<Product | null> {
   const id = productIdFromParam(param);
-  if (!id) return null;
-  const supabase = await createClient();
-  const { data, error } = await supabase.from('products').select('*').eq('id', id).single();
-  if (error) return null;
-  return data as Product;
+  return id ? getProduct(id) : null;
+}
+
+// Every product page is built ahead and served from the CDN; new products are added on first visit.
+export async function generateStaticParams() {
+  return (await getProducts()).map((p) => ({ id: productPath(p).replace('/products/', '') }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
@@ -61,7 +62,7 @@ export default async function ProductPage({ params }: { params: Promise<{ id: st
   const canonicalPath = productPath(product);
   if (decodeURIComponent(`/products/${id}`) !== canonicalPath) permanentRedirect(canonicalPath);
 
-  const brands = await getBrands();
+  const [brands, products] = await Promise.all([getBrands(), getProducts()]);
   const bKey = brandKey(product, brands);
   const bName = brandName(product, brands);
 
@@ -79,7 +80,9 @@ export default async function ProductPage({ params }: { params: Promise<{ id: st
       <ProductViewTracker product={product} />
       <Header />
       <div className="container mx-auto px-4 pb-4 pt-20 md:pt-28">
-        <ProductDetail product={product} brandName={bName} crumbs={crumbs} />
+        <ProductDetail product={product} brandName={bName} crumbs={crumbs}>
+          <ProductInsights product={product} products={products} brands={brands} />
+        </ProductDetail>
       </div>
     </main>
   );

@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Header } from '@/components/Header';
 import { getAllArticles, formatArabicDate, CATEGORY_LABELS } from '@/lib/articles';
-import { SITE_URL } from '@/lib/site';
+import { OG_IMAGE, SITE_URL } from '@/lib/site';
 import { JsonLd, breadcrumbJsonLd } from '@/lib/seo';
 
 export const metadata: Metadata = {
@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   description:
     'مقالات ألفا إير عن التكييفات في مصر: تكييف كام حصان لأوضتك، إنفرتر ولا عادي، كاريير ولا ميديا، والصيانة. من موزع معتمد لكاريير وميديا.',
   alternates: { canonical: `${SITE_URL}/blog` },
-  openGraph: { url: `${SITE_URL}/blog`, title: 'نصايح ومقالات التكييف | ألفا إير', type: 'website' },
+  openGraph: { url: `${SITE_URL}/blog`, title: 'نصايح ومقالات التكييف | ألفا إير', type: 'website', images: [OG_IMAGE] },
 };
 
 export default function BlogPage() {

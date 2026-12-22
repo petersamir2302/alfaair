@@ -1,6 +1,7 @@
 import { createAdminClient } from '@/lib/supabase/server';
 import { NextRequest, NextResponse } from 'next/server';
 import { timingSafeEqual } from 'crypto';
+import { revalidatePath } from 'next/cache';
 
 /**
  * Price management API.
@@ -133,6 +134,9 @@ export async function PATCH(request: NextRequest) {
         .select('id, name_ar, name_en, cold, hot, inverter, price, price_before');
     })
   );
+
+  // Public pages are cached: rebuild them now so the new prices show at once.
+  revalidatePath('/', 'layout');
 
   const failed = results
     .map((r, i) => ({ id: (updates as PriceUpdate[])[i].id, error: r.error?.message, found: (r.data?.length ?? 0) > 0 }))

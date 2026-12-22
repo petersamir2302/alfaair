@@ -2,6 +2,7 @@
 // Server-only. The API key lives in the ANTHROPIC_API_KEY environment variable (never in this
 // public repository). Without a key the chat button does not appear at all.
 import type { Brand, Product } from '@/lib/supabase/types';
+import { roomSizeFor } from '@/lib/rooms';
 import { CATEGORY_PAGES, brandName, formatHp, isConcealed, modelCode, productPath } from '@/lib/catalog';
 import { HOME_FAQ } from '@/lib/faq';
 import { AREA_PAGES } from '@/lib/areas';
@@ -74,7 +75,8 @@ function productLine(p: Product, brands: Brand[]): string {
   parts.push(p.hot ? 'بارد ساخن' : 'بارد فقط');
   parts.push(p.inverter ? 'انفرتر' : 'عادي (مش انفرتر)');
   if (isConcealed(p)) parts.push('كونسيلد');
-  if (p.coverage_area_sqm) parts.push(`لمساحة حوالي ${p.coverage_area_sqm} م²`);
+  const room = roomSizeFor(p);
+  if (room) parts.push(`لمساحة لحد حوالي ${room.to} م²`);
   if (p.warranty_years) parts.push(`ضمان ${p.warranty_years} سنين`);
   if (p.price) {
     let price = `السعر ${p.price.toLocaleString('en-US')} جنيه`;
@@ -94,6 +96,9 @@ export function assistantCatalog(products: Product[], brands: Brand[]): string {
   const faq = HOME_FAQ.map((f) => `- ${f.q} ${f.a}`).join('\n');
   const pages = [
     '- [كل التكييفات](/products)',
+    '- [جدول أسعار التكييفات](/prices)',
+    '- [حاسبة قدرة التكييف](/calculator)',
+    '- [مين ألفا إير](/about)',
     ...CATEGORY_PAGES.map((c) => `- [${c.titleAr}](/ac/${c.slug})`),
     '- [المناطق اللي بنخدمها](/areas)',
     ...AREA_PAGES.map((a) => `- [${a.titleAr}](/areas/${a.slug})`),

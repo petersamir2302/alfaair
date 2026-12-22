@@ -64,6 +64,9 @@ export const BUSINESS = {
   ],
 } as const;
 
+/** Default share image (Facebook, WhatsApp, X) for pages without a picture of their own. */
+export const OG_IMAGE = { url: '/og-alfa-air.jpg', width: 1200, height: 630, alt: 'تكييفات كاريير وميديا - ألفا إير' };
+
 export function whatsappLink(message: string): string {
   return `https://wa.me/${BUSINESS.whatsapp}?text=${encodeURIComponent(message)}`;
 }

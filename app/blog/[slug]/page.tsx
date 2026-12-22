@@ -5,7 +5,7 @@ import { Header } from '@/components/Header';
 import { FaqSection, faqJsonLd } from '@/components/FaqSection';
 import { getAllArticles, getArticle, formatArabicDate, CATEGORY_LABELS } from '@/lib/articles';
 import { CATEGORY_PAGES } from '@/lib/catalog';
-import { SITE_URL, BUSINESS, whatsappLink } from '@/lib/site';
+import { OG_IMAGE, SITE_URL, BUSINESS, whatsappLink } from '@/lib/site';
 import { JsonLd, breadcrumbJsonLd } from '@/lib/seo';
 
 export const dynamicParams = false;
@@ -30,7 +30,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       description: a.description,
       publishedTime: a.date,
       modifiedTime: a.updated,
-      images: [{ url: `${SITE_URL}/hero-v2.jpeg`, alt: a.title }],
+      images: [{ ...OG_IMAGE, alt: a.title }],
     },
     twitter: { card: 'summary_large_image', title: a.title, description: a.description },
   };
@@ -56,7 +56,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
     dateModified: a.updated,
     inLanguage: 'ar-EG',
     mainEntityOfPage: url,
-    image: `${SITE_URL}/hero-v2.jpeg`,
+    image: `${SITE_URL}${OG_IMAGE.url}`,
     author: { '@type': 'Organization', name: 'ألفا إير Alfa Air', url: SITE_URL },
     publisher: { '@id': `${SITE_URL}/#business` },
   };

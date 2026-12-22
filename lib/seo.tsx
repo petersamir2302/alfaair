@@ -1,6 +1,7 @@
 import type { Brand, Product } from '@/lib/supabase/types';
 import { SITE_URL, BUSINESS } from '@/lib/site';
 import { brandName, modelCode, plainText, productPath } from '@/lib/catalog';
+import { cleanDescription, roomSizeFor } from '@/lib/rooms';
 
 const abs = (u: string | null | undefined) => (!u ? undefined : u.startsWith('http') ? u : `${SITE_URL}${u.startsWith('/') ? '' : '/'}${u}`);
 
@@ -10,11 +11,11 @@ export function businessJsonLd() {
     '@type': ['Store', 'HVACBusiness'],
     '@id': `${SITE_URL}/#business`,
     name: 'Alfa Air',
-    alternateName: ['ألفا إير', 'AlfaAir', 'Alfa Air Egypt'],
+    alternateName: ['ألفا إير', 'الفا اير', 'ألفا إير للتكييفات', 'AlfaAir', 'Alfa Air Egypt'],
     description: 'ألفا إير موزع معتمد لتكييفات كاريير وميديا في مصر: بيع، توصيل، تركيب وصيانة في القاهرة الكبرى.',
     url: SITE_URL,
     logo: `${SITE_URL}/logo-alfa-air-full.png`,
-    image: `${SITE_URL}/hero-v2.jpeg`,
+    image: `${SITE_URL}/og-alfa-air.jpg`,
     telephone: BUSINESS.phone,
     email: BUSINESS.email,
     priceRange: '$$',
@@ -86,6 +87,7 @@ export function productJsonLd(p: Product, brands: Brand[]) {
     { name: 'النوع', value: p.inverter ? 'إنفرتر' : 'عادي' },
     { name: 'التشغيل', value: p.hot ? 'بارد ساخن' : 'بارد فقط' },
     p.warranty_years && { name: 'الضمان', value: `${p.warranty_years} سنوات` },
+    roomSizeFor(p) && { name: 'المساحة المناسبة', value: `لحد حوالي ${roomSizeFor(p)!.to} متر مربع` },
   ].filter(Boolean) as { name: string; value: string }[];
 
   return {
@@ -93,7 +95,7 @@ export function productJsonLd(p: Product, brands: Brand[]) {
     '@type': 'Product',
     name: p.name_ar || p.name_en,
     alternateName: p.name_en && p.name_en !== p.name_ar ? p.name_en : undefined,
-    description: plainText(p.description_ar || p.description_en).slice(0, 5000) || p.name_ar,
+    description: plainText(cleanDescription(p.description_ar || p.description_en)).slice(0, 5000) || p.name_ar,
     image: images,
     sku: model || p.id,
     mpn: model || undefined,
