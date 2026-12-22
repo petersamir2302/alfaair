@@ -6,6 +6,8 @@ import Link from 'next/link';
 import { Phone, Facebook, X } from 'lucide-react';
 import { WhatsAppIcon } from './WhatsAppIcon';
 import { BUSINESS, whatsappLink } from '@/lib/site';
+import { basePath } from '@/lib/locale';
+import { useLanguage } from './LanguageProvider';
 
 export function ContactFAB() {
   const pathname = usePathname();
@@ -15,6 +17,7 @@ export function ContactFAB() {
 }
 
 function FloatingContact({ pathname }: { pathname: string | null }) {
+  const { language } = useLanguage();
   const [isOpen, setIsOpen] = useState(false);
   const [currentIconIndex, setCurrentIconIndex] = useState(0);
   const [isShaking, setIsShaking] = useState(false);
@@ -22,14 +25,14 @@ function FloatingContact({ pathname }: { pathname: string | null }) {
   const iconIntervalRef = useRef<NodeJS.Timeout | null>(null);
 
   // Check if we're on a product detail page (where sticky bottom bar appears)
-  const isProductPage = pathname?.startsWith('/products/');
+  const isProductPage = basePath(pathname ?? '/').startsWith('/products/');
 
   // Adjust bottom position when sticky bar is visible
   // Product pages have their own sticky WhatsApp/order bar on mobile, so the FAB is desktop-only there.
   const bottomClass = isProductPage ? 'hidden md:block md:bottom-8' : 'bottom-6 md:bottom-8';
 
   // Contact information
-  const whatsappUrl = whatsappLink('شفت موقعكم وعايز أسأل عن حاجة');
+  const whatsappUrl = whatsappLink(language === 'ar' ? 'شفت موقعكم وعايز أسأل عن حاجة' : 'Hello, I saw your website and have a question');
   const telUrl = `tel:${BUSINESS.phone}`;
   const facebookUrl = BUSINESS.facebook;
 

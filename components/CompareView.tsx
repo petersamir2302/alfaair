@@ -2,7 +2,8 @@
 
 import { productPath } from '@/lib/catalog';
 
-import Link from 'next/link';
+import Link from './LocalLink';
+import { productText } from '@/lib/descriptions';
 import { cleanDescription, roomSizeFor } from '@/lib/rooms';
 import { Product } from '@/lib/supabase/types';
 import { useLanguage } from './LanguageProvider';
@@ -77,6 +78,10 @@ export function CompareView() {
     { key: 'plasma', label: t('plasma') },
     { key: 'ai', label: t('ai') },
   ];
+
+  // Saved products carry no text, so the reviewed one is used; it is short enough for a table cell.
+  const describe = (product: Product) =>
+    productText(product, language)?.paragraphs[0] || cleanDescription(language === 'ar' ? product.description_ar : product.description_en);
 
   // Map feature keys to product properties
   const getFeatureValue = (product: Product, featureKey: string): boolean => {
@@ -321,7 +326,7 @@ export function CompareView() {
                 </td>
                 {compareItems.map((product) => (
                   <td key={product.id} className="px-3 md:px-6 py-4 text-center text-slate-900 text-sm leading-relaxed">
-                    {cleanDescription(language === 'ar' ? product.description_ar : product.description_en) || (
+                    {describe(product) || (
                       <span className="text-slate-400">-</span>
                     )}
                   </td>

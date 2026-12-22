@@ -1,10 +1,11 @@
 import { SectionHeading } from './SectionHeading';
 import type { FaqItem } from '@/lib/faq';
 
-export function FaqSection({ items, title = 'أسئلة بتتسأل كتير' }: { items: FaqItem[]; title?: string }) {
+export function FaqSection({ items, title, lang = 'ar' }: { items: FaqItem[]; title?: string; lang?: 'ar' | 'en' }) {
+  const ar = lang === 'ar';
   return (
     <section data-reveal id="faq" className="mb-10 md:mb-16">
-      <SectionHeading eyebrow="قبل ما تشتري" title={title} />
+      <SectionHeading eyebrow={ar ? 'قبل ما تشتري' : 'Before you buy'} title={title ?? (ar ? 'أسئلة بتتسأل كتير' : 'Frequently asked questions')} />
       <div className="mx-auto grid max-w-4xl gap-3">
         {items.map((f) => (
           <details key={f.q} className="glass-light group rounded-2xl px-4 py-3 transition open:ring-2 open:ring-sky-300 md:px-6 md:py-4">

@@ -2,10 +2,13 @@ import type { Brand, Product } from '@/lib/supabase/types';
 import { SITE_URL, BUSINESS } from '@/lib/site';
 import { brandName, modelCode, plainText, productPath } from '@/lib/catalog';
 import { cleanDescription, roomSizeFor } from '@/lib/rooms';
+import { absoluteUrl, type Lang } from '@/lib/locale';
+import { specFor, specRows } from '@/lib/specs';
 
 const abs = (u: string | null | undefined) => (!u ? undefined : u.startsWith('http') ? u : `${SITE_URL}${u.startsWith('/') ? '' : '/'}${u}`);
 
-export function businessJsonLd() {
+export function businessJsonLd(lang: Lang = 'ar') {
+  const ar = lang === 'ar';
   return {
     '@context': 'https://schema.org',
     '@type': ['Store', 'HVACBusiness'],
@@ -13,9 +16,12 @@ export function businessJsonLd() {
     name: 'Alfa Air',
     // "Alpha Air" is how many people type the name (Search Console, Dec 2026).
     alternateName: ['ألفا إير', 'الفا اير', 'ألفا إير للتكييفات', 'AlfaAir', 'Alpha Air', 'Alfa Air Egypt'],
-    description: 'ألفا إير موزع معتمد لتكييفات كاريير وميديا في مصر: بيع، توصيل، تركيب وصيانة في القاهرة الكبرى.',
-    disambiguatingDescription:
-      'شركة تكييفات في عين شمس الشرقية بالقاهرة، موقعها الوحيد alfaair.net. مش تابعة لأي شركة تانية اسمها قريب في مصر أو برّه.',
+    description: ar
+      ? 'ألفا إير موزع معتمد لتكييفات كاريير وميديا في مصر: بيع، توصيل، تركيب وصيانة في القاهرة الكبرى.'
+      : 'Authorized Carrier and Midea air conditioner distributor in Egypt: sales, delivery, installation and maintenance across Greater Cairo.',
+    disambiguatingDescription: ar
+      ? 'شركة تكييفات في عين شمس الشرقية بالقاهرة، موقعها الوحيد alfaair.net. مش تابعة لأي شركة تانية اسمها قريب في مصر أو برّه.'
+      : 'Air conditioning company in Ain Shams East, Cairo. Its only website is alfaair.net, and it is not affiliated with other companies with a similar name.',
     url: SITE_URL,
     logo: `${SITE_URL}/brand/alfa-air-logo.png`,
     image: `${SITE_URL}/og-alfa-air.jpg`,
@@ -25,9 +31,9 @@ export function businessJsonLd() {
     currenciesAccepted: 'EGP',
     address: {
       '@type': 'PostalAddress',
-      streetAddress: BUSINESS.streetAr,
-      addressLocality: 'عين شمس',
-      addressRegion: 'القاهرة',
+      streetAddress: ar ? BUSINESS.streetAr : BUSINESS.streetEn,
+      addressLocality: ar ? 'عين شمس' : 'Ain Shams',
+      addressRegion: ar ? 'القاهرة' : 'Cairo',
       postalCode: BUSINESS.postalCode,
       addressCountry: 'EG',
     },
@@ -53,9 +59,9 @@ export function businessJsonLd() {
       'Air conditioner installation',
     ],
     makesOffer: [
-      { name: 'تركيب التكييفات', path: '/ac-installation' },
-      { name: 'صيانة وغسيل وإصلاح التكييفات', path: '/ac-maintenance' },
-    ].map((s) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: s.name, url: `${SITE_URL}${s.path}` } })),
+      { name: ar ? 'تركيب التكييفات' : 'Air conditioner installation', path: '/ac-installation' },
+      { name: ar ? 'صيانة وغسيل وإصلاح التكييفات' : 'Air conditioner cleaning, maintenance and repair', path: '/ac-maintenance' },
+    ].map((s) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: s.name, url: absoluteUrl(s.path, lang) } })),
     brand: [
       { '@type': 'Brand', name: 'Carrier' },
       { '@type': 'Brand', name: 'Midea' },
@@ -68,13 +74,13 @@ export function businessJsonLd() {
   };
 }
 
-function offerFor(p: Product) {
+function offerFor(p: Product, lang: Lang) {
   if (!p.price) return undefined;
   const validUntil = new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString().split('T')[0];
   const inStock = p.inventory === null || p.inventory === undefined || p.inventory > 0;
   return {
     '@type': 'Offer',
-    url: `${SITE_URL}${productPath(p)}`,
+    url: absoluteUrl(productPath(p), lang),
     priceCurrency: 'EGP',
     price: p.price,
     priceValidUntil: validUntil,
@@ -85,35 +91,40 @@ function offerFor(p: Product) {
   };
 }
 
-export function productJsonLd(p: Product, brands: Brand[]) {
+export function productJsonLd(p: Product, brands: Brand[], lang: Lang = 'ar') {
+  const ar = lang === 'ar';
   const images = (p.images && p.images.length ? p.images : p.image_url ? [p.image_url] : []).map(abs).filter(Boolean);
   const brand = brandName(p, brands, 'en');
   const model = modelCode(p);
+  const room = roomSizeFor(p);
+  const spec = specFor(p);
   const props = [
-    p.power_hp && { name: 'القدرة', value: `${p.power_hp} حصان` },
-    { name: 'النوع', value: p.inverter ? 'إنفرتر' : 'عادي' },
-    { name: 'التشغيل', value: p.hot ? 'بارد ساخن' : 'بارد فقط' },
-    p.warranty_years && { name: 'الضمان', value: `${p.warranty_years} سنوات` },
-    roomSizeFor(p) && { name: 'المساحة المناسبة', value: `لحد حوالي ${roomSizeFor(p)!.to} متر مربع` },
+    p.power_hp && { name: ar ? 'القدرة' : 'Capacity', value: ar ? `${p.power_hp} حصان` : `${p.power_hp} HP` },
+    { name: ar ? 'النوع' : 'Type', value: p.inverter ? (ar ? 'إنفرتر' : 'Inverter') : ar ? 'عادي' : 'Fixed speed' },
+    { name: ar ? 'التشغيل' : 'Mode', value: p.hot ? (ar ? 'بارد ساخن' : 'Cool and heat') : ar ? 'بارد فقط' : 'Cool only' },
+    p.warranty_years && { name: ar ? 'الضمان' : 'Warranty', value: ar ? `${p.warranty_years} سنوات` : `${p.warranty_years} years` },
+    room && { name: ar ? 'المساحة المناسبة' : 'Room size', value: ar ? `لحد حوالي ${room.to} متر مربع` : `Up to about ${room.to} m²` },
+    ...(spec ? specRows(spec, lang).map(([name, value]) => ({ name, value })) : []),
   ].filter(Boolean) as { name: string; value: string }[];
 
   return {
     '@context': 'https://schema.org',
     '@type': 'Product',
-    name: p.name_ar || p.name_en,
-    alternateName: p.name_en && p.name_en !== p.name_ar ? p.name_en : undefined,
-    description: plainText(cleanDescription(p.description_ar || p.description_en)).slice(0, 5000) || p.name_ar,
+    name: (ar ? p.name_ar : p.name_en) || p.name_ar || p.name_en,
+    alternateName: p.name_en && p.name_en !== p.name_ar ? (ar ? p.name_en : p.name_ar) : undefined,
+    url: absoluteUrl(productPath(p), lang),
+    description: plainText(cleanDescription((ar ? p.description_ar : p.description_en) || p.description_ar || p.description_en)).slice(0, 5000) || p.name_ar,
     image: images,
     sku: model || p.id,
     mpn: model || undefined,
     brand: brand ? { '@type': 'Brand', name: brand } : undefined,
     category: 'Air Conditioners',
     additionalProperty: props.map((x) => ({ '@type': 'PropertyValue', ...x })),
-    offers: offerFor(p),
+    offers: offerFor(p, lang),
   };
 }
 
-export function itemListJsonLd(products: Product[], name: string) {
+export function itemListJsonLd(products: Product[], name: string, lang: Lang = 'ar') {
   return {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
@@ -122,13 +133,13 @@ export function itemListJsonLd(products: Product[], name: string) {
     itemListElement: products.map((p, i) => ({
       '@type': 'ListItem',
       position: i + 1,
-      url: `${SITE_URL}${productPath(p)}`,
-      name: p.name_ar || p.name_en,
+      url: absoluteUrl(productPath(p), lang),
+      name: (lang === 'ar' ? p.name_ar : p.name_en) || p.name_ar,
     })),
   };
 }
 
-export function breadcrumbJsonLd(items: { name: string; path: string }[]) {
+export function breadcrumbJsonLd(items: { name: string; path: string }[], lang: Lang = 'ar') {
   return {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
@@ -136,7 +147,7 @@ export function breadcrumbJsonLd(items: { name: string; path: string }[]) {
       '@type': 'ListItem',
       position: i + 1,
       name: it.name,
-      item: `${SITE_URL}${it.path}`,
+      item: absoluteUrl(it.path, lang),
     })),
   };
 }

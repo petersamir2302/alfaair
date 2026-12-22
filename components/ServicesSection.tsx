@@ -5,7 +5,7 @@ import { useLanguage } from './LanguageProvider';
 import { getTranslation } from '@/lib/i18n';
 import { Wrench, Settings, Toolbox, Building2 } from 'lucide-react';
 import Image from 'next/image';
-import Link from 'next/link';
+import Link from './LocalLink';
 
 export function ServicesSection() {
   const { language } = useLanguage();

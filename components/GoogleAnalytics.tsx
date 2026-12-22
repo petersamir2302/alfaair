@@ -5,11 +5,7 @@ const GA4_MEASUREMENT_ID = 'G-L62Q4G46RP';
 export function GoogleAnalytics() {
   return (
     <>
-      {/* Google tag (gtag.js) */}
-      <Script
-        src={`https://www.googletagmanager.com/gtag/js?id=${GA4_MEASUREMENT_ID}`}
-        strategy="afterInteractive"
-      />
+      {/* Events queue up in dataLayer from the start; Google's script reads them when it arrives. */}
       <Script
         id="google-analytics"
         strategy="afterInteractive"
@@ -22,7 +18,8 @@ export function GoogleAnalytics() {
           `,
         }}
       />
+      {/* 300 KB of tracking code must not compete with the photos and prices, so it loads last. */}
+      <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA4_MEASUREMENT_ID}`} strategy="lazyOnload" />
     </>
   );
 }
-

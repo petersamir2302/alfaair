@@ -1,6 +1,6 @@
 'use client';
 
-import Link from 'next/link';
+import Link from './LocalLink';
 import { useLanguage } from './LanguageProvider';
 import { useFavorites } from './FavoriteProvider';
 import { ArrowLeft, Trash2, Heart } from 'lucide-react';

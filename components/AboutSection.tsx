@@ -3,7 +3,7 @@
 import { useLanguage } from './LanguageProvider';
 import { getTranslation } from '@/lib/i18n';
 import Image from 'next/image';
-import Link from 'next/link';
+import Link from './LocalLink';
 
 export function AboutSection() {
   const { language } = useLanguage();

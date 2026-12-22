@@ -51,3 +51,51 @@ export const HOME_FAQ: FaqItem[] = [
     a: 'ممكن تضيف التكييف للسلة وتكمّل الطلب من الموقع، أو تدوس "اطلب واتساب" على أي منتج وهتوصلنا رسالة فيها اسم الموديل والسعر.',
   },
 ];
+
+/** Same answers in English. Keep the facts identical to HOME_FAQ. */
+export const HOME_FAQ_EN: FaqItem[] = [
+  {
+    q: 'Is Alfa Air an authorized distributor?',
+    a: 'Yes. Alfa Air is an authorized Carrier and Midea distributor in Egypt, and every unit is original with the official agent warranty.',
+  },
+  {
+    q: 'Why are your prices lower than the big stores?',
+    a: 'We buy directly from the agent and our costs are lower than the big retail chains. We keep updating prices with the market and the current discounts.',
+  },
+  {
+    q: 'Does the price include delivery and installation?',
+    a: 'The price shown is for the unit. Delivery and installation cost EGP 700 to 2,000 depending on capacity and location, and we tell you the exact figure on WhatsApp or by phone before you confirm.',
+  },
+  {
+    q: 'Where do you deliver?',
+    a: 'We deliver and install across Greater Cairo: New Cairo (Fifth and Sixth Settlement), the New Administrative Capital, Nasr City, Ain Shams, Heliopolis, Madinaty, El Shorouk, El Obour, Maadi, Giza, 6th of October City and Sheikh Zayed. If your area is not listed, call us and we’ll check.',
+  },
+  {
+    q: 'What are your working hours?',
+    a: 'We are open every day from 9 AM to midnight, and WhatsApp and phone are answered during the same hours.',
+  },
+  {
+    q: 'Where are you located?',
+    a: 'Our office is at 35 Sedky St, off El Zahraa St, Ain Shams East, Cairo.',
+  },
+  {
+    q: 'How long is the warranty?',
+    a: 'Units carry the official Carrier or Midea agent warranty; most models have 5 years on the unit.',
+  },
+  {
+    q: 'How much horsepower do I need?',
+    a: 'As a rough guide: 1.5 HP for a room up to about 16 m², 2.25 HP up to about 24 m², and 3 HP up to about 32 m². Sun and the number of people make a difference, so send us the area and we’ll recommend a size.',
+  },
+  {
+    q: 'Where can I buy a Carrier or Midea air conditioner in Cairo?',
+    a: 'From an authorized distributor that publishes its prices, installs and services. Alfa Air is authorized for both brands in Ain Shams East, Cairo. Every price is on alfaair.net, and the sales number is 01288215167.',
+  },
+  {
+    q: 'Do you install and service, or only sell?',
+    a: 'Both. We sell, deliver and install, and we clean, service and repair units in Greater Cairo. The service number is 01020246047.',
+  },
+  {
+    q: 'How do I order?',
+    a: 'Add the unit to your cart and complete the order on the website, or press the WhatsApp button on any product and we’ll receive a message with the model and price.',
+  },
+];

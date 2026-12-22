@@ -4,17 +4,16 @@ import { productPath } from '@/lib/catalog';
 
 import { useState } from 'react';
 import { ProductImage } from './ProductImage';
-import Link from 'next/link';
+import Link, { useLocalPush } from './LocalLink';
 import { useCart } from './CartProvider';
 import { useLanguage } from './LanguageProvider';
 import { getTranslation } from '@/lib/i18n';
 import { X, Plus, Minus, ShoppingCart, ArrowRight } from 'lucide-react';
-import { useRouter } from 'next/navigation';
 
 export function CartDrawer() {
   const { language } = useLanguage();
   const t = (key: keyof typeof import('@/lib/i18n').translations.ar) => getTranslation(language, key);
-  const router = useRouter();
+  const push = useLocalPush();
   const {
     cartItems,
     removeFromCart,
@@ -28,7 +27,7 @@ export function CartDrawer() {
 
   const handleCheckout = () => {
     closeCart();
-    router.push('/cart');
+    push('/cart');
   };
 
   if (!isCartOpen) return null;

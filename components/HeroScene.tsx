@@ -1,7 +1,7 @@
 'use client';
 
 import Image from 'next/image';
-import Link from 'next/link';
+import Link from './LocalLink';
 import { useEffect, useState } from 'react';
 
 // 24 px copies of the two photos, shown for the moment before the real ones arrive.
@@ -37,7 +37,7 @@ export function HeroScene({ ar }: { ar: boolean }) {
       <div className="hero-stage">
         {rooms.map((r, i) => (
           <div key={r.src} className={`hero-room ${r.cls}`}>
-            <Image src={r.src} alt={r.alt} fill sizes="(max-width: 767px) 170vw, (max-width: 1300px) 125vw, 1600px" placeholder="blur" blurDataURL={r.blur} priority={i === 0} loading={i === 0 ? undefined : 'lazy'} className="object-cover" />
+            <Image src={r.src} alt={r.alt} fill sizes="(max-width: 767px) 170vw, (max-width: 1300px) 125vw, 1600px" placeholder="blur" blurDataURL={r.blur} priority={i === 0} fetchPriority={i === 0 ? 'high' : 'auto'} loading={i === 0 ? undefined : 'lazy'} className="object-cover" />
             {air && <video className="hero-air" src="/brand/cold-air.mp4" autoPlay muted loop playsInline aria-hidden tabIndex={-1} />}
           </div>
         ))}

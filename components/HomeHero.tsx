@@ -1,6 +1,6 @@
 'use client';
 
-import Link from 'next/link';
+import Link from './LocalLink';
 import { ShieldCheck, BadgeCheck, Truck, Users, ArrowLeft } from 'lucide-react';
 import { useLanguage } from './LanguageProvider';
 import { WhatsAppIcon } from './WhatsAppIcon';

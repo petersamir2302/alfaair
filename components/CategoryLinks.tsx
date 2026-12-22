@@ -1,10 +1,10 @@
-import Link from 'next/link';
+import Link from './LocalLink';
 import { MAIN_CATEGORIES } from '@/lib/catalog';
 
 /** Internal links to the SEO landing pages (/ac/<slug>). Server component. `light` = on a light background. */
-export function CategoryLinks({ current, title, light = false }: { current?: string; title?: string; light?: boolean }) {
+export function CategoryLinks({ current, title, light = false, lang = 'ar' }: { current?: string; title?: string; light?: boolean; lang?: 'ar' | 'en' }) {
   return (
-    <section data-reveal dir="rtl" lang="ar" className="mb-8 md:mb-12">
+    <section data-reveal className="mb-8 md:mb-12">
       {title && <h2 className="mb-3 text-lg font-black text-white drop-shadow md:text-2xl">{title}</h2>}
       <div className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1 md:flex-wrap">
         {MAIN_CATEGORIES.map((c) => (
@@ -20,7 +20,7 @@ export function CategoryLinks({ current, title, light = false }: { current?: str
                   : 'border-sky-300/30 bg-white/10 text-sky-50 hover:-translate-y-0.5 hover:bg-white hover:text-[#12355c]'
             }`}
           >
-            {c.shortAr}
+            {lang === 'ar' ? c.shortAr : c.shortEn}
           </Link>
         ))}
       </div>

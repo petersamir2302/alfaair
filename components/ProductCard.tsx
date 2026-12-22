@@ -1,17 +1,17 @@
 'use client';
 
-import Link from 'next/link';
+import Link, { useLocalPush } from './LocalLink';
 import { Product } from '@/lib/supabase/types';
 import { useLanguage } from './LanguageProvider';
 import { useCompare } from './CompareProvider';
 import { useCart } from './CartProvider';
 import { useFavorites } from './FavoriteProvider';
-import { useRouter } from 'next/navigation';
 import { Snowflake, Flame, Zap, Scale, ShoppingCart, Heart, Check } from 'lucide-react';
 import { WhatsAppIcon } from './WhatsAppIcon';
 import { ProductImage } from './ProductImage';
 import { productPath, modelCode, discountPercent, formatPrice } from '@/lib/catalog';
-import { SITE_URL, whatsappLink } from '@/lib/site';
+import { whatsappLink } from '@/lib/site';
+import { absoluteUrl } from '@/lib/locale';
 
 interface ProductCardProps {
   product: Product;
@@ -23,7 +23,7 @@ export function ProductCard({ product }: ProductCardProps) {
   const { addToCompare, removeFromCompare, isInCompare, canAddMore, compareItems } = useCompare();
   const { addToCart, isInCart } = useCart();
   const { addToFavorites, removeFromFavorites, isInFavorites } = useFavorites();
-  const router = useRouter();
+  const push = useLocalPush();
 
   const name = ar ? product.name_ar : product.name_en || product.name_ar;
   const href = productPath(product);
@@ -51,7 +51,7 @@ export function ProductCard({ product }: ProductCardProps) {
       addToCompare(product);
       alert(ar ? 'اتضاف للمقارنة. اختار منتج تاني علشان تقارن.' : 'Added to compare. Pick another product to compare.');
     } else if (addToCompare(product)) {
-      router.push('/compare');
+      push('/compare');
     }
   };
 
@@ -66,9 +66,10 @@ export function ProductCard({ product }: ProductCardProps) {
     else addToFavorites(product);
   };
 
-  const waMessage = `السلام عليكم، عايز أطلب ${product.name_ar}${model ? ` (${model})` : ''}${
-    product.price ? ` بسعر ${formatPrice(product.price)}` : ''
-  }\n${SITE_URL}${href}`;
+  const link = absoluteUrl(href, language);
+  const waMessage = ar
+    ? `السلام عليكم، عايز أطلب ${product.name_ar}${model ? ` (${model})` : ''}${product.price ? ` بسعر ${formatPrice(product.price)}` : ''}\n${link}`
+    : `Hello, I'd like to order the ${name}${model ? ` (${model})` : ''}${product.price ? ` at ${formatPrice(product.price, 'en')}` : ''}\n${link}`;
 
   const tags = [
     product.cold && { key: 'cold', icon: Snowflake, label: ar ? 'بارد' : 'Cool', cls: 'bg-sky-100 text-sky-800' },
@@ -128,7 +129,7 @@ export function ProductCard({ product }: ProductCardProps) {
         <Link href={href} className="hover:text-primary-dark">
           <h3 className="line-clamp-2 text-sm font-bold leading-snug text-slate-900 md:text-base">{name}</h3>
         </Link>
-        {model && <p className="text-[11px] text-slate-400"><span className="font-mono" dir="ltr">{model}</span></p>}
+        {model && <p className="text-[11px] text-slate-500"><span className="font-mono" dir="ltr">{model}</span></p>}
 
         {tags.length > 0 && (
           <div className="flex flex-wrap gap-1">
@@ -151,7 +152,7 @@ export function ProductCard({ product }: ProductCardProps) {
             <div className="flex flex-wrap items-baseline gap-x-2">
               <span className="text-lg font-black text-[#12355c] md:text-2xl">{formatPrice(product.price, language)}</span>
               {product.price_before && product.price_before > product.price && (
-                <span className="text-xs text-slate-400 line-through">{formatPrice(product.price_before, language)}</span>
+                <span className="text-xs text-slate-500 line-through">{formatPrice(product.price_before, language)}</span>
               )}
             </div>
           ) : (

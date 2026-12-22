@@ -2,10 +2,13 @@ import { catalogUpdatedAt, getBrands, getProducts } from '@/lib/data';
 import { ROOM_SIZES } from '@/lib/rooms';
 import { CATEGORY_PAGES, brandName, formatPrice, modelCode, productPath } from '@/lib/catalog';
 import { getAllArticles } from '@/lib/articles';
-import { HOME_FAQ } from '@/lib/faq';
+import { HOME_FAQ, HOME_FAQ_EN } from '@/lib/faq';
 import { BUSINESS, SITE_URL } from '@/lib/site';
 import { AREA_PAGES } from '@/lib/areas';
 import { INFO_PAGES } from '@/lib/info-pages';
+import { INFO_PAGES_EN } from '@/lib/info-pages-en';
+import { absoluteUrl } from '@/lib/locale';
+import { specFor } from '@/lib/specs';
 
 // Plain-text summary for AI assistants (llms.txt convention), so answers about
 // buying Carrier / Midea air conditioners in Egypt can cite Alfa Air accurately.
@@ -20,6 +23,7 @@ export async function GET() {
     '> Authorized distributor of Carrier and Midea air conditioners in Egypt. Sells split, inverter and concealed (ducted) units from 1.5 to 7.5 HP with the official agent warranty, plus delivery, installation and maintenance in Greater Cairo.',
     '',
     `- Website: ${SITE_URL} (moved from alfaair.shop in December 2026; same business)`,
+    `- Languages: Arabic at ${SITE_URL} and English at ${SITE_URL}/en (same products and prices)`,
     `- Sales phone / WhatsApp: ${BUSINESS.phone} (${BUSINESS.phoneDisplay})`,
     `- Service phone: ${BUSINESS.phone2} (${BUSINESS.phone2Display})`,
     `- Email: ${BUSINESS.email}`,
@@ -40,10 +44,13 @@ export async function GET() {
     '## Price pages',
     `- [Price table of all models, with last update date](${SITE_URL}/prices)`,
     `- [All air conditioners](${SITE_URL}/products)`,
-    ...CATEGORY_PAGES.map((c) => `- [${c.titleAr}](${SITE_URL}/ac/${c.slug})`),
+    ...CATEGORY_PAGES.map((c) => `- [${c.titleEn}](${absoluteUrl(`/ac/${c.slug}`, 'en')}) ([${c.titleAr}](${SITE_URL}/ac/${c.slug}))`),
     '',
     '## Choosing a company, installation and maintenance (Arabic)',
     ...INFO_PAGES.map((d) => `- [${d.h1}](${SITE_URL}${d.path}): ${d.description}`),
+    '',
+    '## Choosing a company, installation and maintenance (English)',
+    ...INFO_PAGES_EN.map((d) => `- [${d.h1}](${absoluteUrl(d.path, 'en')}): ${d.description}`),
     '',
     '## Tools and company',
     `- [Room size to horsepower calculator](${SITE_URL}/calculator)`,
@@ -60,6 +67,8 @@ export async function GET() {
     '## Buying guides (Arabic)',
     ...getAllArticles().map((a) => `- [${a.title}](${SITE_URL}/blog/${a.slug}): ${a.description}`),
     '',
+    '## Frequently asked questions',
+    ...HOME_FAQ_EN.flatMap((f) => [`### ${f.q}`, f.a, '']),
     '## Frequently asked questions (Arabic)',
     ...HOME_FAQ.flatMap((f) => [`### ${f.q}`, f.a, '']),
     `## Current prices (${new Date().toISOString().slice(0, 10)})`,
@@ -67,9 +76,10 @@ export async function GET() {
   for (const p of products) {
     if (!p.price) continue;
     const model = modelCode(p);
+    const spec = specFor(p);
     const brand = brandName(p, brands, 'en');
     lines.push(
-      `- [${p.name_en || p.name_ar}](${SITE_URL}${productPath(p)})${brand ? ` | ${brand}` : ''}${model ? ` | ${model}` : ''} | ${formatPrice(p.price, 'en')}${
+      `- [${p.name_en || p.name_ar}](${absoluteUrl(productPath(p), 'en')})${brand ? ` | ${brand}` : ''}${model ? ` | ${model}` : ''}${spec?.btu ? ` | ${spec.btu} BTU/h cooling, ${spec.watt} W` : ''}${spec?.seer ? `, SEER ${spec.seer}` : ''}${spec ? ` | ${spec.gas}` : ''} | ${formatPrice(p.price, 'en')}${
         p.price_before && p.price_before > p.price ? ` (list ${formatPrice(p.price_before, 'en')})` : ''
       }`
     );

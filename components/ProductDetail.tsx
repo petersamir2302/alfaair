@@ -1,36 +1,60 @@
 'use client';
 
-import Link from 'next/link';
+import Link, { useLocalPush } from './LocalLink';
 import { useState, type ReactNode } from 'react';
 import { Product } from '@/lib/supabase/types';
 import { useLanguage } from './LanguageProvider';
 import { useCompare } from './CompareProvider';
 import { useCart } from './CartProvider';
 import { useFavorites } from './FavoriteProvider';
-import { useRouter } from 'next/navigation';
 import { Check, Scale, ShoppingCart, Plus, Minus, Heart, ShieldCheck, Truck, BadgeCheck, Phone } from 'lucide-react';
-import { SimilarProducts } from './SimilarProducts';
+import { ListenButton } from './ListenButton';
+import { ProductCard } from './ProductCard';
 import { WhatsAppIcon } from './WhatsAppIcon';
 import { ProductImage } from './ProductImage';
 import { discountPercent, formatPrice, modelCode, productPath } from '@/lib/catalog';
-import { BUSINESS, SITE_URL, whatsappLink } from '@/lib/site';
+import { BUSINESS, whatsappLink } from '@/lib/site';
+import { absoluteUrl } from '@/lib/locale';
+import type { ProductText } from '@/lib/descriptions';
 import { cleanDescription, roomSizeFor } from '@/lib/rooms';
 
 interface ProductDetailProps {
   product: Product;
   brandName?: string | null;
   crumbs?: { name: string; path: string }[];
+  /** Reviewed description; without it the text stored for the product is shown. */
+  text?: ProductText | null;
+  /** Figures from the maker's catalogue, label and value. */
+  officialSpecs?: [string, string][];
+  /** What the listen button reads. */
+  speech?: string;
+  sameBrand?: Product[];
+  sameHp?: Product[];
   /** Server-rendered extra sections (price comparison, room size, FAQ). */
   children?: ReactNode;
 }
 
-export function ProductDetail({ product, brandName, crumbs = [], children }: ProductDetailProps) {
+function MoreProducts({ title, products }: { title: string; products: Product[] }) {
+  if (!products.length) return null;
+  return (
+    <section className="mt-8">
+      <h2 className="mb-4 text-xl font-extrabold text-slate-900 md:text-2xl">{title}</h2>
+      <div className="grid grid-cols-2 gap-3 md:gap-5 lg:grid-cols-4">
+        {products.map((p) => <ProductCard key={p.id} product={p} />)}
+      </div>
+    </section>
+  );
+}
+
+const COLORS: Record<string, [ar: string, en: string]> = { white: ['أبيض', 'White'], ابيض: ['أبيض', 'White'], أبيض: ['أبيض', 'White'] };
+
+export function ProductDetail({ product, brandName, crumbs = [], text, officialSpecs = [], speech, sameBrand = [], sameHp = [], children }: ProductDetailProps) {
   const { language } = useLanguage();
   const ar = language === 'ar';
   const { addToCompare, removeFromCompare, isInCompare, canAddMore, compareItems } = useCompare();
   const { addToCart, isInCart } = useCart();
   const { addToFavorites, removeFromFavorites, isInFavorites } = useFavorites();
-  const router = useRouter();
+  const push = useLocalPush();
   const [selected, setSelected] = useState(0);
   const [quantity, setQuantity] = useState(1);
 
@@ -50,9 +74,10 @@ export function ProductDetail({ product, brandName, crumbs = [], children }: Pro
   const images = product.images && product.images.length > 0 ? product.images : product.image_url ? [product.image_url] : [];
   const image = images[selected] || images[0];
 
-  const waMessage = `السلام عليكم، عايز أطلب ${product.name_ar}${model ? ` (${model})` : ''}${
-    product.price ? ` بسعر ${formatPrice(product.price)}` : ''
-  }${quantity > 1 ? ` - عدد ${quantity}` : ''}\n${SITE_URL}${productPath(product)}`;
+  const link = absoluteUrl(productPath(product), language);
+  const waMessage = ar
+    ? `السلام عليكم، عايز أطلب ${product.name_ar}${model ? ` (${model})` : ''}${product.price ? ` بسعر ${formatPrice(product.price)}` : ''}${quantity > 1 ? ` - عدد ${quantity}` : ''}\n${link}`
+    : `Hello, I'd like to order the ${name}${model ? ` (${model})` : ''}${product.price ? ` at ${formatPrice(product.price, 'en')}` : ''}${quantity > 1 ? `, quantity ${quantity}` : ''}\n${link}`;
 
   const handleCompare = () => {
     if (inCompare) return removeFromCompare(product.id);
@@ -60,7 +85,7 @@ export function ProductDetail({ product, brandName, crumbs = [], children }: Pro
     if (compareItems.length === 0) {
       addToCompare(product);
       alert(ar ? 'اتضاف للمقارنة. اختار منتج تاني علشان تقارن.' : 'Added. Pick another product to compare.');
-    } else if (addToCompare(product)) router.push('/compare');
+    } else if (addToCompare(product)) push('/compare');
   };
 
   const handleAddToCart = () => {
@@ -76,14 +101,14 @@ export function ProductDetail({ product, brandName, crumbs = [], children }: Pro
     [ar ? 'التشغيل' : 'Mode', product.hot ? (ar ? 'بارد ساخن' : 'Cool / Heat') : ar ? 'بارد فقط' : 'Cool only'],
     [ar ? 'النوع' : 'Type', product.inverter ? (ar ? 'إنفرتر' : 'Inverter') : ar ? 'عادي (ثابت السرعة)' : 'Fixed speed'],
     product.warranty_years ? [ar ? 'الضمان' : 'Warranty', `${product.warranty_years} ${ar ? 'سنوات' : 'years'}`] : null,
-    product.color ? [ar ? 'اللون' : 'Color', product.color] : null,
+    product.color ? [ar ? 'اللون' : 'Color', COLORS[product.color.trim().toLowerCase()]?.[ar ? 0 : 1] ?? product.color] : null,
     room ? [ar ? 'المساحة المناسبة' : 'Room size', ar ? `لحد حوالي ${room.to} متر مربع` : `Up to about ${room.to} m²`] : null,
   ].filter(Boolean) as [string, string][];
 
   const extras = [
-    product.smart && (ar ? 'واي فاي / سمارت' : 'Smart / Wi-Fi'),
+    product.smart && (ar ? 'واي فاي وتطبيق موبايل' : 'Wi-Fi and phone app'),
     product.digital_screen && (ar ? 'شاشة ديجيتال' : 'Digital display'),
-    product.plasma && (ar ? 'بلازما لتنقية الهوا' : 'Plasma air purifier'),
+    product.plasma && (ar ? 'أيونايزر لتنقية الهوا' : 'Ionizer air purifier'),
     product.ai && (ar ? 'ذكاء اصطناعي AI' : 'AI'),
   ].filter(Boolean) as string[];
 
@@ -107,7 +132,7 @@ export function ProductDetail({ product, brandName, crumbs = [], children }: Pro
       <div className="grid gap-5 rounded-3xl border border-slate-200 bg-white p-4 shadow-sm md:grid-cols-2 md:gap-10 md:p-8">
         <div>
           <div className="product-stage relative aspect-[4/3] w-full overflow-hidden rounded-2xl ring-1 ring-sky-100">
-            <ProductImage src={image} alt={name} fill priority sizes="(max-width: 768px) 100vw, 50vw" className="product-img object-contain p-3 md:p-5" iconClassName="h-16 w-16" />
+            <ProductImage src={image} alt={name} fill priority fetchPriority="high" sizes="(max-width: 768px) 100vw, 50vw" className="product-img object-contain p-3 md:p-5" iconClassName="h-16 w-16" />
             {discount && discount >= 3 && !isSoldOut && (
               <span className="absolute right-3 top-3 rounded-full bg-red-600 px-3 py-1 text-sm font-bold text-white">
                 {ar ? `خصم ${discount}%` : `-${discount}%`}
@@ -144,7 +169,7 @@ export function ProductDetail({ product, brandName, crumbs = [], children }: Pro
               <>
                 <div className="flex flex-wrap items-baseline gap-x-3">
                   <span className="text-3xl font-extrabold text-slate-900">{formatPrice(product.price, language)}</span>
-                  {saving > 0 && <span className="text-base text-slate-400 line-through">{formatPrice(product.price_before!, language)}</span>}
+                  {saving > 0 && <span className="text-base text-slate-500 line-through">{formatPrice(product.price_before!, language)}</span>}
                 </div>
                 {saving > 0 && (
                   <p className="mt-1 text-sm font-bold text-emerald-700">
@@ -210,7 +235,10 @@ export function ProductDetail({ product, brandName, crumbs = [], children }: Pro
             <li className="flex items-center gap-2"><Truck className="h-5 w-5 text-emerald-600" /> {ar ? 'توصيل وتركيب في القاهرة الكبرى' : 'Delivery & installation in Greater Cairo'}</li>
           </ul>
 
-          <h2 className="mb-2 font-extrabold text-slate-900">{ar ? 'المواصفات' : 'Specifications'}</h2>
+          <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+            <h2 className="font-extrabold text-slate-900">{ar ? 'المواصفات' : 'Specifications'}</h2>
+            {speech && <ListenButton text={speech} />}
+          </div>
           <dl className="mb-4 divide-y divide-slate-100 overflow-hidden rounded-xl border border-slate-200 text-sm">
             {specs.map(([k, v]) => (
               <div key={k} className="grid grid-cols-3 gap-2 px-3 py-2">
@@ -231,10 +259,40 @@ export function ProductDetail({ product, brandName, crumbs = [], children }: Pro
         </div>
       </div>
 
-      {(description || additionalSpecs) && (
+      {officialSpecs.length > 0 && (
+        <section className="mt-5 rounded-3xl border border-slate-200 bg-white p-4 shadow-sm md:p-8">
+          <h2 className="mb-3 text-xl font-extrabold text-slate-900">{ar ? 'المواصفات الفنية' : 'Technical specifications'}</h2>
+          <dl className="grid gap-x-10 text-sm md:grid-cols-2 md:text-base">
+            {officialSpecs.map(([k, v]) => (
+              <div key={k} className="grid grid-cols-5 gap-2 border-b border-slate-100 py-2.5">
+                <dt className="col-span-2 text-slate-500">{k}</dt>
+                <dd className="col-span-3 font-semibold text-slate-900">{v}</dd>
+              </div>
+            ))}
+          </dl>
+          <p className="mt-3 text-xs leading-relaxed text-slate-500">
+            {ar ? 'الأرقام من كتالوج الوكيل، وممكن تتغيّر مع إصدارات جديدة.' : 'Figures are from the agent’s catalogue and may change with newer versions.'}
+          </p>
+        </section>
+      )}
+
+      {(text || description || additionalSpecs) && (
         <section className="mt-5 rounded-3xl border border-slate-200 bg-white p-4 shadow-sm md:p-8">
           <h2 className="mb-3 text-xl font-extrabold text-slate-900">{ar ? 'تفاصيل المنتج' : 'Product details'}</h2>
-          {description &&
+          {text && (
+            <>
+              {text.paragraphs.map((t) => <p key={t} className="mb-3 max-w-3xl leading-loose text-slate-700">{t}</p>)}
+              <h3 className="mb-2 mt-5 font-extrabold text-slate-900">{ar ? 'المميزات' : 'Features'}</h3>
+              <ul className="grid gap-x-8 gap-y-2.5 md:grid-cols-2">
+                {text.features.map((f) => (
+                  <li key={f} className="flex items-start gap-2 leading-relaxed text-slate-700">
+                    <Check className="mt-1 h-4 w-4 shrink-0 text-emerald-600" /> {f}
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
+          {!text && description &&
             (/<[a-z][^>]*>/i.test(description) ? (
               <div className="prose max-w-none leading-relaxed prose-headings:text-slate-900" dangerouslySetInnerHTML={{ __html: description }} />
             ) : (
@@ -248,8 +306,8 @@ export function ProductDetail({ product, brandName, crumbs = [], children }: Pro
       {children}
 
       <div className="pb-24 md:pb-8">
-        {product.brand_id && <SimilarProducts productId={product.id} brandId={product.brand_id} powerHp={product.power_hp} filterType="brand" limit={4} />}
-        {product.power_hp !== null && <SimilarProducts productId={product.id} brandId={product.brand_id} powerHp={product.power_hp} filterType="horsepower" limit={4} />}
+        <MoreProducts title={ar ? `تكييفات تانية من ${brandName ?? 'نفس الماركة'}` : `More from ${brandName ?? 'the same brand'}`} products={sameBrand} />
+        <MoreProducts title={ar ? 'تكييفات تانية بنفس القدرة' : 'Other models of the same capacity'} products={sameHp} />
       </div>
 
       {/* Mobile sticky order bar */}
@@ -259,7 +317,7 @@ export function ProductDetail({ product, brandName, crumbs = [], children }: Pro
             {product.price ? (
               <>
                 <div className="text-lg font-extrabold leading-tight text-slate-900">{formatPrice(product.price, language)}</div>
-                {saving > 0 && <div className="text-xs text-slate-400 line-through">{formatPrice(product.price_before!, language)}</div>}
+                {saving > 0 && <div className="text-xs text-slate-500 line-through">{formatPrice(product.price_before!, language)}</div>}
               </>
             ) : (
               <div className="text-sm font-bold text-slate-700">{ar ? 'اسأل عن السعر' : 'Ask for price'}</div>

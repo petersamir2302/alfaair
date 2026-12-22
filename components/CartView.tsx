@@ -2,7 +2,7 @@
 
 import { productPath } from '@/lib/catalog';
 
-import Link from 'next/link';
+import Link from './LocalLink';
 import { useCart } from './CartProvider';
 import { useLanguage } from './LanguageProvider';
 import { getTranslation } from '@/lib/i18n';

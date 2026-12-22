@@ -1,10 +1,11 @@
 'use client';
 
-import Link from 'next/link';
+import Link from './LocalLink';
 import { usePathname } from 'next/navigation';
 import { ChevronLeft, Home } from 'lucide-react';
 import { useLanguage } from './LanguageProvider';
 import { getTranslation } from '@/lib/i18n';
+import { basePath } from '@/lib/locale';
 
 interface BreadcrumbItem {
   label: string;
@@ -12,7 +13,7 @@ interface BreadcrumbItem {
 }
 
 export function Breadcrumbs() {
-  const pathname = usePathname();
+  const pathname = basePath(usePathname() || '/');
   const { language } = useLanguage();
   const t = (key: keyof typeof import('@/lib/i18n').translations.ar) => getTranslation(language, key);
 
