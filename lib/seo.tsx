@@ -4,6 +4,7 @@ import { brandName, modelCode, plainText, productPath } from '@/lib/catalog';
 import { cleanDescription, roomSizeFor } from '@/lib/rooms';
 import { absoluteUrl, type Lang } from '@/lib/locale';
 import { specFor, specRows } from '@/lib/specs';
+import { RETURN_POLICY_LD } from '@/lib/returns';
 
 const abs = (u: string | null | undefined) => (!u ? undefined : u.startsWith('http') ? u : `${SITE_URL}${u.startsWith('/') ? '' : '/'}${u}`);
 
@@ -70,6 +71,7 @@ export function businessJsonLd(lang: Lang = 'ar') {
       { '@type': 'ContactPoint', telephone: BUSINESS.phone, contactType: 'sales', areaServed: 'EG', availableLanguage: ['ar', 'en'] },
       { '@type': 'ContactPoint', telephone: BUSINESS.phone2, contactType: 'customer service', areaServed: 'EG', availableLanguage: ['ar'] },
     ],
+    hasMerchantReturnPolicy: RETURN_POLICY_LD,
     sameAs: [BUSINESS.facebook, BUSINESS.instagram],
   };
 }
@@ -88,6 +90,7 @@ function offerFor(p: Product, lang: Lang) {
     availability: inStock ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
     seller: { '@id': `${SITE_URL}/#business` },
     areaServed: 'EG',
+    hasMerchantReturnPolicy: RETURN_POLICY_LD,
   };
 }
 

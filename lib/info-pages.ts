@@ -2,7 +2,7 @@ import type { FaqItem } from '@/lib/faq';
 import { BUSINESS } from '@/lib/site';
 
 // Long-form Arabic pages that answer what people ask Google and AI assistants before buying.
-// Facts here must match lib/faq.ts and lib/site.ts. Nothing about installments, returns or prices of our services
+// Facts here must match lib/faq.ts and lib/site.ts. Returns live in lib/returns.ts. Nothing about installments or prices of our services
 // beyond the 700-2,000 EGP delivery and installation range.
 export interface InfoLink { href: string; label: string }
 export interface InfoSection {
@@ -20,6 +20,7 @@ export interface InfoPageData {
   h1: string;
   description: string;
   updated: string;
+  published?: string; // defaults to 2026-12-22, when the first of these pages went live
   intro: string;
   sections: InfoSection[];
   faq: FaqItem[];

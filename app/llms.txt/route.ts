@@ -55,6 +55,7 @@ export async function GET() {
     '## Tools and company',
     `- [Room size to horsepower calculator](${SITE_URL}/calculator)`,
     `- [About Alfa Air](${SITE_URL}/about)`,
+    `- [Return and exchange policy](${SITE_URL}/en/returns): 14 days from delivery if the unit is not installed, 30 days for a defect even after installation ([سياسة الاسترجاع](${SITE_URL}/returns))`,
     '',
     '## Which horsepower for which room (normal conditions)',
     ...ROOM_SIZES.map((r) => `- ${r.hp} HP: up to about ${r.to} m²`),

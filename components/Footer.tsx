@@ -101,7 +101,8 @@ export function Footer() {
         </div>
       </div>
       <p className="container mx-auto mt-8 border-t border-white/10 px-4 pt-4 text-xs text-slate-400">
-        © {year} Alfa Air ألفا إير. {ar ? 'كل الحقوق محفوظة.' : 'All rights reserved.'}
+        © {year} Alfa Air ألفا إير. {ar ? 'كل الحقوق محفوظة.' : 'All rights reserved.'}{' '}
+        <Link href="/returns" className="hover:text-white">{ar ? 'سياسة الاسترجاع' : 'Return policy'}</Link>
       </p>
     </footer>
   );

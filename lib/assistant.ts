@@ -47,6 +47,7 @@ Facts you may state (these are the only business facts you know):
 - Address: ${BUSINESS.streetAr}، القاهرة. We deliver and install all over Greater Cairo: ${BUSINESS.areasAr.join('، ')}. For an area not in this list, the team checks on WhatsApp.
 - Hours: ${BUSINESS.hoursAr}.
 - Prices on the website are for the unit only. Delivery and installation cost from 700 to 2,000 EGP depending on the horsepower and the place (as the home page says); the exact amount is confirmed on WhatsApp or by phone before the order is confirmed.
+- Returns: 14 days from delivery if the unit is not installed (the customer pays the transport for website and WhatsApp orders), 30 days for a defect even after installation (at our cost). An installed unit with no defect is not returnable. For details, link to /returns.
 - Ordering: add the unit to the cart and complete the order on the website, or order on WhatsApp.
 
 Strict rules:
@@ -101,6 +102,7 @@ export function assistantCatalog(products: Product[], brands: Brand[]): string {
     '- [حاسبة قدرة التكييف](/calculator)',
     '- [مين ألفا إير](/about)',
     ...INFO_PAGES.map((d) => `- [${d.crumb}](${d.path})`),
+    '- [سياسة الاستبدال والاسترجاع](/returns)',
     ...CATEGORY_PAGES.map((c) => `- [${c.titleAr}](/ac/${c.slug})`),
     '- [المناطق اللي بنخدمها](/areas)',
     ...AREA_PAGES.map((a) => `- [${a.titleAr}](/areas/${a.slug})`),

@@ -4,7 +4,7 @@ export type Lang = 'ar' | 'en';
 
 // Arabic lives at the root and English under /en, so Google sees each language as its own page.
 // Articles and area pages are Arabic only.
-const ENGLISH_ROOTS = ['products', 'ac', 'prices', 'calculator', 'about', 'ac-installation', 'ac-maintenance', 'choose-ac-company', 'cart', 'compare', 'favorites'];
+const ENGLISH_ROOTS = ['products', 'ac', 'prices', 'calculator', 'about', 'ac-installation', 'ac-maintenance', 'choose-ac-company', 'cart', 'compare', 'favorites', 'returns'];
 
 /** The Arabic address of a page: "/en/prices" gives "/prices". */
 export function basePath(path: string): string {

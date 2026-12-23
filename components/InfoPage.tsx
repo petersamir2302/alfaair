@@ -87,14 +87,14 @@ export function InfoPage({ data: d, lang = 'ar' }: { data: InfoPageData; lang?: 
               description: d.description,
               inLanguage: ar ? 'ar-EG' : 'en-EG',
               dateModified: d.updated,
-              datePublished: '2026-12-22',
+              datePublished: d.published ?? '2026-12-22',
               mainEntityOfPage: url,
               image: `${SITE_URL}/og-alfa-air.jpg`,
               author: { '@id': `${SITE_URL}/#business`, '@type': 'Organization', name: ar ? 'ألفا إير' : 'Alfa Air', url: SITE_URL },
               publisher: { '@id': `${SITE_URL}/#business`, '@type': 'Organization', name: ar ? 'ألفا إير' : 'Alfa Air', url: SITE_URL },
             }}
       />
-      <JsonLd data={faqJsonLd(d.faq)} />
+      {d.faq.length > 0 && <JsonLd data={faqJsonLd(d.faq)} />}
       <Header />
       <div className="container mx-auto max-w-5xl px-4 pb-10 pt-20 md:pt-28">
         <Crumbs items={[homeCrumb(lang), { name: d.crumb, path: d.path }]} lang={lang} />
@@ -105,7 +105,7 @@ export function InfoPage({ data: d, lang = 'ar' }: { data: InfoPageData; lang?: 
           <a href={`tel:${phone.tel}`} className="rounded-xl bg-slate-900 px-5 py-3 font-bold text-white hover:bg-slate-700" dir="ltr">{phone.text}</a>
         </div>
         <div className="grid gap-5">{d.sections.map((s) => <Section key={s.h} s={s} />)}</div>
-        <div className="mt-10"><FaqSection items={d.faq} lang={lang} /></div>
+        {d.faq.length > 0 && <div className="mt-10"><FaqSection items={d.faq} lang={lang} /></div>}
       </div>
     </main>
   );

@@ -3,6 +3,7 @@ import { getAllArticles } from '@/lib/articles';
 import { CATEGORY_PAGES, productPath } from '@/lib/catalog';
 import { AREA_PAGES } from '@/lib/areas';
 import { INFO_PAGES } from '@/lib/info-pages';
+import { RETURNS_PAGE } from '@/lib/returns';
 import { catalogUpdatedAt, getProducts } from '@/lib/data';
 import { absoluteUrl, alternatesFor, hasEnglish } from '@/lib/locale';
 
@@ -39,6 +40,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...entries('/prices', latest(catalogUpdated), 'daily', 0.9),
     ...entries('/calculator', reviewed, 'monthly', 0.8),
     ...entries('/about', reviewed, 'yearly', 0.5),
+    ...entries(RETURNS_PAGE.path, new Date(RETURNS_PAGE.updated), 'yearly', 0.3),
     ...entries('/blog', blogUpdated, 'weekly', 0.7),
     ...INFO_PAGES.flatMap((d) => entries(d.path, new Date(d.updated), 'monthly', 0.8)),
     ...CATEGORY_PAGES.flatMap((c) => entries(`/ac/${c.slug}`, latest(catalogUpdated), 'daily', 0.9)),
