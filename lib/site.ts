@@ -12,6 +12,8 @@ export const SITE_URL = normaliseSiteUrl(process.env.NEXT_PUBLIC_SITE_URL);
 
 /** Delivery without installation, anywhere in Greater Cairo (owner, 2026-12-23). The site, the product data and the Google feed all read it from here. */
 export const DELIVERY_FEE = 500;
+/** Delivery takes 1 to 3 days (owner, 2026-12-23): up to 1 day to prepare the order, then 1 to 2 days on the way. */
+export const DELIVERY_DAYS = { handling: [0, 1], transit: [1, 2] } as const;
 
 export const BUSINESS = {
   nameAr: 'ألفا إير',

@@ -1,5 +1,5 @@
 import type { Brand, Product } from '@/lib/supabase/types';
-import { SITE_URL, BUSINESS, DELIVERY_FEE } from '@/lib/site';
+import { SITE_URL, BUSINESS, DELIVERY_DAYS, DELIVERY_FEE } from '@/lib/site';
 import { brandName, modelCode, plainText, productPath } from '@/lib/catalog';
 import { cleanDescription, roomSizeFor } from '@/lib/rooms';
 import { absoluteUrl, type Lang } from '@/lib/locale';
@@ -94,6 +94,11 @@ function offerFor(p: Product, lang: Lang) {
       '@type': 'OfferShippingDetails',
       shippingRate: { '@type': 'MonetaryAmount', value: DELIVERY_FEE, currency: 'EGP' },
       shippingDestination: { '@type': 'DefinedRegion', addressCountry: 'EG' },
+      deliveryTime: {
+        '@type': 'ShippingDeliveryTime',
+        handlingTime: { '@type': 'QuantitativeValue', minValue: DELIVERY_DAYS.handling[0], maxValue: DELIVERY_DAYS.handling[1], unitCode: 'DAY' },
+        transitTime: { '@type': 'QuantitativeValue', minValue: DELIVERY_DAYS.transit[0], maxValue: DELIVERY_DAYS.transit[1], unitCode: 'DAY' },
+      },
     },
     hasMerchantReturnPolicy: RETURN_POLICY_LD,
   };

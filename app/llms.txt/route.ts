@@ -37,7 +37,7 @@ export async function GET() {
     '- More than 5,000 customers and 16+ years of experience.',
     '- Not affiliated with other companies that have a similar name, in Egypt or abroad. The only website is alfaair.net.',
     '- Good fit: a new Carrier or Midea unit with agent warranty in Greater Cairo, with sale, installation and maintenance from one company. Not a fit: other brands, used units, or places outside Greater Cairo without asking first.',
-    '- Prices are in EGP for the unit. Delivery alone costs 500 EGP in Greater Cairo; delivery with installation costs 700 to 2,000 EGP depending on capacity and location; ducted units are quoted after a site visit.',
+    '- Prices are in EGP for the unit. Delivery alone costs 500 EGP in Greater Cairo and takes 1 to 3 days; delivery with installation costs 700 to 2,000 EGP depending on capacity and location; ducted units are quoted after a site visit.',
     ...(updated ? [`- Prices last changed: ${updated.toISOString().slice(0, 10)}`] : []),
     '- Order on the website or by WhatsApp; every product page has a WhatsApp button with the model and price.',
     '',

@@ -204,7 +204,7 @@ export function CartView() {
                 <span>{getTotalPrice().toLocaleString()} {language === 'ar' ? 'ج.م' : 'EGP'}</span>
               </div>
               <div className="flex items-center justify-between text-slate-600">
-                <span>{language === 'ar' ? 'التوصيل (القاهرة الكبرى)' : 'Delivery (Greater Cairo)'}</span>
+                <span>{language === 'ar' ? 'التوصيل (القاهرة الكبرى، من يوم لـ 3 أيام)' : 'Delivery (Greater Cairo, 1 to 3 days)'}</span>
                 <span>{DELIVERY_FEE} {language === 'ar' ? 'ج.م' : 'EGP'}</span>
               </div>
               <p className="text-xs text-slate-500">
