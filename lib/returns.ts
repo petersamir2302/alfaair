@@ -3,7 +3,7 @@ import { BUSINESS, SITE_URL } from '@/lib/site';
 
 // Return and exchange policy, approved by the owner on 2026-12-23. Based on Egypt's consumer protection law 181/2018.
 // The two languages and RETURN_POLICY_LD must always say the same thing.
-// Linked quietly on purpose (owner's wish): the footer's last line and the order form only.
+// Linked quietly on purpose (owner's wish): the footer's last line only, not the order form.
 export const RETURNS_PATH = '/returns';
 
 export const RETURNS_PAGE: InfoPageData = {

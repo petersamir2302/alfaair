@@ -5,7 +5,6 @@ import { useLanguage } from './LanguageProvider';
 import { getTranslation } from '@/lib/i18n';
 import { ShoppingCart, Send, X } from 'lucide-react';
 import { useCart } from './CartProvider';
-import Link from './LocalLink';
 import { trackBeginCheckout, trackPurchase } from '@/lib/analytics';
 
 interface CheckoutOrderFormProps {
@@ -261,10 +260,6 @@ export function CheckoutOrderForm({ isOpen, onClose, onSuccess }: CheckoutOrderF
               <Send className="w-5 h-5" />
               <span>{loading ? t('sending') : t('placeOrder')}</span>
             </button>
-            {/* Opens in a new tab so the filled form is not lost. */}
-            <p className="mt-2 text-center text-xs text-slate-500">
-              <Link href="/returns" target="_blank" className="hover:underline">{language === 'ar' ? 'سياسة الاسترجاع' : 'Return policy'}</Link>
-            </p>
           </form>
         )}
       </div>
