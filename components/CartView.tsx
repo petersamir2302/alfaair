@@ -12,7 +12,7 @@ import { X, Plus, Minus, ShoppingCart, ArrowLeft, Trash2, CheckCircle2 } from 'l
 import { useState } from 'react';
 import { ProductImage } from './ProductImage';
 import { WhatsAppIcon } from './WhatsAppIcon';
-import { whatsappLink } from '@/lib/site';
+import { DELIVERY_FEE, whatsappLink } from '@/lib/site';
 import { CheckoutOrderForm } from './CheckoutOrderForm';
 
 export function CartView() {
@@ -203,9 +203,16 @@ export function CartView() {
                 <span>{language === 'ar' ? 'الإجمالي الفرعي' : 'Subtotal'}</span>
                 <span>{getTotalPrice().toLocaleString()} {language === 'ar' ? 'ج.م' : 'EGP'}</span>
               </div>
+              <div className="flex items-center justify-between text-slate-600">
+                <span>{language === 'ar' ? 'التوصيل (القاهرة الكبرى)' : 'Delivery (Greater Cairo)'}</span>
+                <span>{DELIVERY_FEE} {language === 'ar' ? 'ج.م' : 'EGP'}</span>
+              </div>
+              <p className="text-xs text-slate-500">
+                {language === 'ar' ? 'لو هتركّب معانا: التوصيل والتركيب مع بعض من 700 لـ 2,000 جنيه.' : 'If we install it for you, delivery and installation together cost EGP 700–2,000.'}
+              </p>
               <div className="border-t border-slate-200 pt-3">
                 <div className="flex items-center justify-between text-slate-900 font-bold text-xl">
-                  <span>{language === 'ar' ? 'الإجمالي' : 'Total'}</span>
+                  <span>{language === 'ar' ? 'إجمالي الأجهزة' : 'Units total'}</span>
                   <span>{getTotalPrice().toLocaleString()} {language === 'ar' ? 'ج.م' : 'EGP'}</span>
                 </div>
               </div>

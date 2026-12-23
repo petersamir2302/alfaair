@@ -1,5 +1,5 @@
 import type { Brand, Product } from '@/lib/supabase/types';
-import { SITE_URL, BUSINESS } from '@/lib/site';
+import { SITE_URL, BUSINESS, DELIVERY_FEE } from '@/lib/site';
 import { brandName, modelCode, plainText, productPath } from '@/lib/catalog';
 import { cleanDescription, roomSizeFor } from '@/lib/rooms';
 import { absoluteUrl, type Lang } from '@/lib/locale';
@@ -90,6 +90,11 @@ function offerFor(p: Product, lang: Lang) {
     availability: inStock ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
     seller: { '@id': `${SITE_URL}/#business` },
     areaServed: 'EG',
+    shippingDetails: {
+      '@type': 'OfferShippingDetails',
+      shippingRate: { '@type': 'MonetaryAmount', value: DELIVERY_FEE, currency: 'EGP' },
+      shippingDestination: { '@type': 'DefinedRegion', addressCountry: 'EG' },
+    },
     hasMerchantReturnPolicy: RETURN_POLICY_LD,
   };
 }

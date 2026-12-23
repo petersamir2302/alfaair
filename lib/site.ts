@@ -10,6 +10,9 @@ function normaliseSiteUrl(raw: string | undefined): string {
 
 export const SITE_URL = normaliseSiteUrl(process.env.NEXT_PUBLIC_SITE_URL);
 
+/** Delivery without installation, anywhere in Greater Cairo (owner, 2026-12-23). The site, the product data and the Google feed all read it from here. */
+export const DELIVERY_FEE = 500;
+
 export const BUSINESS = {
   nameAr: 'ألفا إير',
   nameEn: 'Alfa Air',

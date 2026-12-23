@@ -16,7 +16,7 @@ export const HOME_FAQ: FaqItem[] = [
   },
   {
     q: 'السعر شامل التوصيل والتركيب؟',
-    a: 'السعر المعروض للجهاز. التوصيل والتركيب من 700 لـ 2,000 جنيه حسب القدرة والمكان، وبنقولك التكلفة بالظبط على الواتساب أو التليفون قبل ما تأكد الطلب.',
+    a: 'السعر المعروض للجهاز. التوصيل لوحده 500 جنيه في القاهرة الكبرى، والتوصيل مع التركيب من 700 لـ 2,000 جنيه حسب القدرة والمكان، وبنقولك التكلفة بالظبط على الواتساب أو التليفون قبل ما تأكد الطلب.',
   },
   {
     q: 'بتوصلوا لفين؟',
@@ -64,7 +64,7 @@ export const HOME_FAQ_EN: FaqItem[] = [
   },
   {
     q: 'Does the price include delivery and installation?',
-    a: 'The price shown is for the unit. Delivery and installation cost EGP 700 to 2,000 depending on capacity and location, and we tell you the exact figure on WhatsApp or by phone before you confirm.',
+    a: 'The price shown is for the unit. Delivery alone costs EGP 500 in Greater Cairo; delivery with installation costs EGP 700 to 2,000 depending on capacity and location, and we tell you the exact figure on WhatsApp or by phone before you confirm.',
   },
   {
     q: 'Where do you deliver?',

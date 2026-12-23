@@ -1,11 +1,11 @@
 import { getBrands, getProducts } from '@/lib/data';
 import { brandName, isConcealed, modelCode, plainText, productPath } from '@/lib/catalog';
 import { cleanDescription } from '@/lib/rooms';
-import { SITE_URL } from '@/lib/site';
+import { DELIVERY_FEE, SITE_URL } from '@/lib/site';
 
 // Product file for Google Merchant Center, which fetches it daily. Same source as the product pages,
 // so a price changed in the admin panel reaches Google by itself. The price must equal the page's price.
-// No shipping cost here: the site only publishes a 700-2,000 EGP range for delivery and installation together.
+// Shipping is delivery without installation (DELIVERY_FEE), the same figure the product page and the cart show.
 export const revalidate = 3600;
 
 const esc = (s: string) =>
@@ -34,7 +34,7 @@ export async function GET() {
       ['google_product_category', '605'], // Home & Garden > Household Appliances > Climate Control Appliances > Air Conditioners
       ['product_type', `تكييفات > ${isConcealed(p) ? 'كونسيلد' : 'سبليت'}`],
     ];
-    return [`<item>\n${fields.filter(([, v]) => v).map(([k, v]) => `<g:${k}>${esc(v!)}</g:${k}>`).join('\n')}\n</item>`];
+    return [`<item>\n${fields.filter(([, v]) => v).map(([k, v]) => `<g:${k}>${esc(v!)}</g:${k}>`).join('\n')}\n<g:shipping><g:country>EG</g:country><g:price>${DELIVERY_FEE.toFixed(2)} EGP</g:price></g:shipping>\n</item>`];
   });
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
