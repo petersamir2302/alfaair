@@ -39,6 +39,8 @@ export function siteMetadata(lang: Lang): Metadata {
       googleBot: { index: true, follow: true, 'max-video-preview': -1, 'max-image-preview': 'large', 'max-snippet': -1 },
     },
     ...(process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION ? { verification: { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION } } : {}),
+    // Proves to ChatGPT Business Hub that Alfa Air owns this site (public code, 2026-12-23).
+    other: { 'business-profile-verification': 'qkN3pd8YjGVv1dh5cbmfmKZykgqwRhNTbD9DzJVqp6o' },
     category: 'Air Conditioning & HVAC',
   };
 }
