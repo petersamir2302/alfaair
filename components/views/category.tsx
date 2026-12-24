@@ -39,6 +39,12 @@ export async function categoryMetadata(slug: string, lang: Lang): Promise<Metada
   };
 }
 
+/** Arabic guide that helps choose within a category. The blog has no English version. */
+const GUIDES: Record<string, { href: string; label: string }> = {
+  concealed: { href: '/blog/concealed-ac-villas-apartments', label: 'دليل التكييف الكونسيلد للفيلات والشقق' },
+  '4-5-hp': { href: '/blog/ac-for-office-shop', label: 'تكييف المكتب أو المحل: كام حصان؟' },
+};
+
 export async function CategoryView({ slug, lang }: { slug: string; lang: Lang }) {
   const cat = categoryBySlug(slug);
   if (!cat) notFound();
@@ -149,6 +155,12 @@ export async function CategoryView({ slug, lang }: { slug: string; lang: Lang })
           <Link href="/prices" className="font-semibold text-sky-800 hover:underline">{ar ? 'كل أسعار التكييفات في جدول واحد' : 'Every price in one table'}</Link>
           {' · '}
           <Link href="/calculator" className="font-semibold text-sky-800 hover:underline">{ar ? 'احسب القدرة المناسبة لأوضتك' : 'Work out the right size for your room'}</Link>
+          {ar && GUIDES[cat.slug] && (
+            <>
+              {' · '}
+              <Link href={GUIDES[cat.slug].href} className="font-semibold text-sky-800 hover:underline">{GUIDES[cat.slug].label}</Link>
+            </>
+          )}
         </p>
         <div className="mt-10">
           <FaqSection items={faq} lang={lang} title={ar ? `أسئلة عن ${t.title}` : `Questions about ${t.short} air conditioners`} />

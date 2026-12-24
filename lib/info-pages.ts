@@ -208,6 +208,7 @@ export const MAINTENANCE_PAGE: InfoPageData = {
       ],
       links: [
         { href: '/blog/ac-maintenance-guide', label: 'دليل الصيانة وتنضيف الفلتر بنفسك' },
+        { href: '/blog/ac-not-cooling', label: 'التكييف مش بيبرّد؟ الأسباب والحل' },
         { href: '/ac/inverter', label: 'جهازك قديم؟ أسعار الإنفرتر' },
       ],
     },
