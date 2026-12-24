@@ -172,6 +172,8 @@ export const RETURN_POLICY_LD = {
   applicableCountry: 'EG',
   returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
   merchantReturnDays: 14,
+  // How the unit comes back: to the shop in Ain Shams, or picked up / sent back by delivery for online orders (section 6 of the policy).
+  returnMethod: ['https://schema.org/ReturnInStore', 'https://schema.org/ReturnByMail'],
   customerRemorseReturnFees: 'https://schema.org/ReturnFeesCustomerResponsibility',
   itemDefectReturnFees: 'https://schema.org/FreeReturn',
   returnFees: 'https://schema.org/ReturnFeesCustomerResponsibility',
