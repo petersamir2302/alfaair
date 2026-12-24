@@ -95,7 +95,12 @@ export async function CategoryView({ slug, lang }: { slug: string; lang: Lang })
     },
     {
       q: ar ? 'الأسعار دي شاملة التركيب؟' : 'Do these prices include installation?',
-      a: ar
+      // Ducted units need a site visit first: the 700-2,000 range is for wall units only.
+      a: cat.slug === 'concealed'
+        ? ar
+          ? 'السعر للجهاز. تركيب الكونسيلد ومجاري الهوا بيتسعّروا بعد المعاينة، وبنقولك التكلفة بالظبط قبل ما تأكد الطلب.'
+          : 'Prices are for the unit. Concealed installation and ductwork are quoted after a site visit, and we tell you the exact figure before you confirm.'
+        : ar
         ? 'السعر للجهاز. التوصيل والتركيب من 700 لـ 2,000 جنيه حسب القدرة والمكان، وبنقولك التكلفة بالظبط قبل ما تأكد الطلب.'
         : 'Prices are for the unit. Delivery and installation cost EGP 700 to 2,000 depending on capacity and location, and we tell you the exact figure before you confirm.',
     },

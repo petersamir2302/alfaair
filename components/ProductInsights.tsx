@@ -45,10 +45,10 @@ export function ProductInsights({ product, products, brands, lang }: { product: 
       a: ar
         ? `سعره عند ألفا إير ${money(price)}${
             product.price_before && product.price_before > price ? ` بدل ${money(product.price_before)}` : ''
-          }. السعر للجهاز، والتوصيل والتركيب من 700 لـ 2,000 جنيه حسب القدرة والمكان${concealed ? '، وتركيب الكونسيلد بيتحدد بعد المعاينة' : ''}.`
+          }. السعر للجهاز، ${concealed ? 'وتركيب الكونسيلد بيتسعّر بعد المعاينة' : 'والتوصيل والتركيب من 700 لـ 2,000 جنيه حسب القدرة والمكان'}.`
         : `It costs ${money(price)} at Alfa Air${
             product.price_before && product.price_before > price ? `, down from ${money(product.price_before)}` : ''
-          }. The price is for the unit; delivery and installation cost EGP 700 to 2,000 depending on capacity and location${concealed ? ', and concealed installation is quoted after a site visit' : ''}.`,
+          }. The price is for the unit; ${concealed ? 'concealed installation is quoted after a site visit' : 'delivery and installation cost EGP 700 to 2,000 depending on capacity and location'}.`,
     },
     room && {
       q: ar ? `${name} يكفي كام متر؟` : `What room size does the ${name} cover?`,

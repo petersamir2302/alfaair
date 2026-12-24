@@ -12,7 +12,7 @@ import { ListenButton } from './ListenButton';
 import { ProductCard } from './ProductCard';
 import { WhatsAppIcon } from './WhatsAppIcon';
 import { ProductImage } from './ProductImage';
-import { discountPercent, formatPrice, modelCode, productPath } from '@/lib/catalog';
+import { discountPercent, formatPrice, isConcealed, modelCode, productPath } from '@/lib/catalog';
 import { BUSINESS, DELIVERY_FEE, whatsappLink } from '@/lib/site';
 import { absoluteUrl } from '@/lib/locale';
 import type { ProductText } from '@/lib/descriptions';
@@ -181,7 +181,7 @@ export function ProductDetail({ product, brandName, crumbs = [], text, officialS
               <span className="text-lg font-bold text-slate-700">{ar ? 'اسأل عن السعر' : 'Ask for price'}</span>
             )}
             <p className="mt-2 text-xs text-slate-500">
-              {ar ? `السعر للتكييف بس. التوصيل لوحده ${DELIVERY_FEE} جنيه في القاهرة الكبرى، من يوم لـ 3 أيام. والتوصيل مع التركيب من 700 لـ 2,000 جنيه حسب الحصانية والمكان.` : `Price is for the unit only. Delivery alone costs EGP ${DELIVERY_FEE} in Greater Cairo and takes 1 to 3 days. Delivery with installation costs EGP 700–2,000 depending on capacity and location.`}
+              {ar ? `السعر للتكييف بس. التوصيل لوحده ${DELIVERY_FEE} جنيه في القاهرة الكبرى، من يوم لـ 3 أيام. ${isConcealed(product) ? 'وتركيب الكونسيلد بيتسعّر بعد المعاينة.' : 'والتوصيل مع التركيب من 700 لـ 2,000 جنيه حسب الحصانية والمكان.'}` : `Price is for the unit only. Delivery alone costs EGP ${DELIVERY_FEE} in Greater Cairo and takes 1 to 3 days. ${isConcealed(product) ? 'Concealed installation is quoted after a site visit.' : 'Delivery with installation costs EGP 700–2,000 depending on capacity and location.'}`}
             </p>
             {isSoldOut && <p className="mt-2 font-bold text-red-600">{ar ? 'غير متوفر حالياً — كلمنا نبلغك أول ما يوصل' : 'Currently out of stock'}</p>}
           </div>
